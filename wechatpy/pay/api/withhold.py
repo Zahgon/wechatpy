@@ -50,36 +50,7 @@ class WeChatWithhold(BaseWeChatPayAPI):
         :param outerid: 可选 商户侧用户标识 用户在商户侧的标识
         :return: 返回的结果数据字典
         """
-        timestamp = int(time.time())
-        if request_serial is None:
-            request_serial = int(time.time() * 1000)
-        data = {
-            "appid": self.appid,
-            "mch_id": self.mch_id,
-            "sub_mch_id": self.sub_mch_id,
-            "plan_id": plan_id,
-            "contract_code": contract_code,
-            "request_serial": request_serial,
-            "contract_display_account": contract_display_account,
-            "notify_url": notify_url,
-            "version": version,
-            "timestamp": timestamp,
-            "clientip": clientip,
-            "deviceid": deviceid,
-            "mobile": mobile,
-            "email": email,
-            "qq": qq,
-            "openid": openid,
-            "creid": creid,
-            "outerid": outerid,
-        }
-        data = optionaldict(data)
-        sign = calculate_signature(data, self._client.api_key)
-        data["sign"] = sign
-        return {
-            "base_url": f"{self._client.API_BASE_URL}papay/entrustweb",
-            "data": data,
-        }
+        pass
 
     def query_signing(
         self,
@@ -99,19 +70,7 @@ class WeChatWithhold(BaseWeChatPayAPI):
         :param version: 版本号 固定值1.0
         :return: 返回的结果信息
         """
-        if not contract_id and not (plan_id and contract_code) and not (plan_id and openid):
-            raise ValueError("contract_id and (plan_id, contract_code) and (plan_id, openid) must be a choice.")
-        data = {
-            "appid": self.appid,
-            "mch_id": self.mch_id,
-            "contract_id": contract_id,
-            "plan_id": plan_id,
-            "contract_code": contract_code,
-            "openid": openid,
-            "version": version,
-            "nonce_str": None,
-        }
-        return self._post("papay/querycontract", data=data)
+        pass
 
     def apply_deduct(
         self,
@@ -155,38 +114,7 @@ class WeChatWithhold(BaseWeChatPayAPI):
         :param outerid: 可选 商户侧用户标识 用户在商户侧的标识
         :return: 返回的结果信息
         """
-        trade_type = "PAP"  # 交易类型 交易类型PAP-微信委托代扣支付
-        timestamp = int(time.time())  # 10位时间戳
-        spbill_create_ip = get_external_ip()  # 终端IP 调用微信支付API的机器IP
-        if not out_trade_no:
-            now = datetime.fromtimestamp(time.time(), tz=timezone("Asia/Shanghai"))
-            out_trade_no = f"{self.mch_id}{now.strftime('%Y%m%d%H%M%S')}{random.randint(1000, 10000)}"
-
-        data = {
-            "appid": self.appid,
-            "mch_id": self.mch_id,
-            "body": body,
-            "out_trade_no": out_trade_no,
-            "total_fee": total_fee,
-            "trade_type": trade_type,
-            "contract_id": contract_id,
-            "notify_url": notify_url,
-            "detail": detail,
-            "attach": attach,
-            "fee_type": fee_type,
-            "goods_tag": goods_tag,
-            "clientip": clientip,
-            "deviceid": deviceid,
-            "mobile": mobile,
-            "email": email,
-            "qq": qq,
-            "openid": openid,
-            "creid": creid,
-            "outerid": outerid,
-            "timestamp": timestamp,
-            "spbill_create_ip": spbill_create_ip,
-        }
-        return self._post("pay/pappayapply", data=data)
+        pass
 
     def query_order(self, transaction_id=None, out_trade_no=None):
         """
@@ -196,15 +124,7 @@ class WeChatWithhold(BaseWeChatPayAPI):
         :param out_trade_no: 二选一 商户订单号 商户系统内部的订单号，当没提供transaction_id时需要传这个。
         :return: 返回的结果信息
         """
-        if not transaction_id and not out_trade_no:
-            raise ValueError("transaction_id and out_trade_no must be a choice.")
-        data = {
-            "appid": self.appid,
-            "mch_id": self.mch_id,
-            "transaction_id": transaction_id,
-            "out_trade_no": out_trade_no,
-        }
-        return self._post("pay/paporderquery", data=data)
+        pass
 
     def apply_cancel_signing(
         self,
@@ -226,16 +146,4 @@ class WeChatWithhold(BaseWeChatPayAPI):
         :param version: 版本号
         :return:
         """
-        if not (contract_id or (plan_id and contract_code)):
-            raise ValueError("contract_id and (plan_id, contract_code) must be a choice.")
-        data = {
-            "appid": self.appid,
-            "mch_id": self.mch_id,
-            "plan_id": plan_id,
-            "contract_code": contract_code,
-            "contract_id": contract_id,
-            "contract_termination_remark": contract_termination_remark,
-            "version": version,
-            "nonce_str": None,
-        }
-        return self._post("papay/deletecontract", data=data)
+        pass

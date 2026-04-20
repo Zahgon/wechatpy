@@ -58,32 +58,7 @@ class WeChatEcommerce(BaseWeChatPayAPI):
 
         :return: 返回的结果数据
         """
-        data = {
-            "out_request_no": out_request_no,
-            "organization_type": organization_type,
-            "finance_institution": finance_institution,
-            "business_license_info": business_license_info,
-            "finance_institution_info": finance_institution_info,
-            "id_holder_type": id_holder_type,
-            "id_doc_type": id_doc_type,
-            "authorize_letter_copy": authorize_letter_copy,
-            "id_card_info": id_card_info,
-            "owner": owner,
-            "account_info": account_info,
-            "contact_info": contact_info,
-            "ubo_info_list": ubo_info_list,
-            "settlement_info": settlement_info,
-            "sales_scene_info": sales_scene_info,
-            "merchant_shortname": merchant_shortname,
-            "qualifications": qualifications,
-            "business_addition_pics": business_addition_pics,
-            "business_addition_desc": business_addition_desc,
-        }
-        post_data = {}
-        for key, val in data.items():
-            if val is not None:
-                post_data[key] = val
-        return self._post("ecommerce/applyments/", json=post_data)
+        pass
 
     def applyments_query_by_applyment_id(self, applyment_id):
         """
@@ -92,7 +67,7 @@ class WeChatEcommerce(BaseWeChatPayAPI):
         :param applyment_id: 申请单号
         :return: 返回的结果数据
         """
-        return self._get(f"ecommerce/applyments/{applyment_id}")
+        pass
 
     def applyments_query_by_out_request_no(self, out_request_no):
         """
@@ -101,7 +76,7 @@ class WeChatEcommerce(BaseWeChatPayAPI):
         :param out_request_no: 服务商自定义的商户唯一编号
         :return: 返回的结果数据
         """
-        return self._get(f"ecommerce/applyments/out-request-no/{out_request_no}")
+        pass
 
     def modify_settlement(
         self,
@@ -127,20 +102,7 @@ class WeChatEcommerce(BaseWeChatPayAPI):
         :param account_name: 开户名称
         :return: 返回的结果数据
         """
-        data = {
-            "account_type": account_type,
-            "account_bank": account_bank,
-            "bank_address_code": bank_address_code,
-            "bank_name": bank_name,
-            "bank_branch_id": bank_branch_id,
-            "account_number": account_number,
-            "account_name": account_name,
-        }
-        post_data = {}
-        for key, val in data.items():
-            if val is not None:
-                post_data[key] = val
-        return self._post(f"apply4sub/sub_merchants/{sub_mchid}/modify-settlement", json=post_data)
+        pass
 
     def settlement_query(self, sub_mchid):
         """
@@ -149,7 +111,7 @@ class WeChatEcommerce(BaseWeChatPayAPI):
         :param sub_mchid: 特约商户/二级商户号
         :return: 返回的结果数据
         """
-        return self._get(f"apply4sub/sub_merchants/{sub_mchid}/settlement")
+        pass
 
     def settlement_application_query(self, sub_mchid, application_no):
         """
@@ -159,7 +121,7 @@ class WeChatEcommerce(BaseWeChatPayAPI):
         :param application_no: 【修改结算账户申请单号】 提交二级商户修改结算账户申请后，由微信支付返回的单号，作为查询申请状态的唯一标识。
         :return: 返回的结果数据
         """
-        return self._get(f"apply4sub/sub_merchants/{sub_mchid}/application/{application_no}")
+        pass
 
     def refund_apply(
         self,
@@ -189,20 +151,7 @@ class WeChatEcommerce(BaseWeChatPayAPI):
         :param funds_account: 资金账户
         :return: 返回的结果数据
         """
-        data = {
-            "sp_appid": self.appid,
-            "sub_mchid": sub_mchid,
-            "sub_appid": sub_appid,
-            "transaction_id": transaction_id,
-            "out_trade_no": out_trade_no,
-            "out_refund_no": out_refund_no,
-            "reason": reason,
-            "amount": amount,
-            "notify_url": notify_url,
-            "refund_account": refund_account,
-            "funds_account": funds_account,
-        }
-        return self._post("ecommerce/refunds/apply", json=data)
+        pass
 
     def refund_query(
         self,
@@ -216,10 +165,7 @@ class WeChatEcommerce(BaseWeChatPayAPI):
         :param refund_id: 微信退款单号
         :return: 返回的结果数据
         """
-        query = {
-            "sub_mchid": sub_mchid,
-        }
-        return self._get(f"ecommerce/refunds/id/{refund_id}", params=query)
+        pass
 
     def refund_query_by_out_refund_no(
         self,
@@ -232,10 +178,7 @@ class WeChatEcommerce(BaseWeChatPayAPI):
         :param out_refund_no: 微信退款单号
         :return: 返回的结果数据
         """
-        query = {
-            "sub_mchid": sub_mchid,
-        }
-        return self._get(f"ecommerce/refunds/out-refund-no/{out_refund_no}", params=query)
+        pass
 
     def fund_balance_query(
         self,
@@ -249,10 +192,7 @@ class WeChatEcommerce(BaseWeChatPayAPI):
         :param account_type: 账户类型
         :return: 返回的结果数据
         """
-        query = {
-            "account_type": account_type,
-        }
-        return self._get(f"ecommerce/fund/balance/{sub_mchid}", params=query)
+        pass
 
     def merchant_balance_query(
         self,
@@ -264,7 +204,7 @@ class WeChatEcommerce(BaseWeChatPayAPI):
         :param account_type: 账户类型
         :return: 返回的结果数据
         """
-        return self._get(f"merchant/fund/balance/{account_type}")
+        pass
 
     def fund_withdraw(
         self,
@@ -286,16 +226,7 @@ class WeChatEcommerce(BaseWeChatPayAPI):
         :param account_type: 账户类型
         :return: 返回的结果数据
         """
-
-        data = {
-            "sub_mchid": sub_mchid,
-            "account_type": account_type,
-            "out_request_no": out_request_no,
-            "amount": amount,
-            "bank_memo": bank_memo,
-            "remark": remark,
-        }
-        return self._post("ecommerce/fund/withdraw", json=data)
+        pass
 
     def fund_withdraw_query(
         self,
@@ -309,10 +240,7 @@ class WeChatEcommerce(BaseWeChatPayAPI):
         :param withdraw_id: 微信支付预约提现单号
         :return: 返回的结果数据
         """
-        query = {
-            "sub_mchid": sub_mchid,
-        }
-        return self._get(f"ecommerce/fund/withdraw/{withdraw_id}", params=query)
+        pass
 
     def fund_withdraw_query_by_out_refund_no(
         self,
@@ -325,10 +253,7 @@ class WeChatEcommerce(BaseWeChatPayAPI):
         :param out_request_no: 商户预约提现单号
         :return: 返回的结果数据
         """
-        query = {
-            "sub_mchid": sub_mchid,
-        }
-        return self._get(f"ecommerce/fund/withdraw/out-request-no/{out_request_no}", params=query)
+        pass
 
     def profit_sharing(self, appid, sub_mchid, transaction_id, out_order_no, receivers, finish):
         """
@@ -342,16 +267,7 @@ class WeChatEcommerce(BaseWeChatPayAPI):
         :param receivers: 分账接收方列表
         :return: 返回的结果数据
         """
-
-        data = {
-            "appid": appid,
-            "sub_mchid": sub_mchid,
-            "transaction_id": transaction_id,
-            "out_order_no": out_order_no,
-            "receivers": receivers,
-            "finish": finish,
-        }
-        return self._post("ecommerce/profitsharing/orders", json=data)
+        pass
 
     def profit_sharing_query(self, sub_mchid, transaction_id, out_order_no):
         """
@@ -362,13 +278,7 @@ class WeChatEcommerce(BaseWeChatPayAPI):
         :param transaction_id: 微信订单号
         :return: 返回的结果数据
         """
-
-        query = {
-            "sub_mchid": sub_mchid,
-            "transaction_id": transaction_id,
-            "out_order_no": out_order_no,
-        }
-        return self._get("ecommerce/profitsharing/orders", params=query)
+        pass
 
     def profit_sharing_return_orders(
         self, sub_mchid, out_return_no, return_mchid, amount, description, order_id=None, out_order_no=None
@@ -385,17 +295,7 @@ class WeChatEcommerce(BaseWeChatPayAPI):
         :param description: 回退描述
         :return: 返回的结果数据
         """
-
-        data = {
-            "sub_mchid": sub_mchid,
-            "return_mchid": return_mchid,
-            "order_id": order_id,
-            "out_return_no": out_return_no,
-            "out_order_no": out_order_no,
-            "amount": amount,
-            "description": description,
-        }
-        return self._post("ecommerce/profitsharing/returnorders", json=data)
+        pass
 
     def profit_sharing_return_orders_query(
         self,
@@ -413,14 +313,7 @@ class WeChatEcommerce(BaseWeChatPayAPI):
         :param out_return_no: 商户回退单号
         :return: 返回的结果数据
         """
-
-        query = {
-            "sub_mchid": sub_mchid,
-            "order_id": order_id,
-            "out_order_no": out_order_no,
-            "out_return_no": out_return_no,
-        }
-        return self._get("ecommerce/profitsharing/returnorders", params=query)
+        pass
 
     def profit_sharing_finish_orders(
         self,
@@ -438,14 +331,7 @@ class WeChatEcommerce(BaseWeChatPayAPI):
         :param description: 分账描述
         :return: 返回的结果数据
         """
-
-        data = {
-            "sub_mchid": sub_mchid,
-            "transaction_id": transaction_id,
-            "out_order_no": out_order_no,
-            "description": description,
-        }
-        return self._post("ecommerce/profitsharing/finish-order", json=data)
+        pass
 
     def profit_sharing_orders_amounts_query(self, transaction_id):
         """
@@ -454,8 +340,7 @@ class WeChatEcommerce(BaseWeChatPayAPI):
         :param transaction_id: 微信订单号
         :return: 返回的结果数据
         """
-
-        return self._get(f"ecommerce/profitsharing/orders/{transaction_id}/amounts")
+        pass
 
     def trade_bill(self, bill_date, sub_mchid=None, bill_type="ALL", tar_type=None):
         """
@@ -474,8 +359,7 @@ class WeChatEcommerce(BaseWeChatPayAPI):
         :param tar_type: 压缩类型，不填则以不压缩的方式返回数据流 枚举值:'GZIP':返回格式为.gzip的压缩包账单
         :return: 返回的结果数据
         """
-        query = {"bill_date": bill_date, "sub_mchid": sub_mchid, "bill_type": bill_type, "tar_type": tar_type}
-        return self._get("bill/tradebill", params=filter_none_values(query))
+        pass
 
     def fund_flow_bill(self, bill_date, account_type="BASIC", tar_type=None):
         """
@@ -486,8 +370,7 @@ class WeChatEcommerce(BaseWeChatPayAPI):
         :param tar_type: 压缩类型，不填则以不压缩的方式返回数据流 枚举值:'GZIP':返回格式为.gzip的压缩包账单
         :return: 返回的结果数据
         """
-        query = {"bill_date": bill_date, "account_type": account_type, "tar_type": tar_type}
-        return self._get("bill/fundflowbill", params=filter_none_values(query))
+        pass
 
     def profit_sharing_bill(self, bill_date, tar_type=None, sub_mchid=None):
         """
@@ -498,12 +381,7 @@ class WeChatEcommerce(BaseWeChatPayAPI):
         :param sub_mchid:  子商户号 若商户是直连商户无需填写该字段。若商户是服务商：不填则默认返回服务商下的所有分账账单。如需下载某个子商户下的分账账单，则填指定的子商户号。
         :return: 返回的结果数据
         """
-        query = {
-            "bill_date": bill_date,
-            "tar_type": tar_type,
-            "sub_mchid": sub_mchid,
-        }
-        return self._get("profitsharing/bills", params=filter_none_values(query))
+        pass
 
     def eco_fund_flow_bill(
         self,
@@ -521,8 +399,7 @@ class WeChatEcommerce(BaseWeChatPayAPI):
         :param algorithm: 账单文件加密算法,枚举值:AEAD_AES_256_GCM: AEAD_AES_256_GCM加密算法，SM4_GCM: SM4_GCM加密算法，密钥长度128bit
         :return: 返回的结果数据
         """
-        query = {"bill_date": bill_date, "account_type": account_type, "tar_type": tar_type, "algorithm": algorithm}
-        return self._get("ecommerce/bill/fundflowbill", params=filter_none_values(query))
+        pass
 
     def sub_mch_fund_flow_bill(self, sub_mchid, bill_date, account_type, algorithm="AEAD_AES_256_GCM", tar_type=None):
         """
@@ -535,14 +412,7 @@ class WeChatEcommerce(BaseWeChatPayAPI):
         :param tar_type: 压缩格式，枚举值:'GZIP':返回格式为.gzip的压缩包账单
         :return: 返回的结果数据
         """
-        query = {
-            "sub_mchid": sub_mchid,
-            "bill_date": bill_date,
-            "account_type": account_type,
-            "tar_type": tar_type,
-            "algorithm": algorithm,
-        }
-        return self._get("bill/sub-merchant-fundflowbill", params=query)
+        pass
 
     def download_bill(self, url, stream=False):
         """
@@ -551,4 +421,4 @@ class WeChatEcommerce(BaseWeChatPayAPI):
         :param url: 下载的账单地址，示例值:https://api.mch.weixin.qq.com/v3/billdownload/file?token=xxx
         :return: 返回的是Response对象
         """
-        return self._download_file(url, stream=stream)
+        pass

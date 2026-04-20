@@ -23,11 +23,7 @@ class MemcachedStorage(SessionStorage):
         return json.loads(to_text(value))
 
     def set(self, key, value, ttl=0):
-        if value is None:
-            return
-        key = self.key_name(key)
-        value = json.dumps(value)
-        self.mc.set(key, value, ttl)
+        pass
 
     def delete(self, key):
         key = self.key_name(key)

@@ -19,17 +19,7 @@ class WeChatJSAPI(BaseWeChatPayAPI):
         :param nonce_str: 可选，随机字符串，默认自动生成
         :return: 签名
         """
-        data = {
-            "appId": self.sub_appid or self.appid,
-            "timeStamp": timestamp or to_text(int(time.time())),
-            "nonceStr": nonce_str or random_string(32),
-            "signType": "MD5",
-            "package": f"prepay_id={prepay_id}",
-        }
-        return calculate_signature(
-            data,
-            self._client.api_key if not self._client.sandbox else self._client.sandbox_api_key,
-        )
+        pass
 
     def get_jsapi_params(self, prepay_id, timestamp=None, nonce_str=None, jssdk=False):
         """
@@ -43,19 +33,4 @@ class WeChatJSAPI(BaseWeChatPayAPI):
                       使用 WeixinJSBridge 调起支付的话，timeStamp 的 S 为大写
         :return: 参数
         """
-        data = {
-            "appId": self.sub_appid or self.appid,
-            "timeStamp": timestamp or to_text(int(time.time())),
-            "nonceStr": nonce_str or random_string(32),
-            "signType": "MD5",
-            "package": f"prepay_id={prepay_id}",
-        }
-        sign = calculate_signature(
-            data,
-            self._client.api_key if not self._client.sandbox else self._client.sandbox_api_key,
-        )
-        logger.debug("JSAPI payment parameters: data = %s, sign = %s", data, sign)
-        data["paySign"] = sign
-        if jssdk:
-            data["timestamp"] = data.pop("timeStamp")
-        return data
+        pass

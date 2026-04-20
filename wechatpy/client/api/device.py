@@ -23,16 +23,7 @@ class WeChatDevice(BaseWeChatAPI):
         :param content: 消息内容，BASE64编码
         :return: 返回的 JSON 数据包
         """
-        content = to_text(base64.b64encode(to_binary(content)))
-        return self._post(
-            "transmsg",
-            data={
-                "device_type": device_type,
-                "device_id": device_id,
-                "open_id": user_id,
-                "content": content,
-            },
-        )
+        pass
 
     def send_status_message(self, device_type, device_id, user_id, msg_type, device_status):
         """
@@ -47,16 +38,7 @@ class WeChatDevice(BaseWeChatAPI):
         :param status: 设备状态：0--未连接， 1--已连接
         :return: 返回的 JSON 数据包
         """
-        return self._post(
-            "transmsg",
-            data={
-                "device_type": device_type,
-                "device_id": device_id,
-                "open_id": user_id,
-                "msg_type": msg_type,
-                "device_status": device_status,
-            },
-        )
+        pass
 
     def create_qrcode(self, device_ids):
         """
@@ -67,10 +49,7 @@ class WeChatDevice(BaseWeChatAPI):
         :param device_ids: 设备id的列表
         :return: 返回的 JSON 数据包
         """
-        return self._post(
-            "create_qrcode",
-            data={"device_num": len(device_ids), "device_id_list": device_ids},
-        )
+        pass
 
     def get_qrcode_url(self, ticket, data=None):
         """
@@ -82,13 +61,7 @@ class WeChatDevice(BaseWeChatAPI):
         :param data: 额外数据
         :return: 二维码地址
         """
-        url = f"https://we.qq.com/d/{ticket}"
-        if data:
-            if isinstance(data, (dict, tuple, list)):
-                data = urllib.parse.urlencode(data)
-            data = to_text(base64.b64encode(to_binary(data)))
-            url = f"{url}#{data}"
-        return url
+        pass
 
     def bind(self, ticket, device_id, user_id):
         """
@@ -101,7 +74,7 @@ class WeChatDevice(BaseWeChatAPI):
         :param user_id: 用户对应的openid
         :return: 返回的 JSON 数据包
         """
-        return self._post("bind", data={"ticket": ticket, "device_id": device_id, "openid": user_id})
+        pass
 
     def unbind(self, ticket, device_id, user_id):
         """
@@ -114,7 +87,7 @@ class WeChatDevice(BaseWeChatAPI):
         :param user_id: 用户对应的openid
         :return: 返回的 JSON 数据包
         """
-        return self._post("unbind", data={"ticket": ticket, "device_id": device_id, "openid": user_id})
+        pass
 
     def compel_bind(self, device_id, user_id):
         """
@@ -126,7 +99,7 @@ class WeChatDevice(BaseWeChatAPI):
         :param user_id: 用户对应的openid
         :return: 返回的 JSON 数据包
         """
-        return self._post("compel_bind", data={"device_id": device_id, "openid": user_id})
+        pass
 
     force_bind = compel_bind
 
@@ -140,7 +113,7 @@ class WeChatDevice(BaseWeChatAPI):
         :param user_id: 用户对应的openid
         :return: 返回的 JSON 数据包
         """
-        return self._post("compel_unbind", data={"device_id": device_id, "openid": user_id})
+        pass
 
     force_unbind = compel_unbind
 
@@ -153,7 +126,7 @@ class WeChatDevice(BaseWeChatAPI):
         :param device_id: 设备id
         :return: 返回的 JSON 数据包
         """
-        return self._get("get_stat", params={"device_id": device_id})
+        pass
 
     def verify_qrcode(self, ticket):
         """
@@ -164,7 +137,7 @@ class WeChatDevice(BaseWeChatAPI):
         :param ticket: 设备二维码的ticket
         :return: 返回的 JSON 数据包
         """
-        return self._post("verify_qrcode", data={"ticket": ticket})
+        pass
 
     def get_user_id(self, device_type, device_id):
         """
@@ -176,7 +149,7 @@ class WeChatDevice(BaseWeChatAPI):
         :param device_id: 设备id
         :return: 返回的 JSON 数据包
         """
-        return self._get("get_openid", params={"device_type": device_type, "device_id": device_id})
+        pass
 
     get_open_id = get_user_id
 
@@ -189,7 +162,7 @@ class WeChatDevice(BaseWeChatAPI):
         :param user_id: 要查询的用户的openid
         :return: 返回的 JSON 数据包
         """
-        return self._get("get_bind_device", params={"openid": user_id})
+        pass
 
     get_bind_device = get_binded_devices
 
@@ -202,12 +175,7 @@ class WeChatDevice(BaseWeChatAPI):
         :param product_id: 设备的产品编号
         :return: 返回的 JSON 数据包
         """
-        if product_id == "1" or product_id == 1:
-            params = None
-        else:
-            params = {"product_id": product_id}
-
-        return self._get("getqrcode", params=params)
+        pass
 
     def authorize(self, devices, op_type=1):
         """
@@ -219,11 +187,4 @@ class WeChatDevice(BaseWeChatAPI):
         :param op_type: 请求操作的类型，限定取值为：0：设备授权 1：设备更新
         :return: 返回的 JSON 数据包
         """
-        return self._post(
-            "authorize_device",
-            data={
-                "device_num": len(devices),
-                "device_list": devices,
-                "op_type": op_type,
-            },
-        )
+        pass

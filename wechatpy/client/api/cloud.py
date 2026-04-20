@@ -32,15 +32,7 @@ class WeChatCloud(BaseWeChatAPI):
         :param name: 云函数名称
         :param data: 云函数的传入参数，具体结构由开发者定义
         """
-        return self._post(
-            "tcb/invokecloudfunction",
-            params={
-                "env": env,
-                "name": name,
-            },
-            data=data,
-            result_processor=lambda x: json.loads(x["resp_data"]),
-        )
+        pass
 
     def db_import(self, env, collection, file_path, file_type, conflict_mode, stop_on_error=True):
         """
@@ -57,18 +49,7 @@ class WeChatCloud(BaseWeChatAPI):
         :param conflict_mode: 冲突处理模式, 值为数字，1 为 INSERT，2 为 UPSERT
         :return: 导入任务 ID，可使用数据库迁移进度查询 API 查询导入进度及结果
         """
-        return self._post(
-            "tcb/databasemigrateimport",
-            data={
-                "env": env,
-                "collection_name": collection,
-                "file_path": file_path,
-                "file_type": file_type,
-                "stop_on_error": stop_on_error,
-                "conflict_mode": conflict_mode,
-            },
-            result_processor=lambda x: x["job_id"],
-        )
+        pass
 
     def db_export(self, env, file_path, file_type, query):
         """
@@ -83,16 +64,7 @@ class WeChatCloud(BaseWeChatAPI):
         :param query: 导出条件
         :return: 导出任务 ID，可使用数据库迁移进度查询 API 查询导出结果，获取文件下载链接
         """
-        return self._post(
-            "tcb/databasemigrateexport",
-            data={
-                "env": env,
-                "file_path": file_path,
-                "file_type": file_type,
-                "query": query,
-            },
-            result_processor=lambda x: x["job_id"],
-        )
+        pass
 
     def db_query_migrate_info(self, env, job_id):
         """
@@ -104,13 +76,7 @@ class WeChatCloud(BaseWeChatAPI):
         :param env: 云开发环境 ID
         :param job_id: 任务 ID
         """
-        return self._post(
-            "tcb/databasemigratequeryinfo",
-            data={
-                "env": env,
-                "job_id": job_id,
-            },
-        )
+        pass
 
     def db_update_index(self, env, collection, create_indexes=None, drop_indexes=None):
         """
@@ -122,16 +88,7 @@ class WeChatCloud(BaseWeChatAPI):
         :param env: 云开发环境 ID
         :param collection: 导出 collection 名称
         """
-        assert create_indexes or drop_indexes
-        return self._post(
-            "tcb/updateindex",
-            data={
-                "env": env,
-                "collection_name": collection,
-                "create_indexes": create_indexes or [],
-                "drop_indexes": create_indexes or [],
-            },
-        )
+        pass
 
     def db_add_collection(self, env, collection):
         """
@@ -143,13 +100,7 @@ class WeChatCloud(BaseWeChatAPI):
         :param env: 云开发环境 ID
         :param collection: 集合名称
         """
-        return self._post(
-            "tcb/databasecollectionadd",
-            data={
-                "env": env,
-                "collection_name": collection,
-            },
-        )
+        pass
 
     def db_delete_collection(self, env, collection):
         """
@@ -161,13 +112,7 @@ class WeChatCloud(BaseWeChatAPI):
         :param env: 云开发环境 ID
         :param collection: 集合名称
         """
-        return self._post(
-            "tcb/databasecollectiondelete",
-            data={
-                "env": env,
-                "collection_name": collection,
-            },
-        )
+        pass
 
     def db_get_collection(self, env, offset=0, limit=10):
         """
@@ -180,14 +125,7 @@ class WeChatCloud(BaseWeChatAPI):
         :param offset: 偏移量，默认为 0
         :param limit: 获取数量限制， 默认为 10
         """
-        return self._post(
-            "tcb/databasecollectionget",
-            data={
-                "env": env,
-                "offset": offset,
-                "limit": limit,
-            },
-        )
+        pass
 
     def db_add(self, env, query):
         """
@@ -200,14 +138,7 @@ class WeChatCloud(BaseWeChatAPI):
         :param query: 数据库操作语句
         :return: 返回插入成功的数据集合主键 _id 列表
         """
-        return self._post(
-            "tcb/databaseadd",
-            data={
-                "env": env,
-                "query": query,
-            },
-            result_processor=lambda x: x["id_list"],
-        )
+        pass
 
     def db_delete(self, env, query):
         """
@@ -220,14 +151,7 @@ class WeChatCloud(BaseWeChatAPI):
         :param query: 数据库操作语句
         :return: 返回删除记录数量
         """
-        return self._post(
-            "tcb/databasedelete",
-            data={
-                "env": env,
-                "query": query,
-            },
-            result_processor=lambda x: x["deleted"],
-        )
+        pass
 
     def db_update(self, env, query):
         """
@@ -240,13 +164,7 @@ class WeChatCloud(BaseWeChatAPI):
         :param query: 数据库操作语句
         :return: 返回的 JSON 数据包
         """
-        return self._post(
-            "tcb/databaseupdate",
-            data={
-                "env": env,
-                "query": query,
-            },
-        )
+        pass
 
     def db_query(self, env, query):
         """
@@ -259,13 +177,7 @@ class WeChatCloud(BaseWeChatAPI):
         :param query: 数据库操作语句
         :return: 返回的 JSON 数据包
         """
-        return self._post(
-            "tcb/databasequery",
-            data={
-                "env": env,
-                "query": query,
-            },
-        )
+        pass
 
     def db_aggregate(self, env, query):
         """
@@ -278,14 +190,7 @@ class WeChatCloud(BaseWeChatAPI):
         :param query: 数据库操作语句
         :return: 返回记录列表
         """
-        return self._post(
-            "tcb/databaseaggregate",
-            data={
-                "env": env,
-                "query": query,
-            },
-            result_processor=lambda x: x["data"],
-        )
+        pass
 
     def db_count(self, env, query):
         """
@@ -298,14 +203,7 @@ class WeChatCloud(BaseWeChatAPI):
         :param query: 数据库操作语句
         :return: 返回记录数量
         """
-        return self._post(
-            "tcb/databasecount",
-            data={
-                "env": env,
-                "query": query,
-            },
-            result_processor=lambda x: x["count"],
-        )
+        pass
 
     def upload_file(self, env, path):
         """
@@ -316,30 +214,7 @@ class WeChatCloud(BaseWeChatAPI):
 
         :param env: 云开发环境 ID
         """
-        with open(path, "rb") as f:
-            res = self._post(
-                "tcb/uploadfile",
-                data={
-                    "env": env,
-                    "path": path,
-                },
-            )
-            signature = res["authorization"]
-            token = res["token"]
-            cos_file_id = res["cos_file_id"]
-            upload_res = requests.post(
-                res["url"],
-                files={
-                    "key": path,
-                    "Signature": signature,
-                    "x-cos-security-token": token,
-                    "x-cos-meta-fileid": cos_file_id,
-                    # 注意！file 字段须放在最后，否则上传大文件会失败
-                    "file": f,
-                },
-            )
-            upload_res.raise_for_status()
-            return upload_res
+        pass
 
     def download_files(self, env, file_list):
         """
@@ -352,14 +227,7 @@ class WeChatCloud(BaseWeChatAPI):
         :param file_list: 文件列表
         :return: 返回文件列表
         """
-        return self._post(
-            "tcb/batchdownloadfile",
-            data={
-                "env": env,
-                "file_list": file_list,
-            },
-            result_processor=lambda x: x["file_list"],
-        )
+        pass
 
     def delete_files(self, env, fileid_list):
         """
@@ -372,14 +240,7 @@ class WeChatCloud(BaseWeChatAPI):
         :param fileid_list: 文件 ID 列表
         :return: 被删除的文件列表
         """
-        return self._post(
-            "tcb/batchdeletefile",
-            data={
-                "env": env,
-                "fileid_list": fileid_list,
-            },
-            result_processor=lambda x: x["delete_list"],
-        )
+        pass
 
     def get_qcloud_token(self, lifespan=7200):
         """
@@ -388,4 +249,4 @@ class WeChatCloud(BaseWeChatAPI):
         详情请参考
         https://developers.weixin.qq.com/miniprogram/dev/wxcloud/reference-http-api/utils/getQcloudToken.html
         """
-        return self._post("tcb/getqcloudtoken", data={"lifespan": lifespan})
+        pass

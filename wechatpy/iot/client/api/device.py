@@ -15,9 +15,7 @@ class IotDevice(BaseWeChatAPI):
         :param ticket_scene: 0:私人模式绑定场景. 4:公共模式绑定场景. 不填默认为0
         :return: ilink_device_ticket
         """
-        data = {"ilink_im_sdk_id": ilink_im_sdk_id, "user_openid": user_openid, "ticket_scene": ticket_scene}
-        result = self._post("get_device_ticket", json=data)
-        return result
+        pass
 
     def reset_device(self, ilink_im_sdk_id):
         """
@@ -27,9 +25,7 @@ class IotDevice(BaseWeChatAPI):
         :param ilink_im_sdk_id: 设备sdk id
         :return:
         """
-        data = {"ilink_im_sdk_id": ilink_im_sdk_id}
-        result = self._post("reset_device", json=data)
-        return result
+        pass
 
     def reset_public_device(self, ilink_im_sdk_id):
         """
@@ -39,9 +35,7 @@ class IotDevice(BaseWeChatAPI):
         :param ilink_im_sdk_id: 设备sdk id
         :return:
         """
-        data = {"ilink_im_sdk_id": ilink_im_sdk_id}
-        result = self._post("mmiot/reset_public_device", json=data)
-        return result
+        pass
 
     def get_device_qrcode(self, ilink_im_sdk_id, ticket_scene=0):
         """
@@ -52,6 +46,4 @@ class IotDevice(BaseWeChatAPI):
         :param ticket_scene: 0:私人模式绑定场景. 4:公共模式绑定场景. 不填默认为0
         :return:
         """
-        data = {"ilink_im_sdk_id": ilink_im_sdk_id, "payload": {"ticket_scene": ticket_scene}}
-        result = self._post("mmiot/get_device_qrcode", json=data)
-        return result
+        pass

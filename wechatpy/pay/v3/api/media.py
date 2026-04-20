@@ -15,10 +15,4 @@ class WeChatMedia(BaseWeChatPayAPI):
         :param mimetype: 文件mime type
         :return: 返回的结果数据
         """
-        meta = {"filename": filename, "sha256": hashlib.sha256(file_bytes).hexdigest()}
-        data = {
-            "meta": json.dumps(meta),
-        }
-        return self._post(
-            "merchant/media/upload", files=[("file", (filename, file_bytes, mimetype))], data=data, sign_data=meta
-        )
+        pass

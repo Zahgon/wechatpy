@@ -26,7 +26,7 @@ class WeChatJSAPI(BaseWeChatAPI):
 
         :return: 返回的 JSON 数据包
         """
-        return self._get("ticket/getticket", params={"type": type})
+        pass
 
     def get_jsapi_ticket(self):
         """
@@ -36,17 +36,7 @@ class WeChatJSAPI(BaseWeChatAPI):
 
         :return: ticket
         """
-        ticket_key = f"{self.appid}_jsapi_ticket"
-        expires_at_key = f"{self.appid}_jsapi_ticket_expires_at"
-        ticket = self.session.get(ticket_key)
-        expires_at = self.session.get(expires_at_key) or 0
-        if not ticket or expires_at < int(time.time()):
-            jsapi_ticket_response = self.get_ticket("jsapi")
-            ticket = jsapi_ticket_response["ticket"]
-            expires_at = int(time.time()) + int(jsapi_ticket_response["expires_in"])
-            self.session.set(ticket_key, ticket)
-            self.session.set(expires_at_key, expires_at)
-        return ticket
+        pass
 
     def get_jsapi_signature(self, noncestr, ticket, timestamp, url):
         """
@@ -58,15 +48,7 @@ class WeChatJSAPI(BaseWeChatAPI):
         :param url: URL
         :return: 签名
         """
-        data = [
-            f"noncestr={noncestr}",
-            f"jsapi_ticket={ticket}",
-            f"timestamp={timestamp}",
-            f"url={url}",
-        ]
-        signer = WeChatSigner(delimiter=b"&")
-        signer.add_data(*data)
-        return signer.signature
+        pass
 
     def get_jsapi_card_ticket(self):
         """
@@ -76,18 +58,7 @@ class WeChatJSAPI(BaseWeChatAPI):
 
         :return: ticket
         """
-        jsapi_card_ticket_key = f"{self.appid}_jsapi_card_ticket"
-        jsapi_card_ticket_expire_at_key = f"{self.appid}_jsapi_card_ticket_expires_at"
-
-        ticket = self.session.get(jsapi_card_ticket_key)
-        expires_at = self.session.get(jsapi_card_ticket_expire_at_key, 0)
-        if not ticket or int(expires_at) < int(time.time()):
-            ticket_response = self.get_ticket("wx_card")
-            ticket = ticket_response["ticket"]
-            expires_at = int(time.time()) + int(ticket_response["expires_in"])
-            self.session.set(jsapi_card_ticket_key, ticket)
-            self.session.set(jsapi_card_ticket_expire_at_key, expires_at)
-        return ticket
+        pass
 
     def get_jsapi_add_card_params(
         self,
@@ -119,28 +90,4 @@ class WeChatJSAPI(BaseWeChatAPI):
 
         :return: 卡券的附加信息 card_ext 的 dict
         """
-        nonce_str = nonce_str or random_string()
-        timestamp = timestamp or int(time.time())
-        card_ticket = card_ticket or self.get_jsapi_card_ticket()
-
-        card_signature_dict = {
-            "nonce_str": nonce_str,
-            "api_ticket": card_ticket,
-            "timestamp": str(timestamp),
-            "code": code,
-            "openid": openid,
-            "card_id": card_id,
-        }
-        list_before_sign = sorted([str(x) for x in card_signature_dict.values()])
-        str_to_sign = "".join(list_before_sign).encode()
-        card_ext = JsApiCardExt(
-            code=code,
-            openid=openid,
-            timestamp=str(timestamp),
-            fixed_begintimestamp=fixed_begintimestamp,
-            outer_str=outer_str,
-            nonce_str=nonce_str,
-            signature=hashlib.sha1(str_to_sign).hexdigest(),
-        )
-
-        return card_ext
+        pass

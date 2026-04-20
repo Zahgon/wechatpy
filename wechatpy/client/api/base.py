@@ -19,16 +19,16 @@ class BaseWeChatAPI:
 
     @property
     def access_token(self):
-        return self._client.access_token
+        pass
 
     @property
     def session(self):
-        return self._client.session
+        pass
 
     @property
     def appid(self):
-        return self._client.appid
+        pass
 
     @property
     def secret(self):
-        return self._client.secret
+        pass

@@ -109,18 +109,7 @@ def rsa_decrypt(encrypted_data, pem, password=None):
     :param password: RSA private key pass phrase
     :return: 解密后的 binary
     """
-    encrypted_data = to_binary(encrypted_data)
-    pem = to_binary(pem)
-    private_key = serialization.load_pem_private_key(pem, password)
-    data = private_key.decrypt(
-        encrypted_data,
-        padding=padding.OAEP(
-            mgf=padding.MGF1(hashes.SHA1()),
-            algorithm=hashes.SHA1(),
-            label=None,
-        ),
-    )
-    return data
+    pass
 
 
 def calculate_signature_rsa(private_key, request_method, request_path, request_body, timestamp=None, nonce_str=None):

@@ -44,9 +44,7 @@ class WeChatInvoice(BaseWeChatAPI):
         :param encrypt_code: 加密code
         :return: 发票信息
         """
-        url = "card/invoice/reimburse/getinvoiceinfo"
-        data = {"card_id": card_id, "encrypt_code": encrypt_code}
-        return self._post(url, data=data)
+        pass
 
     def get_info_batch(self, item_list: List[Dict[str, str]]) -> dict:
         """批量查询电子发票
@@ -65,12 +63,7 @@ class WeChatInvoice(BaseWeChatAPI):
             [{'card_id': 'id', 'encrypt_code': 'code'}...]
         :return: 电子发票信息
         """
-        if not item_list:
-            raise ValueError("the item_list cannot be empty")
-
-        url = "card/invoice/reimburse/getinvoiceinfobatch"
-        data = {"item_list": item_list}
-        return self._post(url, data=data)
+        pass
 
     def update_status(self, card_id: str, encrypt_code: str, reimburse_status: str) -> dict:
         """更新发票状态
@@ -102,10 +95,7 @@ class WeChatInvoice(BaseWeChatAPI):
         :param reimburse_status: 发报销状态
         :return: 更新结果
         """
-        self._validate_invoice_reimburse(reimburse_status)
-        url = "card/invoice/reimburse/updateinvoicestatus"
-        data = {"card_id": card_id, "encrypt_code": encrypt_code, "reimburse_status": reimburse_status}
-        return self._post(url, data=data)
+        pass
 
     def update_status_batch(self, openid: str, reimburse_status: str, invoice_list: List[Dict[str, str]]) -> dict:
         """批量更新发票状态
@@ -137,17 +127,8 @@ class WeChatInvoice(BaseWeChatAPI):
             [{'card_id': 'id', 'encrypt_code': 'code'}...]
         :return: 更新结果
         """
-        self._validate_invoice_reimburse(reimburse_status)
-        if not invoice_list:
-            raise ValueError("the invoice list cannot be empty")
-
-        url = "card/invoice/reimburse/updatestatusbatch"
-        data = {"openid": openid, "reimburse_status": reimburse_status, "invoice_list": invoice_list}
-        return self._post(url, data=data)
+        pass
 
     @staticmethod
     def _validate_invoice_reimburse(status: str) -> None:
-        if not status:
-            raise ValueError("the invoice reimburse_status cannot be empty")
-        if status not in invoice_reimburse_status_set:
-            raise ValueError(f"the invoice defer_status must be in the set of {invoice_reimburse_status_set!r}")
+        pass

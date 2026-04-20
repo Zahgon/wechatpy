@@ -21,15 +21,7 @@ class WeChatWiFi(BaseWeChatAPI):
         :param page_size: 可选，每页的个数，默认20个，最大20个
         :return: 返回的 JSON 数据包
         """
-        res = self._post(
-            "shop/list",
-            data={
-                "pageindex": page_index,
-                "pagesize": page_size,
-            },
-            result_processor=lambda x: x["data"],
-        )
-        return res
+        pass
 
     def get_shop(self, shop_id=0):
         """
@@ -39,14 +31,7 @@ class WeChatWiFi(BaseWeChatAPI):
         :param shop_id: 门店 ID
         :return: 返回的 JSON 数据包
         """
-        res = self._post(
-            "shop/get",
-            data={
-                "shop_id": shop_id,
-            },
-            result_processor=lambda x: x["data"],
-        )
-        return res
+        pass
 
     def add_device(self, shop_id, ssid, password, bssid):
         """
@@ -62,15 +47,7 @@ class WeChatWiFi(BaseWeChatAPI):
         :param bssid: 无线网络设备无线mac地址，格式冒号分隔，字符长度17个，并且字母小写
         :return: 返回的 JSON 数据包
         """
-        return self._post(
-            "device/add",
-            data={
-                "shop_id": shop_id,
-                "ssid": ssid,
-                "password": password,
-                "bssid": bssid,
-            },
-        )
+        pass
 
     def list_devices(self, shop_id=None, page_index=1, page_size=20):
         """
@@ -84,9 +61,7 @@ class WeChatWiFi(BaseWeChatAPI):
         :param page_size: 可选，每页的个数，默认20个，最大20个
         :return: 返回的 JSON 数据包
         """
-        data = optionaldict(shop_id=shop_id, pageindex=page_index, pagesize=page_size)
-        res = self._post("device/list", data=data, result_processor=lambda x: x["data"])
-        return res
+        pass
 
     def delete_device(self, bssid):
         """
@@ -98,7 +73,7 @@ class WeChatWiFi(BaseWeChatAPI):
         :param bssid: 无线网络设备无线mac地址，格式冒号分隔，字符长度17个，并且字母小写
         :return: 返回的 JSON 数据包
         """
-        return self._post("device/delete", data={"bssid": bssid})
+        pass
 
     def get_qrcode_url(self, shop_id, img_id):
         """
@@ -112,15 +87,7 @@ class WeChatWiFi(BaseWeChatAPI):
                        1-桌贴（二维码），100mm×100mm(宽×高)，可直接张贴
         :return: 二维码图片网址
         """
-        res = self._post(
-            "qrcode/get",
-            data={
-                "shop_id": shop_id,
-                "img_id": img_id,
-            },
-            result_processor=lambda x: x["data"]["qrcode_url"],
-        )
-        return res
+        pass
 
     def set_homepage(self, shop_id, template_id, url=None):
         """
@@ -134,13 +101,7 @@ class WeChatWiFi(BaseWeChatAPI):
         :param url: 自定义链接，当template_id为1时必填
         :return: 返回的 JSON 数据包
         """
-        data = {
-            "shop_id": shop_id,
-            "template_id": template_id,
-        }
-        if url:
-            data["struct"] = {"url": url}
-        return self._post("homepage/set", data=data)
+        pass
 
     def get_homepage(self, shop_id):
         """
@@ -152,12 +113,7 @@ class WeChatWiFi(BaseWeChatAPI):
         :param shop_id: 门店 ID
         :return: 返回的 JSON 数据包
         """
-        res = self._post(
-            "homepage/get",
-            data={"shop_id": shop_id},
-            result_processor=lambda x: x["data"],
-        )
-        return res
+        pass
 
     def list_statistics(self, begin_date, end_date, shop_id=-1):
         """
@@ -171,13 +127,4 @@ class WeChatWiFi(BaseWeChatAPI):
         :param shop_id: 可选，门店 ID，按门店ID搜索，-1为总统计
         :return: 返回的 JSON 数据包
         """
-        if isinstance(begin_date, (datetime, date)):
-            begin_date = begin_date.strftime("%Y-%m-%d")
-        if isinstance(end_date, (datetime, date)):
-            end_date = end_date.strftime("%Y-%m-%d")
-        res = self._post(
-            "statistics/list",
-            data={"begin_date": begin_date, "end_date": end_date, "shop_id": shop_id},
-            result_processor=lambda x: x["data"],
-        )
-        return res
+        pass

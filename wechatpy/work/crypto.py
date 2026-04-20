@@ -19,7 +19,7 @@ class WeChatCrypto(BaseWeChatCrypto):
         return self._check_signature(signature, timestamp, nonce, echo_str, PrpCrypto)
 
     def encrypt_message(self, msg, nonce, timestamp=None):
-        return self._encrypt_message(msg, nonce, timestamp, PrpCrypto)
+        pass
 
     def decrypt_message(self, msg, signature, timestamp, nonce):
         return self._decrypt_message(msg, signature, timestamp, nonce, PrpCrypto)

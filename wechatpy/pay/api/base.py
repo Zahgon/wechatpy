@@ -19,16 +19,16 @@ class BaseWeChatPayAPI:
 
     @property
     def appid(self):
-        return self._client.appid
+        pass
 
     @property
     def sub_appid(self):
-        return self._client.sub_appid
+        pass
 
     @property
     def mch_id(self):
-        return self._client.mch_id
+        pass
 
     @property
     def sub_mch_id(self):
-        return self._client.sub_mch_id
+        pass

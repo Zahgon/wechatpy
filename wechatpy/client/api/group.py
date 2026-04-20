@@ -96,14 +96,7 @@ class WeChatGroup(BaseWeChatAPI):
             res = client.group.move_user('openid', 1234)
 
         """
-        data = {"to_groupid": group_id}
-        if isinstance(user_id, (tuple, list)):
-            endpoint = "groups/members/batchupdate"
-            data["openid_list"] = user_id
-        else:
-            endpoint = "groups/members/update"
-            data["openid"] = user_id
-        return self._post(endpoint, data=data)
+        pass
 
     def delete(self, group_id):
         """

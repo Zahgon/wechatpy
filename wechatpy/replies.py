@@ -30,8 +30,7 @@ REPLY_TYPES = {}
 
 def register_reply(reply_type):
     def register(cls):
-        REPLY_TYPES[reply_type] = cls
-        return cls
+        pass
 
     return register
 
@@ -119,11 +118,11 @@ class ImageReply(BaseReply):
 
     @property
     def media_id(self):
-        return self.image
+        pass
 
     @media_id.setter
     def media_id(self, value):
-        self.image = value
+        pass
 
 
 @register_reply("voice")
@@ -139,11 +138,11 @@ class VoiceReply(BaseReply):
 
     @property
     def media_id(self):
-        return self.voice
+        pass
 
     @media_id.setter
     def media_id(self, value):
-        self.voice = value
+        pass
 
 
 @register_reply("video")
@@ -159,33 +158,27 @@ class VideoReply(BaseReply):
 
     @property
     def media_id(self):
-        return self.video.get("media_id")
+        pass
 
     @media_id.setter
     def media_id(self, value):
-        video = self.video
-        video["media_id"] = value
-        self.video = video
+        pass
 
     @property
     def title(self):
-        return self.video.get("title")
+        pass
 
     @title.setter
     def title(self, value):
-        video = self.video
-        video["title"] = value
-        self.video = video
+        pass
 
     @property
     def description(self):
-        return self.video.get("description")
+        pass
 
     @description.setter
     def description(self, value):
-        video = self.video
-        video["description"] = value
-        self.video = video
+        pass
 
 
 @register_reply("music")
@@ -201,53 +194,43 @@ class MusicReply(BaseReply):
 
     @property
     def thumb_media_id(self):
-        return self.music.get("thumb_media_id")
+        pass
 
     @thumb_media_id.setter
     def thumb_media_id(self, value):
-        music = self.music
-        music["thumb_media_id"] = value
-        self.music = music
+        pass
 
     @property
     def title(self):
-        return self.music.get("title")
+        pass
 
     @title.setter
     def title(self, value):
-        music = self.music
-        music["title"] = value
-        self.music = music
+        pass
 
     @property
     def description(self):
-        return self.music.get("description")
+        pass
 
     @description.setter
     def description(self, value):
-        music = self.music
-        music["description"] = value
-        self.music = music
+        pass
 
     @property
     def music_url(self):
-        return self.music.get("music_url")
+        pass
 
     @music_url.setter
     def music_url(self, value):
-        music = self.music
-        music["music_url"] = value
-        self.music = music
+        pass
 
     @property
     def hq_music_url(self):
-        return self.music.get("hq_music_url")
+        pass
 
     @hq_music_url.setter
     def hq_music_url(self, value):
-        music = self.music
-        music["hq_music_url"] = value
-        self.music = music
+        pass
 
 
 @register_reply("news")
@@ -262,11 +245,7 @@ class ArticlesReply(BaseReply):
     articles = ArticlesField("Articles", [])
 
     def add_article(self, article):
-        if len(self.articles) == 10:
-            raise AttributeError("Can't add more than 10 articles in an ArticlesReply")
-        articles = self.articles
-        articles.append(article)
-        self.articles = articles
+        pass
 
 
 @register_reply("transfer_customer_service")
@@ -345,25 +324,4 @@ def deserialize_reply(xml, update_time=False):
     :raises ValueError: 不能辨识的reply xml
     :rtype: wechatpy.replies.BaseReply
     """
-    if not xml:
-        return EmptyReply()
-
-    try:
-        reply_dict = xmltodict.parse(xml)["xml"]
-        msg_type = reply_dict["MsgType"]
-    except (xmltodict.expat.ExpatError, KeyError):
-        raise ValueError("bad reply xml")
-    if msg_type not in REPLY_TYPES:
-        raise ValueError("unknown reply type")
-
-    cls = REPLY_TYPES[msg_type]
-    kwargs = {}
-    for attr, field in cls._fields.items():
-        if field.name in reply_dict:
-            str_value = reply_dict[field.name]
-            kwargs[attr] = field.from_xml(str_value)
-
-    if update_time:
-        kwargs["time"] = time.time()
-
-    return cls(**kwargs)
+    pass

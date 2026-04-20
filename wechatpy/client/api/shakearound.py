@@ -14,12 +14,7 @@ class WeChatShakeAround(BaseWeChatAPI):
 
     @classmethod
     def _to_timestamp(cls, date):
-        if isinstance(date, str):
-            date = datetime.strptime(date, "%Y-%m-%d %H:%M:%S")
-        if isinstance(date, datetime):
-            timestamp = int(time.mktime(date.timetuple()))
-            return timestamp
-        return int(date)
+        pass
 
     def apply_device_id(self, quantity, reason, poi_id=None, comment=None):
         """
@@ -33,17 +28,7 @@ class WeChatShakeAround(BaseWeChatAPI):
         :param comment: 可选，备注，不超过15个汉字或30个英文字母
         :return: 申请的设备信息
         """
-        data = optionaldict()
-        data["quantity"] = quantity
-        data["apply_reason"] = reason
-        data["poi_id"] = poi_id
-        data["comment"] = comment
-        res = self._post(
-            "shakearound/device/applyid",
-            data=data,
-            result_processor=lambda x: x["data"],
-        )
-        return res
+        pass
 
     def update_device(self, device_id=None, uuid=None, major=None, minor=None, comment=None):
         """
@@ -58,15 +43,7 @@ class WeChatShakeAround(BaseWeChatAPI):
         :param comment: 设备的备注信息，不超过15个汉字或30个英文字母。
         :return: 返回的 JSON 数据包
         """
-        data = optionaldict()
-        data["comment"] = comment
-        data["device_identifier"] = {
-            "device_id": device_id,
-            "uuid": uuid,
-            "major": major,
-            "minor": minor,
-        }
-        return self._post("shakearound/device/update", data=data)
+        pass
 
     def bind_device_location(self, poi_id, device_id=None, uuid=None, major=None, minor=None):
         """
@@ -81,15 +58,7 @@ class WeChatShakeAround(BaseWeChatAPI):
         :param minor: minor
         :return: 返回的 JSON 数据包
         """
-        data = optionaldict()
-        data["poi_id"] = poi_id
-        data["device_identifier"] = {
-            "device_id": device_id,
-            "uuid": uuid,
-            "major": major,
-            "minor": minor,
-        }
-        return self._post("shakearound/device/bindlocation", data=data)
+        pass
 
     def search_device(self, identifiers=None, apply_id=None, begin=0, count=10):
         """
@@ -103,14 +72,7 @@ class WeChatShakeAround(BaseWeChatAPI):
         :param count: 待查询的设备个数
         :return: 设备列表
         """
-        data = optionaldict()
-        data["begin"] = begin
-        data["count"] = count
-        data["apply_id"] = apply_id
-        if identifiers:
-            data["device_identifiers"] = identifiers
-        res = self._post("shakearound/device/search", data=data, result_processor=lambda x: x["data"])
-        return res
+        pass
 
     def add_page(self, title, description, icon_url, page_url, comment=None):
         """
@@ -126,14 +88,7 @@ class WeChatShakeAround(BaseWeChatAPI):
         :param comment: 可选，页面的备注信息，不超过15个字
         :return: 页面信息
         """
-        data = optionaldict()
-        data["title"] = title
-        data["description"] = description
-        data["icon_url"] = icon_url
-        data["page_url"] = page_url
-        data["comment"] = comment
-        res = self._post("shakearound/page/add", data=data, result_processor=lambda x: x["data"])
-        return res
+        pass
 
     def update_page(self, page_id, title, description, icon_url, page_url, comment=None):
         """
@@ -150,15 +105,7 @@ class WeChatShakeAround(BaseWeChatAPI):
         :param comment: 可选，页面的备注信息，不超过15个字
         :return: 页面信息
         """
-        data = optionaldict()
-        data["page_id"] = page_id
-        data["title"] = title
-        data["description"] = description
-        data["icon_url"] = icon_url
-        data["page_url"] = page_url
-        data["comment"] = comment
-        res = self._post("shakearound/page/update", data=data, result_processor=lambda x: x["data"])
-        return res
+        pass
 
     def search_pages(self, page_ids=None, begin=0, count=10):
         """
@@ -171,15 +118,7 @@ class WeChatShakeAround(BaseWeChatAPI):
         :param count: 待查询的页面个数
         :return: 页面查询结果信息
         """
-        if not page_ids:
-            data = {"type": 2, "begin": begin, "count": count}
-        else:
-            if not isinstance(page_ids, (tuple, list)):
-                page_ids = [page_ids]
-            data = {"type": 1, "page_ids": page_ids}
-
-        res = self._post("shakearound/page/search", data=data, result_processor=lambda x: x["data"])
-        return res
+        pass
 
     def delete_page(self, page_id):
         """
@@ -190,7 +129,7 @@ class WeChatShakeAround(BaseWeChatAPI):
         :param page_id: 指定页面的id列表
         :return: 返回的 JSON 数据包
         """
-        return self._post("shakearound/page/delete", data={"page_id": page_id})
+        pass
 
     def add_material(self, media_file, media_type="icon"):
         """
@@ -202,13 +141,7 @@ class WeChatShakeAround(BaseWeChatAPI):
         :param media_type: 摇一摇素材类型, 取值为 icon或者 license, 默认 icon.
         :return: 上传的素材信息
         """
-        res = self._post(
-            "shakearound/material/add",
-            files={"media": media_file},
-            params={"type": media_type},
-            result_processor=lambda x: x["data"],
-        )
-        return res
+        pass
 
     def bind_device_pages(self, page_ids, bind, append, device_id=None, uuid=None, major=None, minor=None):
         """
@@ -225,20 +158,7 @@ class WeChatShakeAround(BaseWeChatAPI):
         :param minor: minor
         :return: 返回的 JSON 数据包
         """
-        if not isinstance(page_ids, (tuple, list)):
-            page_ids = [page_ids]
-        data = {
-            "page_ids": page_ids,
-            "bind": int(bind),
-            "append": int(append),
-            "device_identifier": {
-                "device_id": device_id,
-                "uuid": uuid,
-                "major": major,
-                "minor": minor,
-            },
-        }
-        return self._post("shakearound/device/bindpage", data=data)
+        pass
 
     def get_shake_info(self, ticket):
         """
@@ -249,12 +169,7 @@ class WeChatShakeAround(BaseWeChatAPI):
         :param ticket: 摇周边业务的ticket，可在摇到的URL中得到，ticket生效时间为30分钟
         :return: 设备及用户信息
         """
-        res = self._post(
-            "shakearound/user/getshakeinfo",
-            data={"ticket": ticket},
-            result_processor=lambda x: x["data"],
-        )
-        return res
+        pass
 
     def get_device_statistics(self, begin_date, end_date, device_id=None, uuid=None, major=None, minor=None):
         """
@@ -268,22 +183,7 @@ class WeChatShakeAround(BaseWeChatAPI):
         :param major: major
         :param minor: minor
         """
-        data = {
-            "device_identifier": {
-                "device_id": device_id,
-                "uuid": uuid,
-                "major": major,
-                "minor": minor,
-            },
-            "begin_date": self._to_timestamp(begin_date),
-            "end_date": self._to_timestamp(end_date),
-        }
-        res = self._post(
-            "shakearound/statistics/device",
-            data=data,
-            result_processor=lambda x: x["data"],
-        )
-        return res
+        pass
 
     def get_page_statistics(self, page_id, begin_date, end_date):
         """
@@ -296,16 +196,7 @@ class WeChatShakeAround(BaseWeChatAPI):
         :param end_date: 结束时间，最长时间跨度为30天
         :return: 统计数据
         """
-        res = self._post(
-            "shakearound/statistics/page",
-            data={
-                "page_id": page_id,
-                "begin_date": self._to_timestamp(begin_date),
-                "end_date": self._to_timestamp(end_date),
-            },
-            result_processor=lambda x: x["data"],
-        )
-        return res
+        pass
 
     def get_apply_status(self, apply_id):
         """
@@ -316,11 +207,4 @@ class WeChatShakeAround(BaseWeChatAPI):
         :param apply_id: 批次ID，申请设备ID时所返回的批次ID
         :return: 批次状态信息
         """
-        res = self._post(
-            "shakearound/device/applystatus",
-            data={
-                "apply_id": apply_id,
-            },
-            result_processor=lambda x: x["data"],
-        )
-        return res
+        pass

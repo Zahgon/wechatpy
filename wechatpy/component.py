@@ -60,7 +60,7 @@ class BaseWeChatComponent:
 
     @property
     def component_verify_ticket(self):
-        return self.session.get(f"{self.component_appid}_component_verify_ticket")
+        pass
 
     def _request(self, method, url_or_endpoint, **kwargs):
         if not url_or_endpoint.startswith(("http://", "https://")):
@@ -170,18 +170,7 @@ class BaseWeChatComponent:
     @property
     def access_token(self):
         """WeChat component access token"""
-        access_token = self.session.get(f"{self.component_appid}_component_access_token")
-        if access_token:
-            if not self.expires_at:
-                # user provided access_token, just return it
-                return access_token
-
-            timestamp = time.time()
-            if self.expires_at - timestamp > 60:
-                return access_token
-
-        self.fetch_access_token()
-        return self.session.get(f"{self.component_appid}_component_access_token")
+        pass
 
     def get(self, url, **kwargs):
         return self._request(method="get", url_or_endpoint=url, **kwargs)
@@ -194,25 +183,19 @@ class WeChatComponent(BaseWeChatComponent):
     PRE_AUTH_URL = "https://mp.weixin.qq.com/cgi-bin/componentloginpage"
 
     def get_pre_auth_url(self, redirect_uri):
-        redirect_uri = quote(redirect_uri, safe=b"")
-        return f"{self.PRE_AUTH_URL}?component_appid={self.component_appid}&pre_auth_code={self.create_preauthcode()['pre_auth_code']}&redirect_uri={redirect_uri}"
+        pass
 
     def get_pre_auth_url_m(self, redirect_uri):
         """
         快速获取pre auth url，可以直接微信中发送该链接，直接授权
         """
-        url = "https://mp.weixin.qq.com/safe/bindcomponent?action=bindcomponent&auth_type=3&no_scan=1&"
-        redirect_uri = quote(redirect_uri, safe="")
-        return f"{url}component_appid={self.component_appid}&pre_auth_code={self.create_preauthcode()['pre_auth_code']}&redirect_uri={redirect_uri}"
+        pass
 
     def create_preauthcode(self):
         """
         获取预授权码
         """
-        return self.post(
-            "/component/api_create_preauthcode",
-            data={"component_appid": self.component_appid},
-        )
+        pass
 
     def _query_auth(self, authorization_code):
         """
@@ -283,13 +266,7 @@ class WeChatComponent(BaseWeChatComponent):
 
         :params authorizer_appid: 授权方appid
         """
-        return self.post(
-            "/component/api_get_authorizer_info",
-            data={
-                "component_appid": self.component_appid,
-                "authorizer_appid": authorizer_appid,
-            },
-        )
+        pass
 
     def get_authorizer_list(self, offset=0, count=500):
         """
@@ -298,14 +275,7 @@ class WeChatComponent(BaseWeChatComponent):
         :params offset: 偏移位置/起始位置
         :params count: 拉取数量
         """
-        return self.post(
-            "/component/api_get_authorizer_list",
-            data={
-                "component_appid": self.component_appid,
-                "offset": offset,
-                "count": count,
-            },
-        )
+        pass
 
     def get_authorizer_option(self, authorizer_appid, option_name):
         """
@@ -314,14 +284,7 @@ class WeChatComponent(BaseWeChatComponent):
         :params authorizer_appid: 授权公众号appid
         :params option_name: 选项名称
         """
-        return self.post(
-            "/component/api_get_authorizer_option",
-            data={
-                "component_appid": self.component_appid,
-                "authorizer_appid": authorizer_appid,
-                "option_name": option_name,
-            },
-        )
+        pass
 
     def set_authorizer_option(self, authorizer_appid, option_name, option_value):
         """
@@ -331,15 +294,7 @@ class WeChatComponent(BaseWeChatComponent):
         :params option_name: 选项名称
         :params option_value: 设置的选项值
         """
-        return self.post(
-            "/component/api_set_authorizer_option",
-            data={
-                "component_appid": self.component_appid,
-                "authorizer_appid": authorizer_appid,
-                "option_name": option_name,
-                "option_value": option_value,
-            },
-        )
+        pass
 
     def get_client_by_appid(self, authorizer_appid):
         """
@@ -347,22 +302,7 @@ class WeChatComponent(BaseWeChatComponent):
 
         :params authorizer_appid: 授权公众号appid
         """
-        access_token_key = f"{authorizer_appid}_access_token"
-        refresh_token_key = f"{authorizer_appid}_refresh_token"
-        access_token = self.session.get(access_token_key)
-        refresh_token = self.session.get(refresh_token_key)
-        assert refresh_token
-
-        if not access_token:
-            ret = self.refresh_authorizer_token(authorizer_appid, refresh_token)
-            access_token = ret["authorizer_access_token"]
-            access_token_key = f"{authorizer_appid}_access_token"
-            expires_in = 7200
-            if "expires_in" in ret:
-                expires_in = ret["expires_in"]
-            self.session.set(access_token_key, access_token, expires_in)
-
-        return WeChatComponentClient(authorizer_appid, self, session=self.session)
+        pass
 
     def parse_message(self, msg, msg_signature, timestamp, nonce):
         """
@@ -390,7 +330,7 @@ class WeChatComponent(BaseWeChatComponent):
 
         :params authorizer_appid: 授权公众号appid
         """
-        return ComponentOAuth(self, authorizer_appid)
+        pass
 
 
 class ComponentOAuth:
@@ -419,26 +359,7 @@ class ComponentOAuth:
         :param scope: 可选，微信公众号 OAuth2 scope，默认为 ``snsapi_base``
         :param state: 可选，重定向后会带上state参数，开发者可以填写任意参数值，最多128字节
         """
-        redirect_uri = quote(redirect_uri, safe=b"")
-        url_list = [
-            self.OAUTH_BASE_URL,
-            "oauth2/authorize?appid=",
-            self.app_id,
-            "&redirect_uri=",
-            redirect_uri,
-            "&response_type=code&scope=",
-            scope,
-        ]
-        if state:
-            url_list.extend(["&state=", state])
-        url_list.extend(
-            [
-                "&component_appid=",
-                self.component.component_appid,
-            ]
-        )
-        url_list.append("#wechat_redirect")
-        return "".join(url_list)
+        pass
 
     def fetch_access_token(self, code):
         """获取 access_token
@@ -469,22 +390,7 @@ class ComponentOAuth:
         :param refresh_token: OAuth2 refresh token
         :return: JSON 数据包
         """
-        res = self._get(
-            "sns/oauth2/component/refresh_token",
-            params={
-                "appid": self.app_id,
-                "grant_type": "refresh_token",
-                "refresh_token": refresh_token,
-                "component_appid": self.component.component_appid,
-                "component_access_token": self.component.access_token,
-            },
-        )
-        self.access_token = res["access_token"]
-        self.open_id = res["openid"]
-        self.refresh_token = res["refresh_token"]
-        self.expires_in = res["expires_in"]
-        self.scope = res["scope"]
-        return res
+        pass
 
     def get_user_info(self, openid=None, access_token=None, lang="zh_CN"):
         """获取用户基本信息（需授权作用域为snsapi_userinfo）
@@ -496,12 +402,7 @@ class ComponentOAuth:
         :param lang: 可选，语言偏好, 默认为 ``zh_CN``
         :return: JSON 数据包
         """
-        openid = openid or self.open_id
-        access_token = access_token or self.access_token
-        return self._get(
-            "sns/userinfo",
-            params={"access_token": access_token, "openid": openid, "lang": lang},
-        )
+        pass
 
     def _request(self, method, url_or_endpoint, **kwargs):
         if not url_or_endpoint.startswith(("http://", "https://")):

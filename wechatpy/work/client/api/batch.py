@@ -29,18 +29,7 @@ class WeChatBatch(BaseWeChatAPI):
         :param to_invite: 是否邀请新建的成员使用企业微信（将通过微信服务通知或短信或邮件下发邀请，每天自动下发一次，最多持续3个工作日），默认值为true。
         :return: 返回的 JSON 数据包
         """
-        return self._post(
-            "batch/syncuser",
-            data={
-                "media_id": media_id,
-                "to_invite": to_invite,
-                "callback": {
-                    "url": url,
-                    "token": token,
-                    "encodingaeskey": encoding_aes_key,
-                },
-            },
-        )
+        pass
 
     def replace_user(self, url, token, encoding_aes_key, media_id, to_invite=True):
         """
@@ -55,18 +44,7 @@ class WeChatBatch(BaseWeChatAPI):
         :param to_invite: 是否邀请新建的成员使用企业微信（将通过微信服务通知或短信或邮件下发邀请，每天自动下发一次，最多持续3个工作日），默认值为true。
         :return: 返回的 JSON 数据包
         """
-        return self._post(
-            "batch/replaceuser",
-            data={
-                "media_id": media_id,
-                "to_invite": to_invite,
-                "callback": {
-                    "url": url,
-                    "token": token,
-                    "encodingaeskey": encoding_aes_key,
-                },
-            },
-        )
+        pass
 
     def replace_party(self, url, token, encoding_aes_key, media_id):
         """
@@ -80,17 +58,7 @@ class WeChatBatch(BaseWeChatAPI):
         :param media_id: 上传的csv文件的media_id
         :return: 返回的 JSON 数据包
         """
-        return self._post(
-            "batch/replaceparty",
-            data={
-                "media_id": media_id,
-                "callback": {
-                    "url": url,
-                    "token": token,
-                    "encodingaeskey": encoding_aes_key,
-                },
-            },
-        )
+        pass
 
     def get_result(self, job_id):
         """
@@ -101,7 +69,7 @@ class WeChatBatch(BaseWeChatAPI):
         :param job_id: 异步任务id，最大长度为64字符
         :return: 返回的 JSON 数据包
         """
-        return self._get("batch/getresult", params={"jobid": job_id})
+        pass
 
     def invite(self, user=None, party=None, tag=None):
         """
@@ -116,5 +84,4 @@ class WeChatBatch(BaseWeChatAPI):
         :param tag: 成员ID列表, 最多支持100个。
         :return: 返回的 JSON 数据包
         """
-        data = optionaldict(user=user, party=party, tag=tag)
-        return self._post("batch/invite", data=data)
+        pass

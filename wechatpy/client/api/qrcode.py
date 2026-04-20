@@ -59,9 +59,7 @@ class WeChatQRCode(BaseWeChatAPI):
         >>>    res = client.qrcode.show('ticket data')
 
         """
-        if isinstance(ticket, dict):
-            ticket = ticket["ticket"]
-        return requests.get(url="https://mp.weixin.qq.com/cgi-bin/showqrcode", params={"ticket": ticket})
+        pass
 
     @classmethod
     def get_url(cls, ticket):
@@ -82,7 +80,4 @@ class WeChatQRCode(BaseWeChatAPI):
         >>>    url = client.qrcode.get_url('ticket data')
 
         """
-        if isinstance(ticket, dict):
-            ticket = ticket["ticket"]
-        ticket = quote(ticket)
-        return f"https://mp.weixin.qq.com/cgi-bin/showqrcode?ticket={ticket}"
+        pass

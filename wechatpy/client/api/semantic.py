@@ -42,16 +42,4 @@ class WeChatSemantic(BaseWeChatAPI):
             )
 
         """
-        if isinstance(category, (tuple, list)):
-            category = ",".join(category)
-
-        data = optionaldict()
-        data["query"] = query
-        data["category"] = category
-        data["uid"] = uid
-        data["latitude"] = latitude
-        data["longitude"] = longitude
-        data["city"] = city
-        data["region"] = region
-        data["appid"] = self._client.appid
-        return self._post(url="https://api.weixin.qq.com/semantic/semproxy/search", data=data)
+        pass

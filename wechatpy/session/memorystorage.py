@@ -11,9 +11,7 @@ class MemoryStorage(SessionStorage):
         return self._data.get(key, default)
 
     def set(self, key, value, ttl=None):
-        if value is None:
-            return
-        self._data[key] = value
+        pass
 
     def delete(self, key):
         self._data.pop(key, None)

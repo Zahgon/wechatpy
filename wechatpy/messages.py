@@ -18,16 +18,14 @@ COMPONENT_MESSAGE_TYPES = {}
 
 def register_message(msg_type):
     def register(cls):
-        MESSAGE_TYPES[msg_type] = cls
-        return cls
+        pass
 
     return register
 
 
 def register_component_message(msg_type):
     def register(cls):
-        COMPONENT_MESSAGE_TYPES[msg_type] = cls
-        return cls
+        pass
 
     return register
 
@@ -153,7 +151,7 @@ class LocationMessage(BaseMessage):
 
     @property
     def location(self):
-        return self.location_x, self.location_y
+        pass
 
 
 @register_message("link")

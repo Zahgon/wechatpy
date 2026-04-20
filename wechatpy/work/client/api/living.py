@@ -98,17 +98,7 @@ class WeChatLiving(BaseWeChatAPI):
         :param remind_time: 指定直播开始前多久提醒用户，相对于 living_start 前的秒数，默认为 0
         :return:
         """
-        data = optionaldict(
-            livingid=livingid,
-            theme=theme,
-            living_start=living_start,
-            living_duration=living_duration,
-            type=type,
-            description=description,
-            remind_time=remind_time,
-        )
-
-        return self._post("living/modify", data=data)
+        pass
 
     def cancel(self, livingid: str):
         """
@@ -120,11 +110,7 @@ class WeChatLiving(BaseWeChatAPI):
         :param livingid: 直播 id，仅允许取消预约状态下的直播 id
         :return:
         """
-        data = optionaldict(
-            livingid=livingid,
-        )
-
-        return self._post("living/cancel", data=data)
+        pass
 
     def delete_replay_data(self, livingid: str):
         """
@@ -136,11 +122,7 @@ class WeChatLiving(BaseWeChatAPI):
         :param livingid: 直播 id，仅允许取消预约状态下的直播 id
         :return:
         """
-        data = optionaldict(
-            livingid=livingid,
-        )
-
-        return self._post("living/delete_replay_data", data=data)
+        pass
 
     def get_living_code(self, livingid: str, openid: str):
         """
@@ -153,12 +135,7 @@ class WeChatLiving(BaseWeChatAPI):
         :param openid: 微信用户的openid
         :return:
         """
-        data = optionaldict(
-            livingid=livingid,
-            openid=openid,
-        )
-
-        return self._post("living/get_living_code", data=data)
+        pass
 
     def get_user_all_livingid(self, userid: str, cursor: str = None, limit: int = 100):
         """
@@ -172,13 +149,7 @@ class WeChatLiving(BaseWeChatAPI):
         :param limit: 上次拉取的数据量，默认值和最大值都为 100
         :return:
         """
-        data = optionaldict(
-            userid=userid,
-            cursor=cursor,
-            limit=limit,
-        )
-
-        return self._post("living/get_user_all_livingid", data=data)
+        pass
 
     def get_living_info(self, livingid: str):
         """
@@ -190,9 +161,7 @@ class WeChatLiving(BaseWeChatAPI):
         :param livingid: 直播 id，仅允许取消预约状态下的直播 id
         :return:
         """
-        params = {"livingid": livingid}
-
-        return self._get("living/get_living_info", params=params)
+        pass
 
     def get_watch_stat(self, livingid: str, next_key: str = "0"):
         """
@@ -205,12 +174,7 @@ class WeChatLiving(BaseWeChatAPI):
         :param next_key: 上一次调用时返回的 next_key，初次调用可以填 "0"
         :return:
         """
-        data = optionaldict(
-            livingid=livingid,
-            next_key=next_key,
-        )
-
-        return self._post("living/get_watch_stat", data=data)
+        pass
 
     def get_living_share_info(self, ww_share_code: str):
         """
@@ -222,8 +186,4 @@ class WeChatLiving(BaseWeChatAPI):
         :param ww_share_code: “推广产品”直播观众跳转小程序商城时会在小程序 path 中带上 ww_share_code=xxxxx 参数
         :return:
         """
-        data = optionaldict(
-            ww_share_code=ww_share_code,
-        )
-
-        return self._post("living/get_living_share_info", data=data)
+        pass

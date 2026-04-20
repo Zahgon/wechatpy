@@ -38,102 +38,31 @@ class WeChatKFMessage(BaseWeChatAPI):
         :type msg: dict | None
         :return: 接口调用结果
         """
-        msg = msg or {}
-        data = {
-            "touser": user_id,
-            "open_kfid": open_kfid,
-        }
-        if msgid:
-            data["msgid"] = msgid
-        data.update(msg)
-        return self._post("kf/send_msg", data=data)
+        pass
 
     def send_text(self, user_id, open_kfid, content, msgid=""):
-        return self.send(
-            user_id,
-            open_kfid,
-            msgid,
-            msg={"msgtype": "text", "text": {"content": content}},
-        )
+        pass
 
     def send_image(self, user_id, open_kfid, media_id, msgid=""):
-        return self.send(
-            user_id,
-            open_kfid,
-            msgid,
-            msg={"msgtype": "image", "image": {"media_id": media_id}},
-        )
+        pass
 
     def send_voice(self, user_id, open_kfid, media_id, msgid=""):
-        return self.send(
-            user_id,
-            open_kfid,
-            msgid,
-            msg={"msgtype": "voice", "voice": {"media_id": media_id}},
-        )
+        pass
 
     def send_video(self, user_id, open_kfid, media_id, msgid=""):
-        video_data = optionaldict()
-        video_data["media_id"] = media_id
-
-        return self.send(
-            user_id,
-            open_kfid,
-            msgid,
-            msg={"msgtype": "video", "video": dict(video_data)},
-        )
+        pass
 
     def send_file(self, user_id, open_kfid, media_id, msgid=""):
-        return self.send(
-            user_id,
-            open_kfid,
-            msgid,
-            msg={"msgtype": "file", "file": {"media_id": media_id}},
-        )
+        pass
 
     def send_articles_link(self, user_id, open_kfid, article, msgid=""):
-        articles_data = {
-            "title": article["title"],
-            "desc": article["desc"],
-            "url": article["url"],
-            "thumb_media_id": article["thumb_media_id"],
-        }
-        return self.send(
-            user_id,
-            open_kfid,
-            msgid,
-            msg={"msgtype": "news", "link": {"link": articles_data}},
-        )
+        pass
 
     def send_msgmenu(self, user_id, open_kfid, head_content, menu_list, tail_content, msgid=""):
-        return self.send(
-            user_id,
-            open_kfid,
-            msgid,
-            msg={
-                "msgtype": "msgmenu",
-                "msgmenu": {"head_content": head_content, "list": menu_list, "tail_content": tail_content},
-            },
-        )
+        pass
 
     def send_location(self, user_id, open_kfid, name, address, latitude, longitude, msgid=""):
-        return self.send(
-            user_id,
-            open_kfid,
-            msgid,
-            msg={
-                "msgtype": "location",
-                "msgmenu": {"name": name, "address": address, "latitude": latitude, "longitude": longitude},
-            },
-        )
+        pass
 
     def send_miniprogram(self, user_id, open_kfid, appid, title, thumb_media_id, pagepath, msgid=""):
-        return self.send(
-            user_id,
-            open_kfid,
-            msgid,
-            msg={
-                "msgtype": "miniprogram",
-                "msgmenu": {"appid": appid, "title": title, "thumb_media_id": thumb_media_id, "pagepath": pagepath},
-            },
-        )
+        pass

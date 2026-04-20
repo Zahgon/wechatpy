@@ -31,7 +31,7 @@ class IotClient(BaseWeChatClient):
 
     @property
     def access_token_key(self):
-        return f"{self.app_id}_{self.secret[:10]}_access_token"
+        pass
 
     def fetch_access_token(self):
         """Fetch access token"""

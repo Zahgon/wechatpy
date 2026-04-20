@@ -41,9 +41,7 @@ class WeChatSigner:
     @property
     def signature(self):
         """Get data signature"""
-        self._data.sort()
-        str_to_sign = self._delimiter.join(self._data)
-        return hashlib.sha1(str_to_sign).hexdigest()
+        pass
 
 
 def check_signature(token, signature, timestamp, nonce):

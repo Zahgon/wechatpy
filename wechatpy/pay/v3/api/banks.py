@@ -18,9 +18,7 @@ class WeChatBanks(BaseWeChatPayAPI):
         :param account_number: 银行账号
         :return: 返回的结果数据
         """
-        return self._get(
-            "capital/capitallhh/banks/search-banks-by-bank-account", params={"account_number": account_number}
-        )
+        pass
 
     def query_personal_banking(self, limit, offset=0):
         """
@@ -30,7 +28,7 @@ class WeChatBanks(BaseWeChatPayAPI):
         :param offset: 本次查询偏移量
         :return: 返回的结果数据
         """
-        return self._get("capital/capitallhh/banks/personal-banking", params={"offset": offset, "limit": limit})
+        pass
 
     def query_corporate_banking(self, limit, offset=0):
         """
@@ -40,7 +38,7 @@ class WeChatBanks(BaseWeChatPayAPI):
         :param offset: 本次查询偏移量
         :return: 返回的结果数据
         """
-        return self._get("capital/capitallhh/banks/corporate-banking", params={"offset": offset, "limit": limit})
+        pass
 
     def query_provinces(self):
         """
@@ -48,7 +46,7 @@ class WeChatBanks(BaseWeChatPayAPI):
 
         :return: 返回的结果数据
         """
-        return self._get("capital/capitallhh/areas/provinces")
+        pass
 
     def query_cities(self, province_code):
         """
@@ -57,7 +55,7 @@ class WeChatBanks(BaseWeChatPayAPI):
         :param province_code: 省份编码
         :return: 返回的结果数据
         """
-        return self._get(f"capital/capitallhh/areas/provinces/{province_code}/cities")
+        pass
 
     def query_branches(self, bank_alias_code, city_code, limit, offset=0):
         """
@@ -69,5 +67,4 @@ class WeChatBanks(BaseWeChatPayAPI):
         :param offset: 本次查询偏移量
         :return: 返回的结果数据
         """
-        query = {"city_code": city_code, "offset": offset, "limit": limit}
-        return self._get(f"capital/capitallhh/banks/{bank_alias_code}/branches", params=query)
+        pass

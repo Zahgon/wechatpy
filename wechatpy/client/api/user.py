@@ -50,10 +50,7 @@ class WeChatUser(BaseWeChatAPI):
         >>>    followers = client.user.get_followers()
 
         """
-        params = {}
-        if first_user_id:
-            params["next_openid"] = first_user_id
-        return self._get("user/get", params=params)
+        pass
 
     def iter_followers(self, first_user_id=None):
         """
@@ -73,18 +70,7 @@ class WeChatUser(BaseWeChatAPI):
         >>>        print(openid)
 
         """
-        while True:
-            follower_data = self.get_followers(first_user_id)
-            first_user_id = follower_data["next_openid"]
-            # 微信有个bug(或者叫feature)，没有下一页，也返回next_openid这个字段
-            # 所以要通过total_count和data的长度比较判断(比较麻烦，并且不稳定)
-            # 或者获得结果前先判断data是否存在
-            if "data" not in follower_data:
-                return
-            for openid in follower_data["data"]["openid"]:
-                yield openid
-            if not first_user_id:
-                return
+        pass
 
     def update_remark(self, user_id, remark):
         """
@@ -105,7 +91,7 @@ class WeChatUser(BaseWeChatAPI):
         >>>    client.user.update_remark('openid', 'Remark')
 
         """
-        return self._post("user/info/updateremark", data={"openid": user_id, "remark": remark})
+        pass
 
     def get_group_id(self, user_id):
         """
@@ -126,12 +112,7 @@ class WeChatUser(BaseWeChatAPI):
             group_id = client.user.get_group_id('openid')
 
         """
-        res = self._post(
-            "groups/getid",
-            data={"openid": user_id},
-            result_processor=itemgetter("groupid"),
-        )
-        return res
+        pass
 
     def get_batch(self, user_list):
         """
@@ -158,14 +139,7 @@ class WeChatUser(BaseWeChatAPI):
         opendid: 必填，用户的标识，对当前公众号唯一
         lang: 非必填，国家地区语言版本，zh_CN 简体，zh_TW 繁体，en 英语，默认为zh-CN
         """
-        if all((isinstance(x, str) for x in user_list)):
-            user_list = [{"openid": oid} for oid in user_list]
-        res = self._post(
-            "user/info/batchget",
-            data={"user_list": user_list},
-            result_processor=itemgetter("user_info_list"),
-        )
-        return res
+        pass
 
     def change_openid(self, from_appid, openid_list):
         """微信公众号主体变更迁移用户 openid
@@ -177,8 +151,4 @@ class WeChatUser(BaseWeChatAPI):
         :param openid_list: 需要转换的openid，这些必须是旧账号目前关注的才行，否则会出错；一次最多100个
         :return: 转换后的 openid 信息列表
         """
-        return self._post(
-            "changeopenid",
-            data={"from_appid": from_appid, "openid_list": openid_list},
-            result_processor=itemgetter("result_list"),
-        )
+        pass

@@ -82,20 +82,7 @@ class WeChatOAuth:
 
         :return: URL 地址
         """
-        redirect_uri = quote(self.redirect_uri, safe=b"")
-        url_list = [
-            self.OAUTH_BASE_URL,
-            "oauth2/authorize?appid=",
-            self.app_id,
-            "&redirect_uri=",
-            redirect_uri,
-            "&response_type=code&scope=",
-            self.scope,
-        ]
-        if self.state:
-            url_list.extend(["&state=", self.state])
-        url_list.append("#wechat_redirect")
-        return "".join(url_list)
+        pass
 
     @property
     def qrconnect_url(self):
@@ -103,20 +90,7 @@ class WeChatOAuth:
 
         :return: URL 地址
         """
-        redirect_uri = quote(self.redirect_uri, safe=b"")
-        url_list = [
-            self.OAUTH_BASE_URL,
-            "qrconnect?appid=",
-            self.app_id,
-            "&redirect_uri=",
-            redirect_uri,
-            "&response_type=code&scope=",
-            "snsapi_login",  # scope
-        ]
-        if self.state:
-            url_list.extend(["&state=", self.state])
-        url_list.append("#wechat_redirect")
-        return "".join(url_list)
+        pass
 
     def fetch_access_token(self, code):
         """获取 access_token
@@ -145,19 +119,7 @@ class WeChatOAuth:
         :param refresh_token: OAuth2 refresh token
         :return: JSON 数据包
         """
-        res = self._get(
-            "sns/oauth2/refresh_token",
-            params={
-                "appid": self.app_id,
-                "grant_type": "refresh_token",
-                "refresh_token": refresh_token,
-            },
-        )
-        self.access_token = res["access_token"]
-        self.open_id = res["openid"]
-        self.refresh_token = res["refresh_token"]
-        self.expires_in = res["expires_in"]
-        return res
+        pass
 
     def get_user_info(self, openid=None, access_token=None, lang="zh_CN"):
         """获取用户信息
@@ -167,12 +129,7 @@ class WeChatOAuth:
         :param lang: 可选，语言偏好, 默认为 ``zh_CN``
         :return: JSON 数据包
         """
-        openid = openid or self.open_id
-        access_token = access_token or self.access_token
-        return self._get(
-            "sns/userinfo",
-            params={"access_token": access_token, "openid": openid, "lang": lang},
-        )
+        pass
 
     def check_access_token(self, openid=None, access_token=None):
         """检查 access_token 有效性
@@ -181,9 +138,4 @@ class WeChatOAuth:
         :param access_token: 可选，access_token，默认使用当前授权用户的 access_token
         :return: 有效返回 True，否则 False
         """
-        openid = openid or self.open_id
-        access_token = access_token or self.access_token
-        res = self._get("sns/auth", params={"access_token": access_token, "openid": openid})
-        if res["errcode"] == 0:
-            return True
-        return False
+        pass

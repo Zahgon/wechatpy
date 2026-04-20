@@ -67,11 +67,7 @@ class WeChatDepartment(BaseWeChatAPI):
         :param id: 部门id。获取指定部门及其下的子部门。 如果不填，默认获取全量组织架构
         :return: 部门列表
         """
-        if id is None:
-            res = self._get("department/list")
-        else:
-            res = self._get("department/list", params={"id": id})
-        return res["department"]
+        pass
 
     def simple_list(self, id=None):
         """
@@ -83,11 +79,7 @@ class WeChatDepartment(BaseWeChatAPI):
         :param id: 部门id。获取指定部门及其下的子部门（以及子部门的子部门等等，递归）。 如果不填，默认获取全量组织架构
         :return: 部门列表
         """
-        if id is None:
-            res = self._get("department/simplelist")
-        else:
-            res = self._get("department/simplelist", params={"id": id})
-        return res["department_id"]
+        pass
 
     def get(self, id):
         """
@@ -113,15 +105,7 @@ class WeChatDepartment(BaseWeChatAPI):
         :param simple: True 获取部门成员，False 获取部门成员详情
         :return: 部门成员列表
         """
-        url = "user/simplelist" if simple else "user/list"
-        res = self._get(
-            url,
-            params={
-                "department_id": id,
-                "fetch_child": 1 if fetch_child else 0,
-            },
-        )
-        return res["userlist"]
+        pass
 
     def get_map_users(self, id=None, key="name", fetch_child=0):
         """
@@ -136,9 +120,4 @@ class WeChatDepartment(BaseWeChatAPI):
         :param fetch_child: 1/0：是否递归获取子部门下面的成员
         :return: dict - 部门成员指定字段到 user_id 的 map  ``{ key: user_id }``
         """
-        ids = [id] if id is not None else [item["id"] for item in self.list()]
-        users_info = list(
-            chain(*[self.get_users(department, fetch_child=fetch_child, simple=False) for department in ids])
-        )
-        users_zip = [(user[key], user["userid"]) for user in users_info]
-        return dict(users_zip)
+        pass

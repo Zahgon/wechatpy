@@ -67,9 +67,4 @@ class WeChatMicroPay(BaseWeChatPayAPI):
         :param out_trade_no: 商户系统内部的订单号，当没提供transaction_id时需要传这个。
         :return: 返回的结果数据
         """
-        data = {
-            "appid": self.appid,
-            "transaction_id": transaction_id,
-            "out_trade_no": out_trade_no,
-        }
-        return self._post("pay/orderquery", data=data)
+        pass

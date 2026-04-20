@@ -14,10 +14,7 @@ class WeChatMessage(BaseWeChatAPI):
     OPENID_RE = re.compile(r"^[\w\-]{28}$", re.I)
 
     def _send_custom_message(self, data, account=None):
-        data = data or {}
-        if account:
-            data["customservice"] = {"kf_account": account}
-        return self._post("message/custom/send", data=data)
+        pass
 
     def send_text(self, user_id, content, account=None):
         """
@@ -39,8 +36,7 @@ class WeChatMessage(BaseWeChatAPI):
             res = client.message.send_text('openid', 'text')
 
         """
-        data = {"touser": user_id, "msgtype": "text", "text": {"content": content}}
-        return self._send_custom_message(data, account=account)
+        pass
 
     def send_image(self, user_id, media_id, account=None):
         """
@@ -62,8 +58,7 @@ class WeChatMessage(BaseWeChatAPI):
             res = client.message.send_image('openid', 'media_id')
 
         """
-        data = {"touser": user_id, "msgtype": "image", "image": {"media_id": media_id}}
-        return self._send_custom_message(data, account=account)
+        pass
 
     def send_voice(self, user_id, media_id, account=None):
         """
@@ -85,8 +80,7 @@ class WeChatMessage(BaseWeChatAPI):
             res = client.message.send_voice('openid', 'media_id')
 
         """
-        data = {"touser": user_id, "msgtype": "voice", "voice": {"media_id": media_id}}
-        return self._send_custom_message(data, account=account)
+        pass
 
     def send_video(self, user_id, media_id, title=None, description=None, account=None):
         """
@@ -109,16 +103,7 @@ class WeChatMessage(BaseWeChatAPI):
             client = WeChatClient('appid', 'secret')
             res = client.message.send_video('openid', 'media_id', 'title', 'description')
         """
-        video_data = {
-            "media_id": media_id,
-        }
-        if title:
-            video_data["title"] = title
-        if description:
-            video_data["description"] = description
-
-        data = {"touser": user_id, "msgtype": "video", "video": video_data}
-        return self._send_custom_message(data, account=account)
+        pass
 
     def send_music(
         self,
@@ -145,18 +130,7 @@ class WeChatMessage(BaseWeChatAPI):
         :param account: 可选，客服账号
         :return: 返回的 JSON 数据包
         """
-        music_data = {
-            "musicurl": url,
-            "hqmusicurl": hq_url,
-            "thumb_media_id": thumb_media_id,
-        }
-        if title:
-            music_data["title"] = title
-        if description:
-            music_data["description"] = description
-
-        data = {"touser": user_id, "msgtype": "music", "music": music_data}
-        return self._send_custom_message(data, account=account)
+        pass
 
     def send_articles(self, user_id, articles, account=None):
         """
@@ -170,31 +144,7 @@ class WeChatMessage(BaseWeChatAPI):
         :param account: 可选，客服账号
         :return: 返回的 JSON 数据包
         """
-        if isinstance(articles, (tuple, list)):
-            articles_data = []
-            for article in articles:
-                articles_data.append(
-                    {
-                        "title": article["title"],
-                        "description": article["description"],
-                        "url": article["url"],
-                        "picurl": article.get("image", article.get("picurl")),
-                    }
-                )
-            data = {
-                "touser": user_id,
-                "msgtype": "news",
-                "news": {"articles": articles_data},
-            }
-        else:
-            data = {
-                "touser": user_id,
-                "msgtype": "mpnews",
-                "mpnews": {
-                    "media_id": articles,
-                },
-            }
-        return self._send_custom_message(data, account=account)
+        pass
 
     def send_link(self, user_id, article, account=None):
         """
@@ -207,18 +157,7 @@ class WeChatMessage(BaseWeChatAPI):
         :param article:
         :return: 返回的 JSON 数据包
         """
-
-        data = {
-            "touser": user_id,
-            "msgtype": "link",
-            "link": {
-                "title": article["title"],
-                "description": article["description"],
-                "url": article["url"],
-                "thumb_url": article.get("image", article.get("picurl", article.get("thumb_url"))),
-            },
-        }
-        return self._send_custom_message(data, account=account)
+        pass
 
     def send_card(self, user_id, card_id, card_ext=None, account=None):
         """
@@ -233,17 +172,7 @@ class WeChatMessage(BaseWeChatAPI):
         :param account: 可选，客服账号
         :return: 返回的 JSON 数据包
         """
-        wxcard = {
-            "card_id": card_id,
-        }
-        if card_ext:
-            wxcard["card_ext"] = card_ext
-        data = {
-            "touser": user_id,
-            "msgtype": "wxcard",
-            "wxcard": wxcard,
-        }
-        return self._send_custom_message(data, account=account)
+        pass
 
     def send_mini_program_page(self, user_id, miniprogrampage, account=None):
         """发送小程序卡片（要求小程序与公众号已关联）
@@ -256,12 +185,7 @@ class WeChatMessage(BaseWeChatAPI):
         :param account: 可选，客服账号
         :return: 返回的 JSON 数据包
         """
-        data = {
-            "touser": user_id,
-            "msgtype": "miniprogrampage",
-            "miniprogrampage": miniprogrampage,
-        }
-        return self._send_custom_message(data, account=account)
+        pass
 
     def delete_mass(self, msg_id):
         """
@@ -281,7 +205,7 @@ class WeChatMessage(BaseWeChatAPI):
             res = client.message.delete_mass('message id')
 
         """
-        return self._post("message/mass/delete", data={"msg_id": msg_id})
+        pass
 
     def _send_mass_message(
         self,
@@ -293,38 +217,7 @@ class WeChatMessage(BaseWeChatAPI):
         send_ignore_reprint=0,
         client_msg_id=None,
     ):
-        data = {
-            "msgtype": msg_type,
-            "send_ignore_reprint": send_ignore_reprint,
-        }
-        if client_msg_id is not None:
-            data["clientmsgid"] = client_msg_id
-        if not preview:
-            if isinstance(tag_or_users, (tuple, list)):
-                # send by user ids
-                data["touser"] = tag_or_users
-                endpoint = "message/mass/send"
-            else:
-                # send by tag_id
-                data["filter"] = {
-                    "tag_id": tag_or_users,
-                    "is_to_all": is_to_all,
-                }
-                endpoint = "message/mass/sendall"
-        else:
-            if not isinstance(tag_or_users, str):
-                raise ValueError("tag_or_users should be str")
-            # 预览接口
-            if self.OPENID_RE.match(tag_or_users):
-                # 按照 openid 预览群发
-                data["touser"] = tag_or_users
-            else:
-                # 按照微信号预览群发
-                data["towxname"] = tag_or_users
-            endpoint = "message/mass/preview"
-
-        data.update(msg)
-        return self._post(endpoint, data=data)
+        pass
 
     def send_mass_text(
         self,
@@ -359,15 +252,7 @@ class WeChatMessage(BaseWeChatAPI):
 
         :return: 返回的 JSON 数据包
         """
-        return self._send_mass_message(
-            tag_or_users,
-            "text",
-            {"text": {"content": content}},
-            is_to_all,
-            preview,
-            send_ignore_reprint,
-            client_msg_id,
-        )
+        pass
 
     def send_mass_image(
         self,
@@ -402,15 +287,7 @@ class WeChatMessage(BaseWeChatAPI):
 
         :return: 返回的 JSON 数据包
         """
-        return self._send_mass_message(
-            tag_or_users,
-            "image",
-            {"image": {"media_id": media_id}},
-            is_to_all,
-            preview,
-            send_ignore_reprint,
-            client_msg_id,
-        )
+        pass
 
     def send_mass_voice(
         self,
@@ -445,15 +322,7 @@ class WeChatMessage(BaseWeChatAPI):
 
         :return: 返回的 JSON 数据包
         """
-        return self._send_mass_message(
-            tag_or_users,
-            "voice",
-            {"voice": {"media_id": media_id}},
-            is_to_all,
-            preview,
-            send_ignore_reprint,
-            client_msg_id,
-        )
+        pass
 
     def send_mass_video(
         self,
@@ -492,20 +361,7 @@ class WeChatMessage(BaseWeChatAPI):
 
         :return: 返回的 JSON 数据包
         """
-        video_data = {"media_id": media_id}
-        if title:
-            video_data["title"] = title
-        if description:
-            video_data["description"] = description
-        return self._send_mass_message(
-            tag_or_users,
-            "mpvideo",
-            {"mpvideo": video_data},
-            is_to_all,
-            preview,
-            send_ignore_reprint,
-            client_msg_id,
-        )
+        pass
 
     def send_mass_article(
         self,
@@ -540,15 +396,7 @@ class WeChatMessage(BaseWeChatAPI):
 
         :return: 返回的 JSON 数据包
         """
-        return self._send_mass_message(
-            tag_or_users,
-            "mpnews",
-            {"mpnews": {"media_id": media_id}},
-            is_to_all,
-            preview,
-            send_ignore_reprint,
-            client_msg_id,
-        )
+        pass
 
     def get_mass(self, msg_id):
         """
@@ -568,7 +416,7 @@ class WeChatMessage(BaseWeChatAPI):
             res = client.message.get_mass('mass message id')
 
         """
-        return self._post("message/mass/get", data={"msg_id": msg_id})
+        pass
 
     def send_template(self, user_id, template_id, data, url=None, mini_program=None):
         """
@@ -584,14 +432,7 @@ class WeChatMessage(BaseWeChatAPI):
         :param mini_program: 跳小程序所需数据, 如：`{'appid': 'appid', 'pagepath': 'index?foo=bar'}`
         :return: 返回的 JSON 数据包
         """
-        tpl_data = optionaldict(
-            touser=user_id,
-            template_id=template_id,
-            url=url,
-            miniprogram=mini_program,
-            data=data,
-        )
-        return self._post("message/template/send", data=tpl_data)
+        pass
 
     def get_autoreply_info(self):
         """
@@ -610,7 +451,7 @@ class WeChatMessage(BaseWeChatAPI):
             info = client.message.get_autoreply_info()
 
         """
-        return self._get("get_current_autoreply_info")
+        pass
 
     def send_mass_card(
         self,
@@ -645,15 +486,7 @@ class WeChatMessage(BaseWeChatAPI):
 
         :return: 返回的 JSON 数据包
         """
-        return self._send_mass_message(
-            tag_or_users,
-            "wxcard",
-            {"wxcard": {"card_id": card_id}},
-            is_to_all,
-            preview,
-            send_ignore_reprint,
-            client_msg_id,
-        )
+        pass
 
     def get_subscribe_authorize_url(self, scene, template_id, redirect_url, reserved=None):
         """
@@ -667,19 +500,7 @@ class WeChatMessage(BaseWeChatAPI):
         :param redirect_url: 授权后重定向的回调地址
         :param reserved: 用于保持请求和回调的状态，授权请后原样带回给第三方。该参数可用于防止csrf攻击。若不指定则随机生成。
         """
-        if reserved is None:
-            reserved = random_string()
-        base_url = "https://mp.weixin.qq.com/mp/subscribemsg"
-        params = [
-            ("action", "get_confirm"),
-            ("appid", self.appid),
-            ("scene", scene),
-            ("template_id", template_id),
-            ("redirect_url", redirect_url),
-            ("reserved", reserved),
-        ]
-        encoded_params = urlencode(params)
-        return f"{base_url}?{encoded_params}#wechat_redirect"
+        pass
 
     def send_subscribe_template(self, openid, template_id, scene, title, data, url=None):
         """
@@ -696,20 +517,7 @@ class WeChatMessage(BaseWeChatAPI):
         :type data: dict
         :param url: 点击消息跳转的链接，需要有ICP备案
         """
-        post_data = {
-            "touser": openid,
-            "template_id": template_id,
-            "url": url,
-            "scene": scene,
-            "title": title,
-            "data": data,
-        }
-        if url is not None:
-            post_data["url"] = url
-        return self._post(
-            "message/template/subscribe",
-            data=post_data,
-        )
+        pass
 
     def send_subscribe_message(self, openid, template_id, data, miniprogram=None, page=None):
         """
@@ -719,14 +527,7 @@ class WeChatMessage(BaseWeChatAPI):
 
         备注：page 和 miniprogram 同时不填，无跳转；page 和 miniprogram 同时填写，优先跳转小程序
         """
-        post_data = optionaldict(
-            touser=openid,
-            template_id=template_id,
-            data=data,
-            page=page,
-            miniprogram=miniprogram,
-        )
-        return self._post("message/subscribe/bizsend", data=post_data)
+        pass
 
     def send_msg_menu(self, openid, msgmenu, account=None):
         """
@@ -740,5 +541,4 @@ class WeChatMessage(BaseWeChatAPI):
         :param account: 可选，客服账号
         :return: 返回的 JSON 数据包
         """
-        data = {"touser": openid, "msgtype": "msgmenu", "msgmenu": msgmenu}
-        return self._send_custom_message(data, account=account)
+        pass

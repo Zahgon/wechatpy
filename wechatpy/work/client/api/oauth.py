@@ -18,19 +18,7 @@ class WeChatOAuth(BaseWeChatAPI):
         :param state: 重定向后会带上 state 参数
         :return: 返回的 JSON 数据包
         """
-        redirect_uri = quote(redirect_uri, safe=b"")
-        url_list = [
-            self.OAUTH_BASE_URL,
-            "?appid=",
-            self._client.corp_id,
-            "&redirect_uri=",
-            redirect_uri,
-            "&response_type=code&scope=snsapi_base",
-        ]
-        if state:
-            url_list.extend(["&state=", state])
-        url_list.append("#wechat_redirect")
-        return "".join(url_list)
+        pass
 
     def get_user_info(self, code):
         """
@@ -41,13 +29,7 @@ class WeChatOAuth(BaseWeChatAPI):
         :param code: 通过成员授权获取到的code
         :return: 返回的 JSON 数据包
         """
-
-        return self._get(
-            "user/getuserinfo",
-            params={
-                "code": code,
-            },
-        )
+        pass
 
     def get_user_detail(self, user_ticket):
         """
@@ -58,10 +40,4 @@ class WeChatOAuth(BaseWeChatAPI):
         :param user_ticket: 成员票据
         :return: 返回的 JSON 数据包
         """
-
-        return self._post(
-            "auth/getuserdetail",
-            data={
-                "user_ticket": user_ticket,
-            },
-        )
+        pass

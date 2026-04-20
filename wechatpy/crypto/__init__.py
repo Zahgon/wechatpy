@@ -54,21 +54,7 @@ class BaseWeChatCrypto:
         return pc.decrypt(echo_str, self._id)
 
     def _encrypt_message(self, msg, nonce, timestamp=None, crypto_class=None):
-        from wechatpy.replies import BaseReply
-
-        xml = """<xml>
-<Encrypt><![CDATA[{encrypt}]]></Encrypt>
-<MsgSignature><![CDATA[{signature}]]></MsgSignature>
-<TimeStamp>{timestamp}</TimeStamp>
-<Nonce><![CDATA[{nonce}]]></Nonce>
-</xml>"""
-        if isinstance(msg, BaseReply):
-            msg = msg.render()
-        timestamp = timestamp or to_text(int(time.time()))
-        pc = crypto_class(self.key)
-        encrypt = to_text(pc.encrypt(msg, self._id))
-        signature = _get_signature(self.token, timestamp, nonce, encrypt)
-        return to_text(xml.format(encrypt=encrypt, signature=signature, timestamp=timestamp, nonce=nonce))
+        pass
 
     def _decrypt_message(self, msg, signature, timestamp, nonce, crypto_class=None):
         if not isinstance(msg, dict):
@@ -90,7 +76,7 @@ class WeChatCrypto(BaseWeChatCrypto):
         self.app_id = app_id
 
     def encrypt_message(self, msg, nonce, timestamp=None):
-        return self._encrypt_message(msg, nonce, timestamp, PrpCrypto)
+        pass
 
     def decrypt_message(self, msg, signature, timestamp, nonce):
         return self._decrypt_message(msg, signature, timestamp, nonce, PrpCrypto)

@@ -23,11 +23,7 @@ class RedisStorage(SessionStorage):
         return json.loads(to_text(value))
 
     def set(self, key, value, ttl=None):
-        if value is None:
-            return
-        key = self.key_name(key)
-        value = json.dumps(value)
-        self.redis.set(key, value, ex=ttl)
+        pass
 
     def delete(self, key):
         key = self.key_name(key)

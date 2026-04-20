@@ -9,8 +9,7 @@ MESSAGE_TYPES = {}
 
 def register_message(msg_type):
     def register(cls):
-        MESSAGE_TYPES[msg_type] = cls
-        return cls
+        pass
 
     return register
 

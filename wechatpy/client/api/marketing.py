@@ -23,12 +23,7 @@ class WeChatMarketing(BaseWeChatAPI):
         :param version: 版本号 v1.0
         :return: 数据源唯一ID
         """
-        return self._post(
-            "user_action_sets/add",
-            params={"version": version},
-            json=optionaldict(type=_type, name=name, description=description, version=version),
-            result_processor=lambda x: x["data"]["user_action_set_id"],
-        )
+        pass
 
     def get_user_action_sets(self, user_action_set_id, version="v1.0"):
         """
@@ -37,11 +32,7 @@ class WeChatMarketing(BaseWeChatAPI):
         :param user_action_set_id: 数据源唯一ID
         :param version: 版本号 v1.0
         """
-        return self._get(
-            "user_action_sets/get",
-            params={"version": version, "user_action_set_id": user_action_set_id},
-            result_processor=lambda x: x["data"]["list"],
-        )
+        pass
 
     def add_user_actions(self, actions=(), version="v1.0"):
         """
@@ -52,7 +43,7 @@ class WeChatMarketing(BaseWeChatAPI):
         :param actions: 用户行为源类型
         :param version: 版本号 v1.0
         """
-        return self._post("user_actions/add", params={"version": version}, json={"actions": actions})
+        pass
 
     def get_user_action_set_reports(
         self,
@@ -74,33 +65,7 @@ class WeChatMarketing(BaseWeChatAPI):
         :param version: 版本号 v1.0
         :return:
         """
-        today = datetime.date.today()
-        if start_date is None:
-            start_date = today
-        if end_date is None:
-            end_date = today
-        if isinstance(start_date, datetime.date):
-            start_date = start_date.strftime("%Y-%m-%d")
-        if isinstance(end_date, datetime.date):
-            end_date = end_date.strftime("%Y-%m-%d")
-
-        if time_granularity not in ("DAILY", "HOURLY"):
-            time_granularity = None
-
-        if aggregation not in ("DOMAIN", "ACTION_TYPE"):
-            aggregation = None
-
-        return self._get(
-            "user_action_set_reports/get",
-            params=optionaldict(
-                user_action_set_id=user_action_set_id,
-                date_range=json.dumps({"start_date": start_date, "end_date": end_date}),
-                time_granularity=time_granularity,
-                aggregation=aggregation,
-                version=version,
-            ),
-            result_processor=lambda x: x["data"],
-        )
+        pass
 
     def get_ad_leads(
         self,
@@ -121,24 +86,4 @@ class WeChatMarketing(BaseWeChatAPI):
         :param page_size: 一页获取的数据条数(1-100)
         :param version: 版本号 v1.0
         """
-        today = datetime.date.today()
-        if start_date is None:
-            start_date = today
-        if end_date is None:
-            end_date = today
-        if isinstance(start_date, datetime.date):
-            start_date = start_date.strftime("%Y-%m-%d")
-        if isinstance(end_date, datetime.date):
-            end_date = end_date.strftime("%Y-%m-%d")
-
-        return self._get(
-            "wechat_ad_leads/get",
-            params=optionaldict(
-                date_range=json.dumps({"start_date": start_date, "end_date": end_date}),
-                filtering=json.dumps(filtering) if filtering else None,
-                page=page,
-                page_size=page_size,
-                version=version,
-            ),
-            result_processor=lambda x: x["data"],
-        )
+        pass

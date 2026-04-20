@@ -18,15 +18,7 @@ class WechatProfitSharing(BaseWeChatPayAPI):
         :param receivers: 分账接收方列表，不超过50个json对象，不能设置分账方作为分账接受方
         :return: 返回的结果数据
         """
-        data = {
-            "appid": self.appid,
-            "mch_id": self.mch_id,
-            "sign_type": "HMAC-SHA256",
-            "transaction_id": transaction_id,
-            "out_order_no": out_order_no,
-            "receivers": json.dumps(receivers),
-        }
-        return self._post("secapi/pay/profitsharing", data=data)
+        pass
 
     def multi_profit_sharing(
         self,
@@ -42,15 +34,7 @@ class WechatProfitSharing(BaseWeChatPayAPI):
         :param receivers: 分账接收方列表，不超过50个json对象，不能设置分账方作为分账接受方
         :return: 返回的结果数据
         """
-        data = {
-            "appid": self.appid,
-            "mch_id": self.mch_id,
-            "sign_type": "HMAC-SHA256",
-            "transaction_id": transaction_id,
-            "out_order_no": out_order_no,
-            "receivers": json.dumps(receivers),
-        }
-        return self._post("secapi/pay/multiprofitsharing", data=data)
+        pass
 
     def query(
         self,
@@ -64,13 +48,7 @@ class WechatProfitSharing(BaseWeChatPayAPI):
         :param out_trade_no: 商户分账单号
         :return: 返回的结果数据
         """
-        data = {
-            "mch_id": self.mch_id,
-            "transaction_id": transaction_id,
-            "out_order_no": out_order_no,
-            "sign_type": "HMAC-SHA256",
-        }
-        return self._post("pay/profitsharingquery", data=data)
+        pass
 
     def add_receiver(
         self,
@@ -82,13 +60,7 @@ class WechatProfitSharing(BaseWeChatPayAPI):
         :param receiver: 分账接收方对象
         :return: 返回的结果数据
         """
-        data = {
-            "appid": self.appid,
-            "mch_id": self.mch_id,
-            "sign_type": "HMAC-SHA256",
-            "receivers": json.dumps(receiver),
-        }
-        return self._post("pay/profitsharingaddreceiver", data=data)
+        pass
 
     def remove_receiver(
         self,
@@ -100,13 +72,7 @@ class WechatProfitSharing(BaseWeChatPayAPI):
         :param receiver: 分账接收方对象
         :return: 返回的结果数据
         """
-        data = {
-            "appid": self.appid,
-            "mch_id": self.mch_id,
-            "sign_type": "HMAC-SHA256",
-            "receivers": json.dumps(receiver),
-        }
-        return self._post("pay/profitsharingremovereceiver", data=data)
+        pass
 
     def finish(
         self,
@@ -122,15 +88,7 @@ class WechatProfitSharing(BaseWeChatPayAPI):
         :param description: 分账完结的原因描述
         :return: 返回的结果数据
         """
-        data = {
-            "appid": self.appid,
-            "mch_id": self.mch_id,
-            "sign_type": "HMAC-SHA256",
-            "transaction_id": transaction_id,
-            "out_order_no": out_order_no,
-            "description": description,
-        }
-        return self._post("secapi/pay/profitsharingfinish", data=data)
+        pass
 
     def order_amount_query(
         self,
@@ -142,13 +100,7 @@ class WechatProfitSharing(BaseWeChatPayAPI):
         :param transaction_id: 微信支付订单号
         :return: 返回的结果数据
         """
-        data = {
-            "appid": self.appid,
-            "mch_id": self.mch_id,
-            "sign_type": "HMAC-SHA256",
-            "transaction_id": transaction_id,
-        }
-        return self._post("pay/profitsharingorderamountquery", data=data)
+        pass
 
     def profit_sharing_return(
         self,
@@ -172,19 +124,7 @@ class WechatProfitSharing(BaseWeChatPayAPI):
         :param description: 回退描述
         :return: 返回的结果数据
         """
-        data = {
-            "appid": self.appid,
-            "mch_id": self.mch_id,
-            "sign_type": "HMAC-SHA256",
-            "order_id": order_id,
-            "out_order_no": out_order_no,
-            "out_return_no": out_return_no,
-            "return_account_type": return_account_type,
-            "return_account": return_account,
-            "return_amount": return_amount,
-            "description": description,
-        }
-        return self._post("secapi/pay/profitsharingreturn", data=data)
+        pass
 
     def return_query(
         self,
@@ -200,12 +140,4 @@ class WechatProfitSharing(BaseWeChatPayAPI):
         :param out_return_no: 商户系统内部的回退单号，商户系统内部唯一，同一回退单号多次请求等同一次
         :return: 返回的结果数据
         """
-        data = {
-            "appid": self.appid,
-            "mch_id": self.mch_id,
-            "sign_type": "HMAC-SHA256",
-            "order_id": order_id,
-            "out_order_no": out_order_no,
-            "out_return_no": out_return_no,
-        }
-        return self._post("pay/profitsharingreturnquery", data=data)
+        pass

@@ -40,7 +40,7 @@ class WeChatServiceClient(BaseWeChatClient):
 
     @property
     def access_token_key(self):
-        return f"services_{self.corp_id}_{self.suite_id}_access_token"
+        pass
 
     def _fetch_access_token(self, url, params):
         """The real fetch access token"""

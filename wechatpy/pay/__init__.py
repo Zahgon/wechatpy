@@ -24,7 +24,7 @@ logger = logging.getLogger(__name__)
 
 
 def _is_api_endpoint(obj):
-    return isinstance(obj, BaseWeChatPayAPI)
+    pass
 
 
 class WeChatPay:
@@ -110,19 +110,7 @@ class WeChatPay:
             self._using_pkcs12_cert = True
 
     def _fetch_sandbox_api_key(self):
-        nonce_str = random_string(32)
-        sign = calculate_signature({"mch_id": self.mch_id, "nonce_str": nonce_str}, self.api_key)
-        payload = dict_to_xml(
-            {
-                "mch_id": self.mch_id,
-                "nonce_str": nonce_str,
-            },
-            sign=sign,
-        )
-        headers = {"Content-Type": "text/xml"}
-        api_url = f"{self.API_BASE_URL}sandboxnew/pay/getsignkey"
-        response = self._http.post(api_url, data=payload, headers=headers)
-        return xmltodict.parse(response.text)["xml"].get("sandbox_signkey")
+        pass
 
     def _request(self, method, url_or_endpoint, **kwargs):
         if not url_or_endpoint.startswith(("http://", "https://")):
@@ -226,65 +214,16 @@ class WeChatPay:
             }
 
         """
-        try:
-            data = xmltodict.parse(xml)
-        except (xmltodict.ParsingInterrupted, ExpatError):
-            raise ValueError("invalid xml")
-        if not data or "xml" not in data:
-            raise ValueError("invalid xml")
-        data = data["xml"]
-        return {
-            "appid": data["appid"],
-            "mch_id": data["mch_id"],
-            "out_trade_no": data["out_trade_no"],
-            "transaction_id": data["transaction_id"],
-        }
+        pass
 
     def parse_payment_result(self, xml):
         """解析微信支付结果通知"""
-        try:
-            data = xmltodict.parse(xml)
-        except (xmltodict.ParsingInterrupted, ExpatError):
-            raise InvalidSignatureException()
-
-        if not data or "xml" not in data:
-            raise InvalidSignatureException()
-
-        data = data["xml"]
-        sign = data.pop("sign", None)
-        real_sign = calculate_signature(data, self.api_key if not self.sandbox else self.sandbox_api_key)
-        if sign != real_sign:
-            raise InvalidSignatureException()
-
-        for key in (
-            "total_fee",
-            "settlement_total_fee",
-            "cash_fee",
-            "coupon_fee",
-            "coupon_count",
-        ):
-            if key in data:
-                data[key] = int(data[key])
-        data["sign"] = sign
-        return data
+        pass
 
     def parse_refund_notify_result(self, xml):
         """解析微信退款结果通知"""
-        refund_crypto = WeChatRefundCrypto(self.api_key if not self.sandbox else self.sandbox_api_key)
-        data = refund_crypto.decrypt_message(xml, self.appid, self.mch_id)
-        for key in (
-            "total_fee",
-            "settlement_total_fee",
-            "refund_fee",
-            "settlement_refund_fee",
-        ):
-            if key in data:
-                data[key] = int(data[key])
-        return data
+        pass
 
     @property
     def sandbox_api_key(self):
-        if self.sandbox and self._sandbox_api_key is None:
-            self._sandbox_api_key = self._fetch_sandbox_api_key()
-
-        return self._sandbox_api_key
+        pass

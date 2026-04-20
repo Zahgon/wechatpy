@@ -90,11 +90,11 @@ class BaseScanCodeEvent(BaseEvent):
 
     @property
     def scan_type(self):
-        return self.scan_code_info["ScanType"]
+        pass
 
     @property
     def scan_result(self):
-        return self.scan_code_info["ScanResult"]
+        pass
 
 
 class ScanCodePushEvent(BaseScanCodeEvent):
@@ -127,16 +127,11 @@ class BasePictureEvent(BaseEvent):
 
     @property
     def count(self):
-        return int(self.pictures_info["Count"])
+        pass
 
     @property
     def pictures(self):
-        if self.pictures_info["PicList"]:
-            items = self.pictures_info["PicList"]["item"]
-            if self.count > 1:
-                return items
-            return [items]
-        return []
+        pass
 
 
 class PicSysPhotoEvent(BasePictureEvent):
@@ -190,27 +185,27 @@ class LocationSelectEvent(BaseEvent):
 
     @property
     def location_x(self):
-        return self.location_info["Location_X"]
+        pass
 
     @property
     def location_y(self):
-        return self.location_info["Location_Y"]
+        pass
 
     @property
     def location(self):
-        return self.location_x, self.location_y
+        pass
 
     @property
     def scale(self):
-        return self.location_info["Scale"]
+        pass
 
     @property
     def label(self):
-        return self.location_info["Label"]
+        pass
 
     @property
     def poiname(self):
-        return self.location_info["Poiname"]
+        pass
 
 
 class EnterAgentEvent(BaseEvent):
@@ -238,19 +233,19 @@ class BatchJobResultEvent(BaseEvent):
 
     @property
     def job_id(self):
-        return self.batch_job["JobId"]
+        pass
 
     @property
     def job_type(self):
-        return self.batch_job["JobType"]
+        pass
 
     @property
     def err_code(self):
-        return self.batch_job["ErrCode"]
+        pass
 
     @property
     def err_msg(self):
-        return self.batch_job["ErrMsg"]
+        pass
 
 
 class OpenApprovalChangeEvent(BaseEvent):
@@ -267,51 +262,51 @@ class OpenApprovalChangeEvent(BaseEvent):
 
     @property
     def third_no(self):
-        return self.approval_info["ThirdNo"]
+        pass
 
     @property
     def open_sp_name(self):
-        return self.approval_info["OpenSpName"]
+        pass
 
     @property
     def open_template_id(self):
-        return self.approval_info["OpenTemplateId"]
+        pass
 
     @property
     def open_sp_status(self):
-        return self.approval_info["OpenSpStatus"]
+        pass
 
     @property
     def apply_time(self):
-        return self.approval_info["ApplyTime"]
+        pass
 
     @property
     def apply_user_name(self):
-        return self.approval_info["ApplyUserName"]
+        pass
 
     @property
     def apply_user_id(self):
-        return self.approval_info["ApplyUserId"]
+        pass
 
     @property
     def apply_user_party(self):
-        return self.approval_info["ApplyUserParty"]
+        pass
 
     @property
     def apply_user_image(self):
-        return self.approval_info["ApplyUserImage"]
+        pass
 
     @property
     def approval_nodes(self):
-        return self.approval_info["ApprovalNodes"]
+        pass
 
     @property
     def notify_nodes(self):
-        return self.approval_info["NotifyNodes"]
+        pass
 
     @property
     def approver_step(self):
-        return self.approval_info["approverstep"]
+        pass
 
 
 class TaskCardClickEvent(BaseEvent):
@@ -393,47 +388,47 @@ class SysApprovalChangeEvent(BaseEvent):
 
     @property
     def sp_no(self):
-        return self.approval_info["SpNo"]
+        pass
 
     @property
     def sp_name(self):
-        return self.approval_info["SpName"]
+        pass
 
     @property
     def template_id(self):
-        return self.approval_info["TemplateId"]
+        pass
 
     @property
     def sp_status(self):
-        return self.approval_info["SpStatus"]
+        pass
 
     @property
     def apply_time(self):
-        return self.approval_info["ApplyTime"]
+        pass
 
     @property
     def apply_user_id(self):
-        return self.approval_info["Applyer"]["UserId"]
+        pass
 
     @property
     def apply_user_party(self):
-        return self.approval_info["Applyer"]["Party"]
+        pass
 
     @property
     def sp_record(self):
-        return self.approval_info["SpRecord"]
+        pass
 
     @property
     def notifyer(self):
-        return self.approval_info["Notifyer"]
+        pass
 
     @property
     def comments(self):
-        return self.approval_info["Comments"]
+        pass
 
     @property
     def statu_change_event(self):
-        return self.approval_info["StatuChangeEvent"]
+        pass
 
 
 class KFMsgOrEventEvent(BaseEvent):
@@ -524,11 +519,11 @@ class ExportEvent(BaseEvent):
 
     @property
     def job_id(self):
-        return self.batch_job["JobId"]
+        pass
 
     @property
     def job_type(self):
-        return self.batch_job["JobType"]
+        pass
 
 
 class BookMeetingRoom(BaseEvent):

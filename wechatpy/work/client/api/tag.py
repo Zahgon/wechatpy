@@ -172,8 +172,7 @@ class WeChatTag(BaseWeChatAPI):
         :param tag_id: 标签ID，非负整型
         :return: 成员用户信息
         """
-        self._validate_tag_id(tag_id)
-        return self._get("tag/get", params={"tagid": tag_id})
+        pass
 
     def add_users(
         self, tag_id: int, user_ids: Optional[List[str]] = None, department_ids: Optional[List[int]] = None
@@ -233,21 +232,7 @@ class WeChatTag(BaseWeChatAPI):
             同时为空，单次请求个数不超过100
         :return: 请求结果
         """
-        self._validate_tag_id(tag_id)
-        if not user_ids and not department_ids:
-            raise ValueError("user_ids and department_ids cannot be empty at the same time")
-        if user_ids is not None and len(user_ids) > 1000:
-            raise ValueError("the length of the user_ids cannot be greater than 1000")
-        if department_ids is not None and len(department_ids) > 100:
-            raise ValueError("the length of the department_ids cannot be greater than 100")
-
-        data: Dict[str, Any] = {"tagid": tag_id}
-        if user_ids:
-            data["userlist"] = user_ids
-        if department_ids:
-            data["partylist"] = department_ids
-
-        return self._post("tag/addtagusers", data=data)
+        pass
 
     def delete_users(
         self, tag_id: int, user_ids: Optional[List[str]] = None, department_ids: Optional[List[int]] = None
@@ -304,21 +289,7 @@ class WeChatTag(BaseWeChatAPI):
             同时为空，单次请求长度不超过100
         :return: 处理结果
         """
-        self._validate_tag_id(tag_id)
-        if not user_ids and not department_ids:
-            raise ValueError("user_ids and department_ids cannot be empty at the same time")
-        if user_ids is not None and len(user_ids) > 1000:
-            raise ValueError("the length of the user_ids cannot be greater than 1000")
-        if department_ids is not None and len(department_ids) > 100:
-            raise ValueError("the length of the department_ids cannot be greater than 100")
-
-        data: Dict[str, Any] = {"tagid": tag_id}
-        if user_ids:
-            data["userlist"] = user_ids
-        if department_ids:
-            data["partylist"] = department_ids
-
-        return self._post("tag/deltagusers", data=data)
+        pass
 
     def list(self) -> List[dict]:
         """获取标签列表
@@ -357,5 +328,4 @@ class WeChatTag(BaseWeChatAPI):
 
         :return: 标签信息列表，不包含errcode等信息
         """
-        res = self._get("tag/list")
-        return res["taglist"]
+        pass

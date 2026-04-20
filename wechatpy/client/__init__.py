@@ -104,23 +104,19 @@ class WeChatComponentClient(WeChatClient):
 
     @property
     def access_token_key(self):
-        return f"{self.appid}_access_token"
+        pass
 
     @property
     def refresh_token_key(self):
-        return f"{self.appid}_refresh_token"
+        pass
 
     @property
     def access_token(self):
-        access_token = self.session.get(self.access_token_key)
-        if not access_token:
-            self.fetch_access_token()
-            access_token = self.session.get(self.access_token_key)
-        return access_token
+        pass
 
     @property
     def refresh_token(self):
-        return self.session.get(self.refresh_token_key)
+        pass
 
     def fetch_access_token(self):
         """

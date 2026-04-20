@@ -22,13 +22,7 @@ class WeChatService(BaseWeChatAPI):
         :param provider_secret: 服务商的secret，在服务商管理后台可见
         :return: 返回的 JSON 数据包
         """
-        return self._post(
-            "service/get_provider_token",
-            data={
-                "corpid": self._client.corp_id,
-                "provider_secret": provider_secret,
-            },
-        )
+        pass
 
     def get_suite_token(self, suite_id, suite_secret, suite_ticket):
         """
@@ -41,14 +35,7 @@ class WeChatService(BaseWeChatAPI):
         :param suite_ticket: 企业微信后台推送的ticket
         :return: 返回的 JSON 数据包
         """
-        return self._post(
-            "service/get_suite_token",
-            data={
-                "suite_id": suite_id,
-                "suite_secret": suite_secret,
-                "suite_ticket": suite_ticket,
-            },
-        )
+        pass
 
     def get_login_info(self, auth_code, provider_access_token=None):
         """
@@ -61,12 +48,4 @@ class WeChatService(BaseWeChatAPI):
         :param auth_code: OAuth 2.0 授权企业号管理员登录产生的 code
         :return: 返回的 JSON 数据包
         """
-        return self._post(
-            "service/get_login_info",
-            params={
-                "provider_access_token": provider_access_token,
-            },
-            data={
-                "auth_code": auth_code,
-            },
-        )
+        pass

@@ -19,19 +19,7 @@ class WeChatAppAuth(BaseWeChatPayAPI):
         :param redirect_uri: 重定向地址，自动 urlencode，需在支付安全域下(商户平台上配置“支付授权目录”)
         :param state: 随机字符串，回调时将带上该参数
         """
-        redirect_uri = quote(redirect_uri, safe=b"")
-        url_parts = [
-            "https://payapp.weixin.qq.com/appauth/authindex?mch_id=",
-            self.mch_id,
-            "&appid=",
-            self.appid,
-            "&redirect_uri=",
-            redirect_uri,
-            "&response_type=code&scope=pay_identity&state=",
-            state,
-            "#wechat_redirect",
-        ]
-        return "".join(url_parts)
+        pass
 
     def get_access_token(self, openid: str, code: str) -> Dict[str, Any]:
         """
@@ -40,22 +28,7 @@ class WeChatAppAuth(BaseWeChatPayAPI):
         :param openid: 用户 openid
         :param code: 预授权码
         """
-        params = {
-            "mch_id": self.mch_id,
-            "appid": self.appid,
-            "openid": openid,
-            "code": code,
-            "scope": "pay_identity",
-            "grant_type": "authorization_code",
-            "sign_type": "HMAC-SHA256",
-        }
-        sign = calculate_signature_hmac(params, self._client.api_key)
-        params["sign"] = sign
-        res = self._get(
-            "appauth/getaccesstoken",
-            params=params,
-        )
-        return res
+        pass
 
     def real_name_auth(self, openid: str, real_name: str, cred_id: str, access_token: str) -> Dict[str, Any]:
         """
@@ -66,16 +39,4 @@ class WeChatAppAuth(BaseWeChatPayAPI):
         :param cred_id: 身份证号码
         :param access_token: 获取用户授权后换取的 access_token
         """
-        return self._post(
-            "https://fraud.mch.weixin.qq.com/secsvc/realnameauth",
-            data={
-                "version": "1.0",
-                "appid": self.appid,
-                "openid": openid,
-                "real_name": real_name,
-                "cred_type": 1,
-                "cred_id": cred_id,
-                "access_token": access_token,
-                "sign_type": "HMAC-SHA256",
-            },
-        )
+        pass

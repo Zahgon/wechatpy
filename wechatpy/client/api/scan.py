@@ -24,7 +24,7 @@ class WeChatScan(BaseWeChatAPI):
             client = WeChatClient('appid', 'secret')
             info = client.scan.get_merchant_info()
         """
-        return self._get("merchantinfo/get")
+        pass
 
     def create_product(self, product_data):
         """
@@ -35,7 +35,7 @@ class WeChatScan(BaseWeChatAPI):
 
         :return: 返回的 JSON 数据包
         """
-        return self._post("product/create", data=product_data)
+        pass
 
     def modify_product_status(self, standard, key, status):
         """
@@ -49,12 +49,7 @@ class WeChatScan(BaseWeChatAPI):
         :param status: 设置发布状态。on 为提交审核，off 为取消发布
         :return: 返回的 JSON 数据包
         """
-        data = {
-            "keystandard": standard,
-            "keystr": key,
-            "status": status,
-        }
-        return self._post("product/modstatus", data=data)
+        pass
 
     def publish_product(self, standard, key):
         """
@@ -62,7 +57,7 @@ class WeChatScan(BaseWeChatAPI):
 
         等同于调用 ``modify_product_status(standard, key, 'on')``
         """
-        return self.modify_product_status(standard, key, "on")
+        pass
 
     def unpublish_product(self, standard, key):
         """
@@ -70,7 +65,7 @@ class WeChatScan(BaseWeChatAPI):
 
         等同于调用 ``modify_product_status(standard, key, 'off')``
         """
-        return self.modify_product_status(standard, key, "off")
+        pass
 
     def set_test_whitelist(self, userids=None, usernames=None):
         """
@@ -85,8 +80,7 @@ class WeChatScan(BaseWeChatAPI):
         :param usernames: 可选，测试人员的微信号列表
         :return: 返回的 JSON 数据包
         """
-        data = optionaldict(openid=userids, username=usernames)
-        return self._post("testwhitelist/set", data=data)
+        pass
 
     def get_product(self, standard, key):
         """
@@ -99,11 +93,7 @@ class WeChatScan(BaseWeChatAPI):
         :param key: 商品编码内容
         :return: 返回的 JSON 数据包
         """
-        data = {
-            "keystandard": standard,
-            "keystr": key,
-        }
-        return self._post("product/get", data=data)
+        pass
 
     def list_product(self, offset=0, limit=10, status=None, key=None):
         """
@@ -119,13 +109,7 @@ class WeChatScan(BaseWeChatAPI):
         :param key: 支持按部分编码内容拉取。填写该参数后，可将编码内容中包含所传参数的商品信息拉出
         :return: 返回的 JSON 数据包
         """
-        data = optionaldict(
-            offset=offset,
-            limit=limit,
-            status=status,
-            keystr=key,
-        )
-        return self._post("product/getlist", data=data)
+        pass
 
     def update_product(self, product_data):
         """
@@ -136,7 +120,7 @@ class WeChatScan(BaseWeChatAPI):
 
         :return: 返回的 JSON 数据包
         """
-        return self._post("product/update", data=product_data)
+        pass
 
     def clear_product(self, standard, key):
         """
@@ -149,11 +133,7 @@ class WeChatScan(BaseWeChatAPI):
         :param key: 商品编码内容
         :return: 返回的 JSON 数据包
         """
-        data = {
-            "keystandard": standard,
-            "keystr": key,
-        }
-        return self._post("product/clear", data=data)
+        pass
 
     def check_ticket(self, ticket):
         """
@@ -165,4 +145,4 @@ class WeChatScan(BaseWeChatAPI):
         :param ticket: 请求 URL 中带上的 wxticket 参数
         :return: 返回的 JSON 数据包
         """
-        return self._post("scanticket/check", data={"ticket": ticket})
+        pass

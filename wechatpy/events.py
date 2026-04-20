@@ -181,10 +181,7 @@ class SubscribeMsgPopupEvent(BaseEvent):
           },
         ]
         """
-        subscribes = self.subscribes_info["List"]
-        if not isinstance(subscribes, list):
-            subscribes = [subscribes]
-        return subscribes
+        pass
 
 
 class SubscribeMsgChangeEvent(BaseEvent):
@@ -213,10 +210,7 @@ class SubscribeMsgChangeEvent(BaseEvent):
           },
         ]
         """
-        subscribes = self.subscribes_info["List"]
-        if not isinstance(subscribes, list):
-            subscribes = [subscribes]
-        return subscribes
+        pass
 
 
 class SubscribeMsgSentEvent(BaseEvent):
@@ -243,10 +237,7 @@ class SubscribeMsgSentEvent(BaseEvent):
           },
         ]
         """
-        subscribes = self.subscribes_info["List"]
-        if not isinstance(subscribes, list):
-            subscribes = [subscribes]
-        return subscribes
+        pass
 
 
 class BaseScanCodeEvent(BaseEvent):
@@ -255,11 +246,11 @@ class BaseScanCodeEvent(BaseEvent):
 
     @property
     def scan_type(self):
-        return self.scan_code_info["ScanType"]
+        pass
 
     @property
     def scan_result(self):
-        return self.scan_code_info["ScanResult"]
+        pass
 
 
 class ScanCodePushEvent(BaseScanCodeEvent):
@@ -290,16 +281,11 @@ class BasePictureEvent(BaseEvent):
 
     @property
     def count(self):
-        return int(self.pictures_info["Count"])
+        pass
 
     @property
     def pictures(self):
-        if self.pictures_info["PicList"]:
-            items = self.pictures_info["PicList"]["item"]
-            if self.count > 1:
-                return items
-            return [items]
-        return []
+        pass
 
 
 class PicSysPhotoEvent(BasePictureEvent):
@@ -349,27 +335,27 @@ class LocationSelectEvent(BaseEvent):
 
     @property
     def location_x(self):
-        return self.location_info["Location_X"]
+        pass
 
     @property
     def location_y(self):
-        return self.location_info["Location_Y"]
+        pass
 
     @property
     def location(self):
-        return self.location_x, self.location_y
+        pass
 
     @property
     def scale(self):
-        return self.location_info["Scale"]
+        pass
 
     @property
     def label(self):
-        return self.location_info["Label"]
+        pass
 
     @property
     def poiname(self):
-        return self.location_info["Poiname"]
+        pass
 
 
 class CardPassCheckEvent(BaseEvent):
@@ -640,33 +626,11 @@ class ShakearoundUserShakeEvent(BaseEvent):
 
     @property
     def chosen_beacon(self):
-        beacon = self._chosen_beacon
-        if not beacon:
-            return {}
-        return {
-            "uuid": beacon["Uuid"],
-            "major": beacon["Major"],
-            "minor": beacon["Minor"],
-            "distance": float(beacon["Distance"]),
-        }
+        pass
 
     @property
     def around_beacons(self):
-        beacons = self._around_beacons
-        if not beacons:
-            return []
-
-        ret = []
-        for beacon in beacons["AroundBeacon"]:
-            ret.append(
-                {
-                    "uuid": beacon["Uuid"],
-                    "major": beacon["Major"],
-                    "minor": beacon["Minor"],
-                    "distance": float(beacon["Distance"]),
-                }
-            )
-        return ret
+        pass
 
 
 class PoiCheckNotifyEvent(BaseEvent):
@@ -836,15 +800,15 @@ class SubscribeScanProductEvent(BaseEvent):
 
     @property
     def scene(self):
-        return self.event_key.split("|", 1)[0]
+        pass
 
     @property
     def standard(self):
-        return self.event_key.split("|")[1]
+        pass
 
     @property
     def key(self):
-        return self.event_key.split("|")[2]
+        pass
 
 
 class UserAuthorizeInvoiceEvent(BaseEvent):
@@ -932,4 +896,4 @@ class WxaMediaCheckEvent(BaseEvent):
 
     @property
     def is_valid(self):
-        return self.is_risky == 0 and self.status_code == 0
+        pass

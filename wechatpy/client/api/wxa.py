@@ -13,7 +13,7 @@ class WeChatWxa(BaseWeChatAPI):
         详情请参考
         https://developers.weixin.qq.com/miniprogram/dev/api-backend/open-api/qr-code/wxacode.createQRCode.html
         """
-        return self._post("cgi-bin/wxaapp/createwxaqrcode", data={"path": path, "width": width})
+        pass
 
     def get_wxa_code(
         self,
@@ -29,19 +29,7 @@ class WeChatWxa(BaseWeChatAPI):
         详情请参考
         https://developers.weixin.qq.com/miniprogram/dev/OpenApiDoc/qrcode-link/qr-code/getQRCode.html
         """
-        if line_color is None:
-            line_color = {"r": "0", "g": "0", "b": "0"}
-        return self._post(
-            "wxa/getwxacode",
-            data={
-                "path": path,
-                "width": width,
-                "auto_color": auto_color,
-                "line_color": line_color,
-                "is_hyaline": is_hyaline,
-                "env_version": env_version,
-            },
-        )
+        pass
 
     def get_wxa_code_unlimited(
         self,
@@ -59,21 +47,7 @@ class WeChatWxa(BaseWeChatAPI):
         详情请参考
         https://developers.weixin.qq.com/miniprogram/dev/OpenApiDoc/qrcode-link/qr-code/getUnlimitedQRCode.html
         """
-        if line_color is None:
-            line_color = {"r": "0", "g": "0", "b": "0"}
-        return self._post(
-            "wxa/getwxacodeunlimit",
-            data=optionaldict(
-                scene=scene,
-                page=page,
-                width=width,
-                auto_color=auto_color,
-                line_color=line_color,
-                is_hyaline=is_hyaline,
-                check_path=check_path,
-                env_version=env_version,
-            ),
-        )
+        pass
 
     def send_template_message(
         self,
@@ -91,16 +65,7 @@ class WeChatWxa(BaseWeChatAPI):
         详情请参考
         https://mp.weixin.qq.com/debug/wxadoc/dev/api/notice.html
         """
-        tpl_data = optionaldict(
-            touser=user_id,
-            template_id=template_id,
-            page=page,
-            form_id=form_id,
-            data=data,
-            color=color,
-            emphasis_keyword=emphasis_keyword,
-        )
-        return self._post("cgi-bin/message/wxopen/template/send", data=tpl_data)
+        pass
 
     def send_subscribe_message(self, user_id, template_id, data, page=None):
         """
@@ -108,8 +73,7 @@ class WeChatWxa(BaseWeChatAPI):
         详情请参考
         https://developers.weixin.qq.com/miniprogram/dev/api-backend/open-api/subscribe-message/subscribeMessage.send.html
         """
-        subs_data = optionaldict(touser=user_id, template_id=template_id, page=page, data=data)
-        return self._post("cgi-bin/message/subscribe/send", data=subs_data)
+        pass
 
     def modify_domain(
         self,
@@ -130,16 +94,7 @@ class WeChatWxa(BaseWeChatAPI):
         :param upload_domain: upload file 合法域名
         :param download_domain: download file 合法域名
         """
-        return self._post(
-            "wxa/modify_domain",
-            data={
-                "action": action,
-                "requestdomain": request_domain,
-                "wsrequestdomain": wsrequest_domain,
-                "uploaddomain": upload_domain,
-                "downloaddomain": download_domain,
-            },
-        )
+        pass
 
     def bind_tester(self, wechat_id):
         """
@@ -149,7 +104,7 @@ class WeChatWxa(BaseWeChatAPI):
 
         :param wechat_id: 微信号
         """
-        return self._post("wxa/bind_tester", data={"wechatid": wechat_id})
+        pass
 
     def unbind_tester(self, wechat_id):
         """
@@ -159,7 +114,7 @@ class WeChatWxa(BaseWeChatAPI):
 
         :param wechat_id: 微信号
         """
-        return self._post("wxa/unbind_tester", data={"wechatid": wechat_id})
+        pass
 
     def commit(self, template_id, ext_json, version, description):
         """
@@ -172,10 +127,7 @@ class WeChatWxa(BaseWeChatAPI):
         :param version: 代码版本号，开发者可自定义
         :param description: 代码描述，开发者可自定义
         """
-        return self._post(
-            "wxa/commit",
-            data={"template_id": template_id, "ext_json": ext_json, "user_version": version, "user_desc": description},
-        )
+        pass
 
     def get_qrcode(self):
         """
@@ -186,7 +138,7 @@ class WeChatWxa(BaseWeChatAPI):
 
         :rtype: requests.Response
         """
-        return self._get("wxa/get_qrcode")
+        pass
 
     def get_url_scheme(self, is_expire=False, expire_type=0, expire_time=None, expire_interval=None, jump_wxa=()):
         """
@@ -203,16 +155,7 @@ class WeChatWxa(BaseWeChatAPI):
 
         :rtype: requests.Response
         """
-        return self._post(
-            "wxa/generatescheme",
-            data=optionaldict(
-                jump_wxa=jump_wxa,
-                is_expire=is_expire,
-                expire_type=expire_type,
-                expire_time=expire_time,
-                expire_interval=expire_interval,
-            ),
-        )
+        pass
 
     def get_url_link(
         self,
@@ -240,18 +183,7 @@ class WeChatWxa(BaseWeChatAPI):
 
         :rtype: requests.Response
         """
-        return self._post(
-            "wxa/generate_urllink",
-            data=optionaldict(
-                path=path,
-                query=query,
-                is_expire=is_expire,
-                expire_type=expire_type,
-                expire_time=expire_time,
-                expire_interval=expire_interval,
-                cloud_base=cloud_base,
-            ),
-        )
+        pass
 
     def get_category(self):
         """
@@ -261,7 +193,7 @@ class WeChatWxa(BaseWeChatAPI):
 
         :rtype: list[dict]
         """
-        return self._get("wxa/get_category", result_processor=lambda x: x["category_list"])
+        pass
 
     def get_page(self):
         """
@@ -271,7 +203,7 @@ class WeChatWxa(BaseWeChatAPI):
 
         :rtype: list
         """
-        return self._get("wxa/get_page", result_processor=lambda x: x["page_list"])
+        pass
 
     def submit_audit(self, data):
         """
@@ -279,7 +211,7 @@ class WeChatWxa(BaseWeChatAPI):
         详情请参考
         https://developers.weixin.qq.com/doc/oplatform/Third-party_Platforms/Mini_Programs/code/submit_audit.html
         """
-        return self._post("wxa/submit_audit", data=data)
+        pass
 
     def undo_code_audit(self):
         """
@@ -287,7 +219,7 @@ class WeChatWxa(BaseWeChatAPI):
         注意： 单个帐号每天审核撤回次数最多不超过 1 次，一个月不超过 10 次。
         https://developers.weixin.qq.com/doc/oplatform/Third-party_Platforms/Mini_Programs/code/undocodeaudit.html
         """
-        return self._get("wxa/undocodeaudit")
+        pass
 
     def revert_code_release(self):
         """
@@ -297,7 +229,7 @@ class WeChatWxa(BaseWeChatAPI):
         2. 只能向上回退一个版本，即当前版本回退后，不能再调用版本回退接口
         https://developers.weixin.qq.com/doc/oplatform/Third-party_Platforms/Mini_Programs/code/revertcoderelease.html
         """
-        return self._get("wxa/revertcoderelease")
+        pass
 
     def get_audit_status(self, auditid):
         """
@@ -309,7 +241,7 @@ class WeChatWxa(BaseWeChatAPI):
         :type auditid: int
         :return: 一个包含 status, reason 的 dict。status 0为审核成功，1为审核失败，2为审核中。
         """
-        return self._post("wxa/get_auditstatus", data={"auditid": auditid})
+        pass
 
     def get_latest_audit_status(self):
         """
@@ -319,7 +251,7 @@ class WeChatWxa(BaseWeChatAPI):
 
         :return: 一个包含 status, reason, auditid 的 dict。status 0为审核成功，1为审核失败，2为审核中。
         """
-        return self._get("wxa/get_latest_auditstatus")
+        pass
 
     def release(self):
         """
@@ -327,7 +259,7 @@ class WeChatWxa(BaseWeChatAPI):
         详情请参考
         https://open.weixin.qq.com/cgi-bin/showdocument?action=dir_list&id=open1489140610_Uavc4
         """
-        return self._post("wxa/release", data={})
+        pass
 
     def change_visit_status(self, close=False):
         """
@@ -338,7 +270,7 @@ class WeChatWxa(BaseWeChatAPI):
         :param close: close 为 True 时会关闭小程序线上代码的可见状态。
         :type close: bool
         """
-        return self._post("wxa/change_visitstatus", data={"action": "close" if close else "open"})
+        pass
 
     def list_library_templates(self, offset=0, count=20):
         """
@@ -354,7 +286,7 @@ class WeChatWxa(BaseWeChatAPI):
         :return: 带有 total_count 与 list 的数据
         :rtype: dict
         """
-        return self._post("cgi-bin/wxopen/template/library/list", data={"offset": offset, "count": count})
+        pass
 
     def get_library_template(self, template_short_id):
         """
@@ -366,7 +298,7 @@ class WeChatWxa(BaseWeChatAPI):
         :param template_short_id: 模板标题ID
         :rtype: dict
         """
-        return self._post("cgi-bin/wxopen/template/library/get", data={"id": template_short_id})
+        pass
 
     def list_templates(self, offset=0, count=20):
         """
@@ -382,11 +314,7 @@ class WeChatWxa(BaseWeChatAPI):
         :return: 模板列表
         :rtype: list[dict]
         """
-        return self._post(
-            "cgi-bin/wxopen/template/list",
-            data={"offset": offset, "count": count},
-            result_processor=lambda x: x["list"],
-        )
+        pass
 
     def add_template(self, template_short_id, keyword_id_list):
         """
@@ -400,11 +328,7 @@ class WeChatWxa(BaseWeChatAPI):
         :type keyword_id_list: list[int]
         :return: 模板ID
         """
-        return self._post(
-            "cgi-bin/wxopen/template/add",
-            data={"id": template_short_id, "keyword_id_list": keyword_id_list},
-            result_processor=lambda x: x["template_id"],
-        )
+        pass
 
     def del_template(self, template_id):
         """
@@ -415,7 +339,7 @@ class WeChatWxa(BaseWeChatAPI):
 
         :param template_id: 模板ID
         """
-        return self._post("cgi-bin/wxopen/template/del", data={"template_id": template_id})
+        pass
 
     def create_open(self, appid):
         """
@@ -426,7 +350,7 @@ class WeChatWxa(BaseWeChatAPI):
         :param appid: 授权公众号或小程序的 appid
         :return: 开放平台的 appid
         """
-        return self._post("cgi-bin/open/create", data={"appid": appid}, result_processor=lambda x: x["open_appid"])
+        pass
 
     def get_open(self, appid):
         """
@@ -437,7 +361,7 @@ class WeChatWxa(BaseWeChatAPI):
         :param appid: 授权公众号或小程序的 appid
         :return: 开放平台的 appid
         """
-        return self._post("cgi-bin/open/get", data={"appid": appid}, result_processor=lambda x: x["open_appid"])
+        pass
 
     def bind_open(self, appid, open_appid):
         """
@@ -448,7 +372,7 @@ class WeChatWxa(BaseWeChatAPI):
         :param appid: 授权公众号或小程序的 appid
         :param open_appid: 开放平台帐号 appid
         """
-        return self._post("cgi-bin/open/bind", data={"appid": appid, "open_appid": open_appid})
+        pass
 
     def unbind_open(self, appid, open_appid):
         """
@@ -459,7 +383,7 @@ class WeChatWxa(BaseWeChatAPI):
         :param appid: 授权公众号或小程序的 appid
         :param open_appid: 开放平台帐号 appid
         """
-        return self._post("cgi-bin/open/unbind", data={"appid": appid, "open_appid": open_appid})
+        pass
 
     def code_to_session(self, js_code):
         """
@@ -471,15 +395,7 @@ class WeChatWxa(BaseWeChatAPI):
         :param js_code:
         :return:
         """
-        return self._get(
-            "sns/jscode2session",
-            params={
-                "appid": self.appid,
-                "secret": self.secret,
-                "js_code": js_code,
-                "grant_type": "authorization_code",
-            },
-        )
+        pass
 
     def get_phone_number(self, code):
         """
@@ -490,12 +406,7 @@ class WeChatWxa(BaseWeChatAPI):
         :param code
         :return:
         """
-        return self._post(
-            "wxa/business/getuserphonenumber",
-            data={
-                "code": code,
-            },
-        )
+        pass
 
     def check_image_security(self, media):
         """
@@ -506,7 +417,7 @@ class WeChatWxa(BaseWeChatAPI):
         :param media: 要检测的图片文件，格式支持PNG、JPEG、JPG、GIF，图片尺寸不超过 750px x 1334px
         :return:
         """
-        return self._post("wxa/img_sec_check", files={"media": media})
+        pass
 
     def check_media_async(self, media_url: str, media_type: int):
         """异步校验图片/音频是否含有违法违规内容。
@@ -523,7 +434,7 @@ class WeChatWxa(BaseWeChatAPI):
         :param media_type: 1:音频;2:图片
         :return: 返回的 JSON 数据包
         """
-        return self._post("wxa/media_check_async", data={"media_url": media_url, "media_type": media_type})
+        pass
 
     def check_text_security(
         self, content, open_id=None, scene=None, nickname=None, title=None, signature=None, version=2
@@ -542,21 +453,7 @@ class WeChatWxa(BaseWeChatAPI):
         :param version: 接口版本号，2.0版本为固定值2
         :return:
         """
-
-        if open_id is None:
-            data = {"content": content}
-        else:
-            data = {
-                "content": content,
-                "openid": open_id,
-                "scene": scene,
-                "nickname": nickname,
-                "title": title,
-                "signature": signature,
-                "version": version,
-            }
-
-        return self._post("wxa/msg_sec_check", data=data)
+        pass
 
     def speed_up_audit(self, auditid):
         """
@@ -564,7 +461,7 @@ class WeChatWxa(BaseWeChatAPI):
         有加急次数的第三方可以通过该接口，对已经提审的小程序进行加急操作，加急后的小程序预计2-12小时内审完。
         https://developers.weixin.qq.com/doc/oplatform/Third-party_Platforms/Mini_Programs/code/speedup_audit.html
         """
-        return self._post("wxa/speedupaudit", data={"auditid": auditid})
+        pass
 
     def query_quota(self):
         """
@@ -572,7 +469,7 @@ class WeChatWxa(BaseWeChatAPI):
         服务商可以调用该接口，查询当月平台分配的提审限额和剩余可提审次数，以及当月分配的审核加急次数和剩余加急次数。（所有旗下小程序共用该额度）
         https://developers.weixin.qq.com/doc/oplatform/Third-party_Platforms/Mini_Programs/code/query_quota.html
         """
-        return self._get("wxa/queryquota")
+        pass
 
     def get_paid_unionid(self, openid, transaction_id=None, mch_id=None, out_trade_no=None):
         """
@@ -587,16 +484,7 @@ class WeChatWxa(BaseWeChatAPI):
         :param out_trade_no: 微信支付商户订单号，和商户号配合使用
         :return: 用户唯一标识 unionid
         """
-        return self._get(
-            "wxa/getpaidunionid",
-            params={
-                "openid": openid,
-                "transaction_id": transaction_id,
-                "mch_id": mch_id,
-                "out_trade_no": out_trade_no,
-            },
-            result_processor=lambda x: x["unionid"],
-        )
+        pass
 
     def get_merchant_category(self) -> dict:
         """
@@ -604,7 +492,7 @@ class WeChatWxa(BaseWeChatAPI):
 
         https://developers.weixin.qq.com/doc/offiaccount/WeChat_Stores/WeChat_Shop_Miniprogram_Interface.html#5
         """
-        return self._get("wxa/get_merchant_category")
+        pass
 
     def apply_merchant(self, data: dict) -> dict:
         """
@@ -614,14 +502,14 @@ class WeChatWxa(BaseWeChatAPI):
 
         :param data: 门店数据，具体请参考文档
         """
-        return self._post("wxa/applywxastore", data=data)
+        pass
 
     def get_merchant_audit_info(self) -> dict:
         """
         查询门店小程序审核结果
         https://developers.weixin.qq.com/doc/offiaccount/WeChat_Stores/WeChat_Shop_Miniprogram_Interface.html#7
         """
-        return self._get("wxa/get_merchant_audit_info")
+        pass
 
     def modify_merchant(self, data: dict) -> dict:
         """
@@ -631,7 +519,7 @@ class WeChatWxa(BaseWeChatAPI):
         :param data: 具体请参考文档
         :return: 参考文档
         """
-        return self._post("wxa/modify_merchant", data=data)
+        pass
 
     def get_district(self) -> dict:
         """
@@ -639,7 +527,7 @@ class WeChatWxa(BaseWeChatAPI):
         https://developers.weixin.qq.com/doc/offiaccount/WeChat_Stores/WeChat_Shop_Miniprogram_Interface.html#9
         :return: 参考文档
         """
-        return self._get("wxa/get_district")
+        pass
 
     def search_map_poi(self, data: dict) -> dict:
         """
@@ -649,7 +537,7 @@ class WeChatWxa(BaseWeChatAPI):
         :param data: 具体请参考文档
         :return: 参考文档
         """
-        return self._post("wxa/search_map_poi", data=data)
+        pass
 
     def create_map_poi(self, data: dict) -> dict:
         """
@@ -659,7 +547,7 @@ class WeChatWxa(BaseWeChatAPI):
         :param data: 具体请参考文档
         :return: 参考文档
         """
-        return self._post("wxa/create_map_poi", data=data)
+        pass
 
     def add_store(self, data: dict) -> dict:
         """
@@ -669,7 +557,7 @@ class WeChatWxa(BaseWeChatAPI):
         :param data: 具体请参考文档
         :return: 参考文档
         """
-        return self._post("wxa/add_store", data=data)
+        pass
 
     def update_store(self, data: dict) -> dict:
         """
@@ -679,7 +567,7 @@ class WeChatWxa(BaseWeChatAPI):
         :param data: 具体请参考文档
         :return: 参考文档
         """
-        return self._post("wxa/update_store", data=data)
+        pass
 
     def get_store_info(self, poi_id: str) -> dict:
         """
@@ -689,7 +577,7 @@ class WeChatWxa(BaseWeChatAPI):
         :param poi_id: 为门店小程序添加门店，审核成功后返回的门店id
         :return: 门店信息
         """
-        return self._post("wxa/get_store_info", data={"poi_id": poi_id})
+        pass
 
     def get_store_list(self, offset: int = 0, limit: int = 10) -> dict:
         """
@@ -700,7 +588,7 @@ class WeChatWxa(BaseWeChatAPI):
         :param limit: 获取门店个数
         :return: 参考文档
         """
-        return self._post("wxa/get_store_list", data={"offset": offset, "limit": limit})
+        pass
 
     def del_store(self, poi_id: str) -> dict:
         """
@@ -710,7 +598,7 @@ class WeChatWxa(BaseWeChatAPI):
         :param poi_id: 为门店小程序添加门店，审核成功后返回的门店id
         :return: 参考文档
         """
-        return self._post("wxa/del_store", data={"poi_id": poi_id})
+        pass
 
     def ocr_idcard(
         self,
@@ -732,10 +620,7 @@ class WeChatWxa(BaseWeChatAPI):
         :param mime_type: 要检测的图片格式。
         :return: 参考文档
         """
-        if img_url:
-            return self._post("cv/ocr/idcard", params={"img_url": img_url, "type": mode})
-        else:
-            return self._post(f"cv/ocr/idcard?type={mode}", files=[("img", (filename, file_bytes, mime_type))])
+        pass
 
     def ocr_biz_license(
         self, img_url: str = None, filename: str = None, file_bytes: bytes = None, mime_type: str = None
@@ -750,7 +635,4 @@ class WeChatWxa(BaseWeChatAPI):
         :param mime_type: 要检测的图片格式。
         :return: 参考文档
         """
-        if img_url:
-            return self._post("cv/ocr/bizlicense", params={"img_url": img_url})
-        else:
-            return self._post("cv/ocr/bizlicense", files=[("img", (filename, file_bytes, mime_type))])
+        pass

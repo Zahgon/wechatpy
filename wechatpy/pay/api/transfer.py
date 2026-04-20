@@ -37,22 +37,7 @@ class WeChatTransfer(BaseWeChatPayAPI):
         :param device_info: 可选，微信支付分配的终端设备号
         :return: 返回的结果信息
         """
-        if not out_trade_no:
-            now = datetime.now()
-            out_trade_no = f"{self.mch_id}{now.strftime('%Y%m%d%H%M%S')}{random.randint(1000, 10000)}"
-        data = {
-            "mch_appid": self.appid,
-            "mchid": self.mch_id,
-            "device_info": device_info,
-            "partner_trade_no": out_trade_no,
-            "openid": user_id,
-            "check_name": check_name,
-            "re_user_name": real_name,
-            "amount": amount,
-            "desc": desc,
-            "spbill_create_ip": client_ip or get_external_ip(),
-        }
-        return self._post("mmpaymkttransfers/promotion/transfers", data=data)
+        pass
 
     def query(self, out_trade_no):
         """
@@ -61,11 +46,7 @@ class WeChatTransfer(BaseWeChatPayAPI):
         :param out_trade_no: 商户调用企业付款API时使用的商户订单号
         :return: 返回的结果数据
         """
-        data = {
-            "appid": self.appid,
-            "partner_trade_no": out_trade_no,
-        }
-        return self._post("mmpaymkttransfers/gettransferinfo", data=data)
+        pass
 
     def transfer_bankcard(self, true_name, bank_card_no, bank_code, amount, desc=None, out_trade_no=None):
         """
@@ -79,19 +60,7 @@ class WeChatTransfer(BaseWeChatPayAPI):
         :param out_trade_no: 可选，商户订单号，需保持唯一性，默认自动生成
         :return: 返回的结果信息
         """
-        if not out_trade_no:
-            now = datetime.now()
-            out_trade_no = f"{self.mch_id}{now.strftime('%Y%m%d%H%M%S')}{random.randint(1000, 10000)}"
-        data = {
-            "mch_id": self.mch_id,
-            "partner_trade_no": out_trade_no,
-            "amount": amount,
-            "desc": desc,
-            "enc_bank_no": self._rsa_encrypt(bank_card_no),
-            "enc_true_name": self._rsa_encrypt(true_name),
-            "bank_code": bank_code,
-        }
-        return self._post("mmpaysptrans/pay_bank", data=data)
+        pass
 
     def query_bankcard(self, out_trade_no):
         """
@@ -100,20 +69,10 @@ class WeChatTransfer(BaseWeChatPayAPI):
         :param out_trade_no: 商户调用企业付款API时使用的商户订单号
         :return: 返回的结果数据
         """
-        data = {
-            "mch_id": self.mch_id,
-            "partner_trade_no": out_trade_no,
-        }
-        return self._post("mmpaysptrans/query_bank", data=data)
+        pass
 
     def get_rsa_public_key(self):
-        data = {
-            "mch_id": self.mch_id,
-            "sign_type": "MD5",
-        }
-        return self._post("https://fraud.mch.weixin.qq.com/risk/getpublickey", data=data)
+        pass
 
     def _rsa_encrypt(self, data):
-        if not getattr(self, "_rsa_public_key", None):
-            self._rsa_public_key = self.get_rsa_public_key()["pub_key"]
-        return rsa_encrypt(data, self._rsa_public_key)
+        pass

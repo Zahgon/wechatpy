@@ -8,10 +8,7 @@ class MerchantGroup(BaseWeChatAPI):
     API_BASE_URL = "https://api.weixin.qq.com/"
 
     def add(self, name, product_list):
-        return self._post(
-            "merchant/group/add",
-            data={"group_detail": {"group_name": name, "product_list": product_list}},
-        )
+        pass
 
     def delete(self, group_id):
         return self._post("merchant/group/del", data={"group_id": group_id})
@@ -23,11 +20,10 @@ class MerchantGroup(BaseWeChatAPI):
         )
 
     def update_product(self, group_id, product):
-        return self._post("merchant/group/productmod", data={"group_id": group_id, "product": product})
+        pass
 
     def get_all(self):
-        res = self._get("merchant/group/getall", result_processor=lambda x: x["groups_detail"])
-        return res
+        pass
 
     def get(self, group_id):
         res = self._post(

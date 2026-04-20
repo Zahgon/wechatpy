@@ -28,8 +28,7 @@ class WeChatAgent(BaseWeChatAPI):
 
         :return: 应用概况列表
         """
-        res = self._get("agent/list")
-        return res["agentlist"]
+        pass
 
     def set(
         self,
@@ -56,13 +55,4 @@ class WeChatAgent(BaseWeChatAPI):
         :param is_report_user: 是否接收用户变更通知。0：不接收；1：接收。
         :return: 返回的 JSON 数据包
         """
-        agent_data = optionaldict()
-        agent_data["agentid"] = agent_id
-        agent_data["name"] = name
-        agent_data["description"] = description
-        agent_data["redirect_domain"] = redirect_domain
-        agent_data["logo_mediaid"] = logo_media_id
-        agent_data["report_location_flag"] = report_location_flag
-        agent_data["isreportenter"] = 1 if is_report_enter else 0
-        agent_data["isreportuser"] = 1 if is_report_user else 0
-        return self._post("agent/set", data=agent_data)
+        pass

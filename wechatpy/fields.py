@@ -72,7 +72,7 @@ class BaseField:
 
 class StringField(BaseField):
     def __to_text(self, value):
-        return to_text(value)
+        pass
 
     converter = __to_text
 
@@ -82,7 +82,7 @@ class StringField(BaseField):
 
     @classmethod
     def from_xml(cls, value):
-        return value
+        pass
 
 
 class IntegerField(BaseField):
@@ -94,13 +94,12 @@ class IntegerField(BaseField):
 
     @classmethod
     def from_xml(cls, value):
-        return cls.converter(value)
+        pass
 
 
 class DateTimeField(BaseField):
     def __converter(self, value):
-        v = int(value)
-        return datetime.fromtimestamp(v, tz=default_timezone)
+        pass
 
     converter = __converter
 
@@ -111,7 +110,7 @@ class DateTimeField(BaseField):
 
     @classmethod
     def from_xml(cls, value):
-        return cls.converter(None, value)
+        pass
 
 
 class FloatField(BaseField):
@@ -123,7 +122,7 @@ class FloatField(BaseField):
 
     @classmethod
     def from_xml(cls, value):
-        return cls.converter(value)
+        pass
 
 
 class ImageField(StringField):
@@ -135,7 +134,7 @@ class ImageField(StringField):
 
     @classmethod
     def from_xml(cls, value):
-        return value["MediaId"]
+        pass
 
 
 class VoiceField(StringField):
@@ -147,7 +146,7 @@ class VoiceField(StringField):
 
     @classmethod
     def from_xml(cls, value):
-        return value["MediaId"]
+        pass
 
 
 class VideoField(StringField):
@@ -165,12 +164,7 @@ class VideoField(StringField):
 
     @classmethod
     def from_xml(cls, value):
-        rv = dict(media_id=value["MediaId"])
-        if "Title" in value:
-            rv["title"] = value["Title"]
-        if "Description" in value:
-            rv["description"] = value["Description"]
-        return rv
+        pass
 
 
 class MusicField(StringField):
@@ -194,16 +188,7 @@ class MusicField(StringField):
 
     @classmethod
     def from_xml(cls, value):
-        rv = dict(thumb_media_id=value["ThumbMediaId"])
-        if "Title" in value:
-            rv["title"] = value["Title"]
-        if "Description" in value:
-            rv["description"] = value["Description"]
-        if "MusicUrl" in value:
-            rv["music_url"] = value["MusicUrl"]
-        if "HQMusicUrl" in value:
-            rv["hq_music_url"] = value["HQMusicUrl"]
-        return rv
+        pass
 
 
 class ArticlesField(StringField):
@@ -228,15 +213,7 @@ class ArticlesField(StringField):
 
     @classmethod
     def from_xml(cls, value):
-        return [
-            dict(
-                title=item["Title"],
-                description=item["Description"],
-                image=item["PicUrl"],
-                url=item["Url"],
-            )
-            for item in value["item"]
-        ]
+        pass
 
 
 class TaskCardField(StringField):
@@ -248,19 +225,19 @@ class TaskCardField(StringField):
 
     @classmethod
     def from_xml(cls, value):
-        return value["ReplaceName"]
+        pass
 
 
 class Base64EncodeField(StringField):
     def __base64_encode(self, text):
-        return to_text(base64.b64encode(to_binary(text)))
+        pass
 
     converter = __base64_encode
 
 
 class Base64DecodeField(StringField):
     def __base64_decode(self, text):
-        return to_text(base64.b64decode(to_binary(text)))
+        pass
 
     converter = __base64_decode
 

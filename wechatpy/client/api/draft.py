@@ -13,21 +13,7 @@ class WeChatDraft(BaseWeChatAPI):
         :type articles: list[dict]
         :return: 返回的 JSON 数据包
         """
-        articles_data = []
-        for article in articles:
-            articles_data.append(
-                {
-                    "title": article["title"],
-                    "author": article.get("author", ""),
-                    "digest": article.get("digest", ""),
-                    "content": article["content"],
-                    "content_source_url": article.get("content_source_url", ""),
-                    "thumb_media_id": article["thumb_media_id"],
-                    "need_open_comment": int(article.get("need_open_comment", False)),
-                    "only_fans_can_comment": int(article.get("only_fans_can_comment", False)),
-                }
-            )
-        return self._post("draft/add", data={"articles": articles_data})
+        pass
 
     def get(self, media_id: str) -> dict:
         """
@@ -78,7 +64,7 @@ class WeChatDraft(BaseWeChatAPI):
 
         :return: 返回的 JSON 数据包
         """
-        return self._get("draft/count")
+        pass
 
     def batchget(self, offset=0, count=20, no_content=0) -> dict:
         """
@@ -89,11 +75,4 @@ class WeChatDraft(BaseWeChatAPI):
 
         :return: 返回的 JSON 数据包
         """
-        return self._post(
-            "draft/batchget",
-            data={
-                "offset": offset,
-                "count": count,
-                "no_content": no_content,
-            },
-        )
+        pass

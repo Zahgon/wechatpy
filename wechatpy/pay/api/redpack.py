@@ -38,25 +38,7 @@ class WeChatRedpack(BaseWeChatPayAPI):
         :param consume_mch_id: 可选，资金授权商户号。服务商替特约商户发放时使用
         :return: 返回的结果数据字典
         """
-        if not out_trade_no:
-            now = datetime.now()
-            out_trade_no = f"{self.mch_id}{now.strftime('%Y%m%d%H%M%S')}{random.randint(1000, 10000)}"
-        data = {
-            "wxappid": self.appid,
-            "re_openid": user_id,
-            "total_amount": total_amount,
-            "send_name": send_name,
-            "act_name": act_name,
-            "wishing": wishing,
-            "remark": remark,
-            "client_ip": client_ip or get_external_ip(),
-            "total_num": total_num,
-            "mch_billno": out_trade_no,
-            "scene_id": scene_id,
-            "risk_info": None,
-            "consume_mch_id": consume_mch_id,
-        }
-        return self._post("mmpaymkttransfers/sendredpack", data=data)
+        pass
 
     def send_group(
         self,
@@ -91,26 +73,7 @@ class WeChatRedpack(BaseWeChatPayAPI):
         :param consume_mch_id: 可选，资金授权商户号。服务商替特约商户发放时使用
         :return: 返回的结果数据字典
         """
-        if not out_trade_no:
-            now = datetime.now()
-            out_trade_no = f"{self._client.mch_id}{now.strftime('%Y%m%d%H%M%S')}{random.randint(1000, 10000)}"
-        data = {
-            "wxappid": self.appid,
-            "re_openid": user_id,
-            "total_amount": total_amount,
-            "send_name": send_name,
-            "act_name": act_name,
-            "wishing": wishing,
-            "remark": remark,
-            "total_num": total_num,
-            "client_ip": client_ip or get_external_ip(),
-            "amt_type": amt_type,
-            "mch_billno": out_trade_no,
-            "scene_id": scene_id,
-            "risk_info": None,
-            "consume_mch_id": consume_mch_id,
-        }
-        return self._post("mmpaymkttransfers/sendgroupredpack", data=data)
+        pass
 
     def query(self, out_trade_no, bill_type="MCHT"):
         """
@@ -120,9 +83,4 @@ class WeChatRedpack(BaseWeChatPayAPI):
         :param bill_type: 可选，订单类型，目前固定为 MCHT
         :return: 返回的红包发放记录信息
         """
-        data = {
-            "mch_billno": out_trade_no,
-            "bill_type": bill_type,
-            "appid": self.appid,
-        }
-        return self._post("mmpaymkttransfers/gethbinfo", data=data)
+        pass

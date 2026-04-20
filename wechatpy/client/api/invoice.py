@@ -16,11 +16,7 @@ class WeChatInvoice(BaseWeChatAPI):
 
         :return:该开票平台专用的授权链接
         """
-        return self._post(
-            "seturl",
-            data={},
-            result_processor=itemgetter("invoice_url"),
-        )
+        pass
 
     def create_card(self, base_info, payee, invoice_type, detail=None):
         """
@@ -37,19 +33,7 @@ class WeChatInvoice(BaseWeChatAPI):
         :param detail: 备注详情
         :return: 发票卡券模板的编号，用于后续该商户发票生成后，作为必填参数在调用插卡接口时传入
         """
-        # FIXME 新版接口已经移除了 detail 参数，请确认此参数是否需要保留
-        return self._post(
-            "platform/createcard",
-            data={
-                "invoice_info": {
-                    "base_info": base_info,
-                    "payee": payee,
-                    "type": invoice_type,
-                    "detail": detail,
-                },
-            },
-            result_processor=lambda x: x["card_id"],
-        )
+        pass
 
     def get_auth_url(
         self,
@@ -81,26 +65,7 @@ class WeChatInvoice(BaseWeChatAPI):
         :param redirect_url: 授权成功后跳转页面。本字段只有在source为H5的时候需要填写。
         :return: 获取授权页链接
         """
-        if source not in {"app", "web", "wap"}:
-            raise ValueError('Unsupported source. Valid sources are "app", "web" or "wap"')
-        if source == "web" and redirect_url is None:
-            raise ValueError("redirect_url is required if source is web")
-        if auth_type not in {0, 1, 2}:
-            raise ValueError("Unsupported auth type. Valid auth types are 0, 1 or 2")
-        return self._post(
-            "getauthurl",
-            data={
-                "s_pappid": s_pappid,
-                "order_id": order_id,
-                "money": money,
-                "timestamp": timestamp,
-                "source": source,
-                "ticket": ticket,
-                "type": auth_type,
-                "redirect_url": redirect_url,
-            },
-            result_processor=itemgetter("auth_url"),
-        )
+        pass
 
     def set_auth_field(self, user_field, biz_field):
         """
@@ -114,18 +79,7 @@ class WeChatInvoice(BaseWeChatAPI):
         :param biz_field: 授权页单位发票字段
         :type biz_field: dict
         """
-        return self._post(
-            "setbizattr",
-            params={
-                "action": "set_auth_field",
-            },
-            data={
-                "auth_field": {
-                    "user_field": user_field,
-                    "biz_field": biz_field,
-                },
-            },
-        )
+        pass
 
     def get_auth_field(self):
         """
@@ -137,13 +91,7 @@ class WeChatInvoice(BaseWeChatAPI):
         :return: 授权页的字段设置
         :rtype: dict
         """
-        return self._post(
-            "setbizattr",
-            params={
-                "action": "get_auth_field",
-            },
-            data={},
-        )
+        pass
 
     def get_auth_data(self, s_pappid, order_id):
         """
@@ -157,13 +105,7 @@ class WeChatInvoice(BaseWeChatAPI):
         :return: 用户的开票信息
         :rtype: dict
         """
-        return self._post(
-            "getauthdata",
-            data={
-                "s_pappid": s_pappid,
-                "order_id": order_id,
-            },
-        )
+        pass
 
     def reject_insert(self, s_pappid, order_id, reason, redirect_url=None):
         """
@@ -177,15 +119,7 @@ class WeChatInvoice(BaseWeChatAPI):
         :param reason: 商家解释拒绝开票的原因，如重复开票，抬头无效、已退货无法开票等
         :param redirect_url: 跳转链接，引导用户进行下一步处理，如重新发起开票、重新填写抬头、展示订单情况等
         """
-        return self._post(
-            "rejectinsert",
-            data={
-                "s_pappid": s_pappid,
-                "order_id": order_id,
-                "reason": reason,
-                "url": redirect_url,
-            },
-        )
+        pass
 
     def insert(self, order_id, card_id, appid, card_ext):
         """
@@ -201,15 +135,7 @@ class WeChatInvoice(BaseWeChatAPI):
         :type card_ext: dict
         :return: 随机防重字符串，以及用户 Open ID
         """
-        return self._post(
-            "insert",
-            data={
-                "order_id": order_id,
-                "card_id": card_id,
-                "appid": appid,
-                "card_ext": card_ext,
-            },
-        )
+        pass
 
     def upload_pdf(self, pdf):
         """
@@ -221,13 +147,7 @@ class WeChatInvoice(BaseWeChatAPI):
         :param pdf: 要上传的 PDF 文件，一个 File-object
         :return: 64位整数，在将发票卡券插入用户卡包时使用用于关联pdf和发票卡券。有效期为3天。
         """
-        return self._post(
-            "platform/setpdf",
-            files={
-                "pdf": pdf,
-            },
-            result_processor=itemgetter("s_media_id"),
-        )
+        pass
 
     def get_pdf(self, s_media_id):
         """
@@ -240,15 +160,7 @@ class WeChatInvoice(BaseWeChatAPI):
         :return: PDF 文件的 URL，以及过期时间
         :rtype: dict
         """
-        return self._post(
-            "platform/getpdf",
-            params={
-                "action": "get_url",
-            },
-            data={
-                "s_media_id": s_media_id,
-            },
-        )
+        pass
 
     def update_status(self, card_id, code, reimburse_status):
         """
@@ -261,14 +173,7 @@ class WeChatInvoice(BaseWeChatAPI):
         :param code: 发票卡券的编号
         :param reimburse_status: 发票报销状态
         """
-        return self._post(
-            "platform/updatestatus",
-            data={
-                "card_id": card_id,
-                "code": code,
-                "reimburse_status": reimburse_status,
-            },
-        )
+        pass
 
     def set_contact(self, phone, time_out):
         """
@@ -279,18 +184,7 @@ class WeChatInvoice(BaseWeChatAPI):
         :param phone: 联系电话
         :param time_out: 开票超时时间
         """
-        return self._post(
-            "setbizattr",
-            params={
-                "action": "set_contact",
-            },
-            data={
-                "contact": {
-                    "phone": phone,
-                    "time_out": time_out,
-                },
-            },
-        )
+        pass
 
     def get_contact(self):
         """
@@ -299,13 +193,7 @@ class WeChatInvoice(BaseWeChatAPI):
         https://developers.weixin.qq.com/doc/offiaccount/WeChat_Invoice/E_Invoice/Vendor_API_List.html#17
 
         """
-        return self._post(
-            "setbizattr",
-            params={
-                "action": "get_contact",
-            },
-            data={},
-        )
+        pass
 
     def set_pay_mch(self, mchid, s_pappid):
         """
@@ -317,18 +205,7 @@ class WeChatInvoice(BaseWeChatAPI):
         :param mchid: 微信支付商户号
         :param s_pappid: 开票平台在微信的标识号，商户需要找开票平台提供
         """
-        return self._post(
-            "setbizattr",
-            params={
-                "action": "set_pay_mch",
-            },
-            data={
-                "paymch_info": {
-                    "mchid": mchid,
-                    "s_pappid": s_pappid,
-                },
-            },
-        )
+        pass
 
     def get_pay_mch(self):
         """
@@ -340,13 +217,7 @@ class WeChatInvoice(BaseWeChatAPI):
         :return: mchid 和 s_pappid
         :rtype: dict
         """
-        return self._post(
-            "setbizattr",
-            params={
-                "action": "get_pay_mch",
-            },
-            data={},
-        )
+        pass
 
     def get_reimburse(self, card_id, encrypt_code):
         """
@@ -360,13 +231,7 @@ class WeChatInvoice(BaseWeChatAPI):
         :return: 电子发票的结构化信息
         :rtype: dict
         """
-        return self._post(
-            "reimburse/getinvoiceinfo",
-            data={
-                "card_id": card_id,
-                "encrypt_code": encrypt_code,
-            },
-        )
+        pass
 
     def update_reimburse(self, card_id, encrypt_code, reimburse_status):
         """
@@ -379,14 +244,7 @@ class WeChatInvoice(BaseWeChatAPI):
         :param encrypt_code: 发票卡券的加密 Code
         :param reimburse_status: 发票报销状态
         """
-        return self._post(
-            "reimburse/updateinvoicestatus",
-            data={
-                "card_id": card_id,
-                "encrypt_code": encrypt_code,
-                "reimburse_status": reimburse_status,
-            },
-        )
+        pass
 
     def batch_update_reimburse(self, openid, reimburse_status, invoice_list):
         """
@@ -400,14 +258,7 @@ class WeChatInvoice(BaseWeChatAPI):
         :param invoice_list: 发票列表
         :type invoice_list: list[dict]
         """
-        return self._post(
-            "reimburse/updatestatusbatch",
-            data={
-                "openid": openid,
-                "reimburse_status": reimburse_status,
-                "invoice_list": invoice_list,
-            },
-        )
+        pass
 
     def get_user_title_url(
         self,
@@ -438,22 +289,7 @@ class WeChatInvoice(BaseWeChatAPI):
         :param out_title_id: 开票码
         :return: 添加发票的链接
         """
-        if user_fill and title is None:
-            raise ValueError("title is required when user_fill is False")
-        return self._post(
-            "biz/getusertitleurl",
-            data={
-                "user_fill": int(user_fill),
-                "title": title,
-                "phone": phone,
-                "tax_no": tax_no,
-                "addr": addr,
-                "bank_type": bank_type,
-                "bank_no": bank_no,
-                "out_title_id": out_title_id,
-            },
-            result_processor=itemgetter("url"),
-        )
+        pass
 
     def get_select_title_url(self, attach=None):
         """
@@ -466,13 +302,7 @@ class WeChatInvoice(BaseWeChatAPI):
         :param attach: 附加字段，用户提交发票时会发送给商户
         :return: 商户专属开票链接
         """
-        return self._post(
-            "biz/getselecttitleurl",
-            data={
-                "attach": attach,
-            },
-            result_processor=itemgetter("url"),
-        )
+        pass
 
     def scan_title(self, scan_text):
         """
@@ -486,9 +316,4 @@ class WeChatInvoice(BaseWeChatAPI):
         :return: 用户的发票抬头数据
         :rtype: dict
         """
-        return self._post(
-            "scantitle",
-            data={
-                "scan_text": scan_text,
-            },
-        )
+        pass

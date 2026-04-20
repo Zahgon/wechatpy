@@ -16,7 +16,7 @@ logger = logging.getLogger(__name__)
 
 
 def _is_api_endpoint(obj):
-    return isinstance(obj, BaseWeChatAPI)
+    pass
 
 
 class BaseWeChatClient:
@@ -43,19 +43,19 @@ class BaseWeChatClient:
 
     @property
     def access_token_key(self):
-        return f"{self.appid}_access_token"
+        pass
 
     @property
     def access_token_expires_at_key(self):
-        return f"{self.appid}_access_token_expires_at"
+        pass
 
     @property
     def expires_at(self):
-        return self.session.get(self.access_token_expires_at_key, None)
+        pass
 
     @expires_at.setter
     def expires_at(self, value):
-        self.session.set(self.access_token_expires_at_key, value)
+        pass
 
     def _request(self, method, url_or_endpoint, **kwargs):
         if not url_or_endpoint.startswith(("http://", "https://")):
@@ -178,15 +178,4 @@ class BaseWeChatClient:
     @property
     def access_token(self):
         """WeChat access token"""
-        access_token = self.session.get(self.access_token_key)
-        if access_token:
-            if not self.expires_at:
-                # user provided access_token, just return it
-                return access_token
-
-            timestamp = time.time()
-            if self.expires_at - timestamp > 60:
-                return access_token
-
-        self.fetch_access_token()
-        return self.session.get(self.access_token_key)
+        pass

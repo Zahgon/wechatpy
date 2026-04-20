@@ -10,7 +10,7 @@ from wechatpy.utils import random_string
 @dataclass
 class Scheme:
     def to_dict(self) -> Dict:
-        return dataclasses.asdict(self)
+        pass
 
 
 @dataclass
@@ -47,5 +47,4 @@ class JsApiCardExt(Scheme):
         self.nonce_str = self.nonce_str or random_string()
 
     def to_json(self) -> str:
-        d = {k: v for k, v in dataclasses.asdict(self).items() if v}
-        return json.dumps(d, ensure_ascii=False)
+        pass

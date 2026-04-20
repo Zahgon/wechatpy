@@ -19,7 +19,7 @@ class WeChatPoi(BaseWeChatAPI):
         :param poi_data: 门店信息字典
         :return: 返回的 JSON 数据包
         """
-        return self._post("poi/addpoi", data=poi_data)
+        pass
 
     def get(self, poi_id):
         """
@@ -44,7 +44,7 @@ class WeChatPoi(BaseWeChatAPI):
         :param limit: 返回数据条数，最大允许50，默认为20
         :return: 返回的 JSON 数据包
         """
-        return self._post("poi/getpoilist", data={"begin": begin, "limit": limit})
+        pass
 
     def update(self, poi_data):
         """
@@ -79,5 +79,4 @@ class WeChatPoi(BaseWeChatAPI):
 
         :return: 门店类目表
         """
-        res = self._get("api_getwxcategory", result_processor=lambda x: x["category_list"])
-        return res
+        pass

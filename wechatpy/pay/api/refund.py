@@ -35,21 +35,7 @@ class WeChatRefund(BaseWeChatPayAPI):
         :param notify_url: 可选，异步接收微信支付退款结果通知的回调地址
         :return: 返回的结果数据
         """
-        data = {
-            "appid": self.appid,
-            "device_info": device_info,
-            "transaction_id": transaction_id,
-            "out_trade_no": out_trade_no,
-            "out_refund_no": out_refund_no,
-            "total_fee": total_fee,
-            "refund_fee": refund_fee,
-            "refund_fee_type": fee_type,
-            "op_user_id": op_user_id if op_user_id else self.mch_id,
-            "refund_account": refund_account,
-            "refund_desc": refund_desc,
-            "notify_url": notify_url,
-        }
-        return self._post("secapi/pay/refund", data=data)
+        pass
 
     def query(
         self,
@@ -69,12 +55,4 @@ class WeChatRefund(BaseWeChatPayAPI):
         :param device_info: 可选，终端设备号
         :return: 返回的结果数据
         """
-        data = {
-            "appid": self.appid,
-            "device_info": device_info,
-            "transaction_id": transaction_id,
-            "out_trade_no": out_trade_no,
-            "out_refund_no": out_refund_no,
-            "refund_id": refund_id,
-        }
-        return self._post("pay/refundquery", data=data)
+        pass

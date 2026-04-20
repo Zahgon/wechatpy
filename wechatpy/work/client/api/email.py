@@ -47,46 +47,7 @@ class WeChatEMail(BaseWeChatAPI):
         :param allow_departmentlist: 选填，允许使用群组群发的部门 ID。
         :param allow_taglist: 选填，允许使用群组群发的标签 ID。
         """
-        if not any((email_list, group_list, department_list, tag_list)):
-            raise ValueError("email_list, group_list, department_list and tag_list must be a choice.")
-
-        data = {
-            "groupid": group_id,
-            "groupname": group_name,
-            "email_list": {
-                "list": email_list or [],
-            },
-            "tag_list": {
-                "list": tag_list or [],
-            },
-            "department_list": {
-                "list": department_list or [],
-            },
-            "group_list": {
-                "list": group_list or [],
-            },
-        }
-
-        if allow_type is not None:
-            if allow_type in {0, 1, 2}:
-                data["allow_type"] = allow_type
-            elif allow_type == 3:
-                if not any((allow_emaillist, allow_departmentlist, allow_taglist)):
-                    raise ValueError("allow_emaillist, allow_departmentlist and allow_taglist must be a choice.")
-                data.update(
-                    {
-                        "allow_emaillist": {
-                            "list": allow_emaillist or [],
-                        },
-                        "allow_departmentlist": {
-                            "list": allow_departmentlist or [],
-                        },
-                        "allow_taglist": {"list": allow_taglist or []},
-                    }
-                )
-            else:
-                raise ValueError("Unsupported allow_type. Valid allow_types are 0, 1, 2 or 3")
-        return self._post("exmail/group/create", data=data)
+        pass
 
     def update_group(
         self,
@@ -110,28 +71,7 @@ class WeChatEMail(BaseWeChatAPI):
 
         参数含义见 create
         """
-        data = {"groupid": group_id}
-        if group_name is not None:
-            data["groupname"] = group_name
-        if email_list is not None:
-            data["email_list"] = {"list": email_list}
-        if tag_list is not None:
-            data["tag_list"] = {"list": tag_list}
-        if department_list is not None:
-            data["department_list"] = {"list": department_list}
-        if group_list is not None:
-            data["group_list"] = {"list": group_list}
-        if allow_type is not None:
-            if allow_type not in {0, 1, 2, 3}:
-                raise ValueError("Unsupported allow_type. Valid allow_types are 0, 1, 2 or 3")
-            data["allow_type"] = allow_type
-        if allow_emaillist is not None:
-            data["allow_emaillist"] = {"list": allow_emaillist}
-        if allow_departmentlist is not None:
-            data["allow_departmentlist"] = {"list": allow_departmentlist}
-        if allow_taglist is not None:
-            data["allow_taglist"] = {"list": allow_taglist}
-        return self._post("exmail/group/update", data=data)
+        pass
 
     def delete_group(self, group_id):
         """
@@ -142,7 +82,7 @@ class WeChatEMail(BaseWeChatAPI):
 
         :param group_id: 必填，邮件群组 ID，邮箱格式。
         """
-        return self._post("exmail/group/delete", data={"groupid": group_id})
+        pass
 
     def get_group(self, group_id):
         """
@@ -153,7 +93,7 @@ class WeChatEMail(BaseWeChatAPI):
 
         :param group_id: 必填，邮件群组 ID，邮箱格式。
         """
-        return self._get("exmail/group/get", params={"groupid": group_id})
+        pass
 
     def search_group(self, fuzzy, group_id=None):
         """
@@ -165,10 +105,7 @@ class WeChatEMail(BaseWeChatAPI):
         :param fuzzy: 必填，1 开启模糊搜索，0 获取全部邮件群组
         :param group_id: 选填，邮件群组ID，邮箱格式。
         """
-        params = {"fuzzy": fuzzy}
-        if group_id is not None:
-            params["groupid"] = group_id
-        return self._get("exmail/group/search", params=params, result_processor=itemgetter("groups"))
+        pass
 
     def create_public_email(self, email, name, userid_list=None, department_list=None, tag_list=None):
         """
@@ -183,14 +120,7 @@ class WeChatEMail(BaseWeChatAPI):
         :param department_list：有权限使用业务邮箱的部门 ID 列表。
         :param tag_list：有权限使用业务邮箱的标签ID列表。
         """
-        data = {"email": email, "name": name}
-        if userid_list:
-            data["userid_list"] = {"list": userid_list}
-        if department_list:
-            data["department_list"] = {"list": department_list}
-        if tag_list:
-            data["tag_list"] = {"list": tag_list}
-        return self._post("exmail/publicmail/create", data=data, result_processor=itemgetter("id"))
+        pass
 
     def update_public_email(self, email_id, name=None, userid_list=None, department_list=None, tag_list=None):
         """
@@ -206,19 +136,7 @@ class WeChatEMail(BaseWeChatAPI):
         :param department_list：有权限使用业务邮箱的部门 ID 列表。
         :param tag_list：有权限使用业务邮箱的标签ID列表
         """
-        data = {"id": email_id}
-        if name is not None:
-            data["name"] = name
-        if userid_list is not None:
-            data["userid_list"] = {"list": userid_list}
-        if department_list is not None:
-            data["department_list"] = {"list": department_list}
-        if tag_list is not None:
-            data["tag_list"] = {"list": tag_list}
-        return self._post(
-            "exmail/publicmail/update",
-            data=data,
-        )
+        pass
 
     def delete_public_email(self, email_id):
         """
@@ -229,10 +147,7 @@ class WeChatEMail(BaseWeChatAPI):
 
         :param email_id: 必填，业务邮箱 ID。
         """
-        return self._post(
-            "exmail/publicmail/delete",
-            data={"id": email_id},
-        )
+        pass
 
     def get_public_email(self, email_id):
         """
@@ -243,7 +158,7 @@ class WeChatEMail(BaseWeChatAPI):
 
         :param email_id: 必填，业务邮箱 ID。
         """
-        return self.batch_get_public_email([email_id])[0]
+        pass
 
     def batch_get_public_email(self, email_ids):
         """
@@ -254,7 +169,7 @@ class WeChatEMail(BaseWeChatAPI):
 
         :param email_ids: 必填，业务邮箱 ID 列表。
         """
-        return self._post("exmail/publicmail/get", data={"id_list": email_ids}, result_processor=itemgetter("list"))
+        pass
 
     def search_public_email(self, fuzzy, email=None):
         """
@@ -267,10 +182,7 @@ class WeChatEMail(BaseWeChatAPI):
         :param fuzzy: 必填，1 开启模糊搜索，0 获取全部业务邮箱
         :param email: 选填，邮件群组 ID，邮箱格式。
         """
-        params = {"fuzzy": fuzzy}
-        if email is not None:
-            params["email"] = email
-        return self._get("exmail/publicmail/search", params=params, result_processor=itemgetter("list"))
+        pass
 
     def active_email(self, user_id=None, public_email_id=None):
         """
@@ -282,18 +194,7 @@ class WeChatEMail(BaseWeChatAPI):
         :param user_id: 成员 UserID，userid 与 public_email_id 至少应该传一项，同时传则只操作 userid。不可禁用超管与企业创建人。
         :param public_email_id: 业务邮箱 ID，userid 与 public_email_id 至少应该传一项，同时传则只操作 userid。
         """
-        data = {"type": 1}
-        if user_id:
-            data["userid"] = user_id
-        elif public_email_id:
-            data["publicemail_id"] = public_email_id
-        else:
-            raise ValueError("user_id and public_email_id must be a choice.")
-
-        return self._post(
-            "exmail/account/act_email",
-            data=data,
-        )
+        pass
 
     def inactive_email(self, user_id=None, public_email_id=None):
         """
@@ -305,18 +206,7 @@ class WeChatEMail(BaseWeChatAPI):
         :param user_id: 成员 UserID，userid 与 public_email_id 至少应该传一项，同时传则只操作 userid。不可禁用超管与企业创建人。
         :param public_email_id: 业务邮箱 ID，userid 与 public_email_id 至少应该传一项，同时传则只操作 userid。
         """
-        data = {"type": 2}
-        if user_id:
-            data["userid"] = user_id
-        elif public_email_id:
-            data["publicemail_id"] = public_email_id
-        else:
-            raise ValueError("user_id and public_email_id must be a choice.")
-
-        return self._post(
-            "exmail/account/act_email",
-            data=data,
-        )
+        pass
 
     def get_user_option(self, user_id, types):
         """
@@ -332,14 +222,7 @@ class WeChatEMail(BaseWeChatAPI):
             - 3: POP/SMTP服务
             - 4: 是否启用安全登录
         """
-        return self._post(
-            "exmail/useroption/get",
-            data={
-                "userid": user_id,
-                "type": types,
-            },
-            result_processor=lambda x: x["option"]["list"],
-        )
+        pass
 
     def update_user_option(self, user_id, option):
         """
@@ -375,13 +258,7 @@ class WeChatEMail(BaseWeChatAPI):
             - 1 表示启用
             - 0 表示关闭
         """
-        return self._post(
-            "exmail/useroption/update",
-            data={
-                "userid": user_id,
-                "option": {"list": option},
-            },
-        )
+        pass
 
     def get_new_email_count(self, user_id):
         """
@@ -392,10 +269,4 @@ class WeChatEMail(BaseWeChatAPI):
 
         :param user_id: 用户 UserID。
         """
-        return self._post(
-            "exmail/mail/get_newcount",
-            data={
-                "userid": user_id,
-            },
-            result_processor=itemgetter("count"),
-        )
+        pass

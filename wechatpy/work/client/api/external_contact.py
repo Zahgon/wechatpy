@@ -61,7 +61,7 @@ class WeChatExternalContact(BaseWeChatAPI):
         .. _获取配置了客户联系功能的成员列表:
             https://work.weixin.qq.com/api/doc/90000/90135/92570
         """
-        return self._get("externalcontact/get_follow_user_list")
+        pass
 
     def list(self, userid: str) -> dict:
         """
@@ -96,7 +96,7 @@ class WeChatExternalContact(BaseWeChatAPI):
 
         .. _获取客户列表: https://work.weixin.qq.com/api/doc/90000/90135/92113
         """
-        return self._get("externalcontact/list", params={"userid": userid})
+        pass
 
     def batch_get_by_user(self, userid: str, cursor: str = "", limit: int = 50) -> dict:
         """
@@ -128,12 +128,7 @@ class WeChatExternalContact(BaseWeChatAPI):
 
         .. _批量获取客户详情: https://work.weixin.qq.com/api/doc/90000/90135/92994
         """
-        data = optionaldict(
-            userid=userid,
-            cursor=cursor,
-            limit=limit,
-        )
-        return self._post("externalcontact/batch/get_by_user", data=data)
+        pass
 
     def gen_all_by_user(self, userid: str, limit: int = 50) -> Iterator[dict]:
         """
@@ -161,15 +156,7 @@ class WeChatExternalContact(BaseWeChatAPI):
             - 第三方应用需具有“企业客户权限->客户基础信息”权限
             - 第三方/自建应用调用此接口时，userid需要在相关应用的可见范围内。
         """
-        cursor = ""
-        while True:
-            response = self.batch_get_by_user(userid, cursor, limit)
-            if response.get("errcode") == 0:
-                yield from response.get("external_contact_list", [])
-            if response.get("next_cursor"):
-                cursor = response["next_cursor"]
-            else:
-                break
+        pass
 
     def get(self, external_userid: str) -> dict:
         """
@@ -324,22 +311,7 @@ class WeChatExternalContact(BaseWeChatAPI):
         .. _结束语定义: https://work.weixin.qq.com/api/doc/90000/90135/92572#156
             45/%E7%BB%93%E6%9D%9F%E8%AF%AD%E5%AE%9A%E4%B9%89
         """
-        data = optionaldict(
-            type=type,
-            scene=scene,
-            style=style,
-            remark=remark,
-            skip_verify=skip_verify,
-            state=state,
-            user=user,
-            party=party,
-            is_temp=is_temp,
-            expires_in=expires_in,
-            chat_expires_in=chat_expires_in,
-            unionid=unionid,
-            conclusions=conclusions,
-        )
-        return self._post("externalcontact/add_contact_way", data=data)
+        pass
 
     def get_contact_way(self, config_id: str) -> dict:
         """
@@ -370,8 +342,7 @@ class WeChatExternalContact(BaseWeChatAPI):
            %E7%BD%AE%E7%9A%84%E3%80%8C%E8%81%94%E7%B3%BB%E6%88%91%E3%80%8D%E6%
            96%B9%E5%BC%8F
         """
-        data = optionaldict(config_id=config_id)
-        return self._post("externalcontact/get_contact_way", data=data)
+        pass
 
     def update_contact_way(
         self,
@@ -418,16 +389,7 @@ class WeChatExternalContact(BaseWeChatAPI):
            %E7%BD%AE%E7%9A%84%E3%80%8C%E8%81%94%E7%B3%BB%E6%88%91%E3%80%8D%E6%
            96%B9%E5%BC%8F
         """
-        data = optionaldict(
-            config_id=config_id,
-            remark=remark,
-            skip_verify=skip_verify,
-            style=style,
-            state=state,
-            user=user,
-            party=party,
-        )
-        return self._post("externalcontact/update_contact_way", data=data)
+        pass
 
     def del_contact_way(self, config_id: str) -> dict:
         """
@@ -459,8 +421,7 @@ class WeChatExternalContact(BaseWeChatAPI):
            96%B9%E5%BC%8F
 
         """
-        data = optionaldict(config_id=config_id)
-        return self._post("externalcontact/del_contact_way", data=data)
+        pass
 
     def add_msg_template(self, template: dict) -> dict:
         """
@@ -527,7 +488,7 @@ class WeChatExternalContact(BaseWeChatAPI):
 
         .. _添加企业群发消息任务: https://work.weixin.qq.com/api/doc/90000/90135/92135
         """
-        return self._post("externalcontact/add_msg_template", data=template)
+        pass
 
     def get_group_msg_result(self, msgid):
         """
@@ -539,8 +500,7 @@ class WeChatExternalContact(BaseWeChatAPI):
         :param msgid: 群发消息的id，通过添加企业群发消息模板接口返回
         :return: 返回的 JSON 数据包
         """
-        data = optionaldict(msgid=msgid)
-        return self._post("externalcontact/get_group_msg_result", data=data)
+        pass
 
     def get_user_behavior_data(
         self,
@@ -586,10 +546,7 @@ class WeChatExternalContact(BaseWeChatAPI):
 
         .. _获取「联系客户统计」数据: https://work.weixin.qq.com/api/doc/90000/90135/92132
         """
-        assert userid or partyid, "userid和partyid不可同时为空"
-
-        data = optionaldict(userid=userid, start_time=start_time, end_time=end_time, partyid=partyid)
-        return self._post("externalcontact/get_user_behavior_data", data=data)
+        pass
 
     def send_welcome_msg(self, template: dict) -> dict:
         """
@@ -666,7 +623,7 @@ class WeChatExternalContact(BaseWeChatAPI):
               来初始化 :py:class:`wechatpy.work.client.WeChatClient` 类。
             - 第三方应用需要拥有「企业客户」权限，且企业成员处于相关应用的可见范围内。
         """
-        return self._post("externalcontact/send_welcome_msg", data=template)
+        pass
 
     def get_unassigned_list(self, page_id: int = 0, page_size: int = 1000, cursor: Optional[str] = None) -> dict:
         """
@@ -696,8 +653,7 @@ class WeChatExternalContact(BaseWeChatAPI):
 
         .. _获取离职成员列表: https://work.weixin.qq.com/api/doc/90000/90135/92124
         """
-        data = optionaldict(page_id=page_id, page_size=page_size, cursor=cursor)
-        return self._post("externalcontact/get_unassigned_list", data=data)
+        pass
 
     def transfer(
         self,
@@ -767,13 +723,7 @@ class WeChatExternalContact(BaseWeChatAPI):
 
 
         """
-        data = optionaldict(
-            external_userid=external_userid,
-            handover_userid=handover_userid,
-            takeover_userid=takeover_userid,
-            transfer_success_msg=transfer_success_msg,
-        )
-        return self._post("externalcontact/transfer", data=data)
+        pass
 
     def get_corp_tag_list(self, tag_ids: Optional[List[str]] = None) -> dict:
         """
@@ -815,8 +765,7 @@ class WeChatExternalContact(BaseWeChatAPI):
         .. _获取企业标签库: https://work.weixin.qq.com/api/doc/90000/90135/92117
             #%E8%8E%B7%E5%8F%96%E4%BC%81%E4%B8%9A%E6%A0%87%E7%AD%BE%E5%BA%93
         """
-        data = optionaldict(tag_id=tag_ids)
-        return self._post("externalcontact/get_corp_tag_list", data=data)
+        pass
 
     def add_corp_tag(
         self,
@@ -889,9 +838,7 @@ class WeChatExternalContact(BaseWeChatAPI):
 
         .. warning:: 暂不支持第三方调用。
         """
-        data = optionaldict(group_id=group_id, group_name=group_name, order=order, tag=tags)
-
-        return self._post("externalcontact/add_corp_tag", data=data)
+        pass
 
     def edit_corp_tag(self, id: str, name: Optional[str] = None, order: Optional[int] = None) -> dict:
         """
@@ -939,8 +886,7 @@ class WeChatExternalContact(BaseWeChatAPI):
 
         .. warning:: 暂不支持第三方调用。
         """
-        data = optionaldict(id=id, name=name, order=order)
-        return self._post("externalcontact/edit_corp_tag", data=data)
+        pass
 
     def del_corp_tag(self, tag_id: Optional[str] = None, group_id: Optional[str] = None) -> dict:
         """
@@ -989,8 +935,7 @@ class WeChatExternalContact(BaseWeChatAPI):
 
         .. warning:: 暂不支持第三方调用。
         """
-        data = optionaldict(tag_id=tag_id, group_id=group_id)
-        return self._post("externalcontact/del_corp_tag", data=data)
+        pass
 
     def mark_tag(
         self,
@@ -1049,10 +994,7 @@ class WeChatExternalContact(BaseWeChatAPI):
               来初始化 :py:class:`wechatpy.work.client.WeChatClient` 类。
             - 第三方调用时，应用需具有外部联系人管理权限。
         """
-        add_tag = add_tag or []
-        remove_tag = remove_tag or []
-        data = optionaldict(userid=userid, external_userid=external_userid, add_tag=add_tag, remove_tag=remove_tag)
-        return self._post("externalcontact/mark_tag", data=data)
+        pass
 
     def get_group_chat_list(
         self,
@@ -1099,8 +1041,7 @@ class WeChatExternalContact(BaseWeChatAPI):
 
         .. _获取客户群列表: https://work.weixin.qq.com/api/doc/90000/90135/92120
         """
-        data = optionaldict(status_filter=status_filter, owner_filter=owner_filter, cursor=cursor, limit=limit)
-        return self._post("externalcontact/groupchat/list", data=data)
+        pass
 
     def get_group_chat_info(self, chat_id: str) -> dict:
         """
@@ -1127,8 +1068,7 @@ class WeChatExternalContact(BaseWeChatAPI):
 
         .. _获取客户群详情: https://work.weixin.qq.com/api/doc/90000/90135/92122
         """
-        data = optionaldict(chat_id=chat_id)
-        return self._post("externalcontact/groupchat/get", data=data)
+        pass
 
     def add_group_welcome_template(self, template: dict, agentid: Optional[int] = None) -> dict:
         """
@@ -1155,10 +1095,7 @@ class WeChatExternalContact(BaseWeChatAPI):
             8%AF%AD%E7%B4%A0%E6%9D%90
 
         """
-        data = optionaldict()
-        data.update(template)
-        data["agentid"] = agentid
-        return self._post("externalcontact/group_welcome_template/add", data=data)
+        pass
 
     def update_group_welcome_template(self, template: dict, template_id: str, agentid: Optional[int] = None) -> dict:
         """
@@ -1186,11 +1123,7 @@ class WeChatExternalContact(BaseWeChatAPI):
             92366#%E7%BC%96%E8%BE%91%E5%85%A5%E7%BE%A4%E6%AC%A2%E8%BF%8E%E8%
             AF%AD%E7%B4%A0%E6%9D%90
         """
-        data = optionaldict()
-        data.update(template)
-        data["template_id"] = template_id
-        data["agentid"] = agentid
-        return self._post("externalcontact/group_welcome_template/edit", data=data)
+        pass
 
     def get_group_welcome_template(self, template_id: str) -> dict:
         """
@@ -1214,8 +1147,7 @@ class WeChatExternalContact(BaseWeChatAPI):
             92366#%E8%8E%B7%E5%8F%96%E5%85%A5%E7%BE%A4%E6%AC%A2%E8%BF%8E%E8%
             AF%AD%E7%B4%A0%E6%9D%90
         """
-        data = optionaldict(template_id=template_id)
-        return self._post("externalcontact/group_welcome_template/get", data=data)
+        pass
 
     def del_group_welcome_template(self, template_id: str, agentid: Optional[int] = None) -> dict:
         """
@@ -1241,5 +1173,4 @@ class WeChatExternalContact(BaseWeChatAPI):
             92366#%E5%88%A0%E9%99%A4%E5%85%A5%E7%BE%A4%E6%AC%A2%E8%BF%8E%E8
             %AF%AD%E7%B4%A0%E6%9D%90
         """
-        data = optionaldict(template_id=template_id, agentid=agentid)
-        return self._post("externalcontact/group_welcome_template/del", data=data)
+        pass

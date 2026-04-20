@@ -22,7 +22,4 @@ class WeChatMiniProgram(BaseWeChatAPI):
         :param js_code: 登录时获取的 code
         :return: 返回的 JSON 数据包
         """
-        return self._get(
-            "service/miniprogram/jscode2session",
-            params={"js_code": js_code, "grant_type": "authorization_code"},
-        )
+        pass

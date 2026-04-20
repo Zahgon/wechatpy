@@ -90,11 +90,7 @@ class WeChatPartnerOrder(BaseWeChatPayAPI):
         :param transaction_id: 微信的订单号，优先使用
         :return: 返回的结果数据
         """
-        data = {
-            "sp_mchid": self.mch_id,
-            "sub_mchid": sub_mchid,
-        }
-        return self._post(f"pay/partner/transactions/id/{transaction_id}", json=data)
+        pass
 
     def query_by_out_trade_no(self, sub_mchid, out_trade_no):
         """
@@ -104,11 +100,7 @@ class WeChatPartnerOrder(BaseWeChatPayAPI):
         :param out_trade_no: 商户系统内部订单号，只能是数字、大小写字母_-*且在同一个商户号下唯一，详见【商户订单号】。
         :return: 返回的结果数据
         """
-        data = {
-            "sp_mchid": self.mch_id,
-            "sub_mchid": sub_mchid,
-        }
-        return self._post(f"pay/partner/transactions/out-trade-no/{out_trade_no}", json=data)
+        pass
 
     def close(self, sub_mchid, out_trade_no):
         """
@@ -134,17 +126,4 @@ class WeChatPartnerOrder(BaseWeChatPayAPI):
         :param nonce_str: 可选，随机字符串，默认自动生成
         :return: 签名
         """
-        timestamp = timestamp or to_text(int(time.time()))
-        nonce_str = nonce_str or random_string(32)
-        package = f"prepay_id={prepay_id}"
-        data = {
-            "appId": sub_appid,
-            "prepayid": prepay_id,
-            "package": package,
-            "signType": "RSA",
-            "timeStamp": timestamp,
-            "nonceStr": nonce_str or random_string(32),
-        }
-        sign = self.calculate_pay_params_signature_rsa(sub_appid, package, timestamp, nonce_str)
-        data["paySign"] = sign
-        return data
+        pass

@@ -29,7 +29,7 @@ logger = logging.getLogger(__name__)
 
 
 def _is_api_endpoint(obj):
-    return isinstance(obj, BaseWeChatPayAPI)
+    pass
 
 
 class WeChatPay:
@@ -103,38 +103,7 @@ class WeChatPay:
         self.serial_no = get_serial_no(pem_x509)
 
     def download_file(self, url, method="get", headers=None, **kwargs):
-        nonce_str = random_string(32).upper()
-        timestamp = str(int(time.time()))
-        sign = calculate_signature_rsa(
-            self.apiclient_key,
-            method,
-            url,
-            "",
-            nonce_str=nonce_str,
-            timestamp=timestamp,
-        )
-        authorization = (
-            f'WECHATPAY2-SHA256-RSA2048 mchid="{self.mch_id}",nonce_str="{nonce_str}",signature="{sign}",'
-            f'timestamp="{timestamp}",serial_no="{self.serial_no}"'
-        )
-        headers = headers or {}
-        headers.update(
-            {
-                "Authorization": authorization,
-                "Accept": "application/json",
-            }
-        )
-        kwargs["timeout"] = kwargs.get("timeout", self.timeout)
-        logger.debug("Request to WeChat API: %s %s\n%s", method, url, kwargs)
-        res = self._http.request(method=method, url=url, headers=headers, **kwargs)
-        res_code = res.status_code
-        res_text = res.text
-        if res_code != 200:
-            if res_code == 401:
-                raise InvalidSignatureException(res_code, res_text)
-            # 返回状态码不为成功
-            raise WeChatPayV3Exception(res_code, res_text)
-        return res
+        pass
 
     def _request(self, method, url_or_endpoint, headers=None, sign_data=None, skip_check_signature=False, **kwargs):
         if not url_or_endpoint.startswith(("http://", "https://")):
@@ -222,34 +191,7 @@ class WeChatPay:
         :param: skip_check_signature: 首次下载证书需要跳过签名，或请提前使用微信工具下载证书
         :return: 返回的结果数据
         """
-        if not self.wechat_cert_dir:
-            raise WeChatPayV3Exception(code=0, message="请设置微信证书存储目录(wechat_cert_dir)")
-
-        # 首次使用需要下载证书，跳过校验签名
-        response = self.get("certificates", skip_check_signature=skip_check_signature)
-
-        cert_list = response.get("data")
-        for cert in cert_list:
-            serial_no = cert.get("serial_no")
-            encrypt_certificate = cert.get("encrypt_certificate")
-            nonce = encrypt_certificate.get("nonce")
-            ciphertext = encrypt_certificate.get("ciphertext")
-            associated_data = encrypt_certificate.get("associated_data")
-            cert_str = aes_decrypt(nonce, ciphertext, associated_data, self.apiv3_key)
-
-            new_cert = cryptography.x509.load_pem_x509_certificate(cert_str.encode())
-            now = datetime.datetime.utcnow()
-            # 跳过证书过期
-            if now < new_cert.not_valid_before or now > new_cert.not_valid_after:
-                continue
-            # 验证序列号
-            if serial_no != get_serial_no(new_cert):
-                continue
-            cert_path = self.get_cert_path(serial_no)
-            if not os.path.exists(cert_path):
-                with open(cert_path, "w") as f:
-                    f.write(cert_str)
-            self.wechat_cert_dict[serial_no] = new_cert
+        pass
 
     def get_cert_path(self, serial_no):
         return os.path.join(self.wechat_cert_dir, "wechatpy_" + serial_no + ".pem")
@@ -272,8 +214,7 @@ class WeChatPay:
         return certificate
 
     def rsa_encrypt_data(self, data):
-        certificate = self._get_wechat_cert()
-        return rsa_public_encrypt(data, certificate)
+        pass
 
     def calculate_pay_params_signature_rsa(self, app_id, package, timestamp=None, nonce_str=None):
         """支付参数rsa签名"""

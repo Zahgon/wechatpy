@@ -12,12 +12,7 @@ class WeChatDataCube(BaseWeChatAPI):
 
     @classmethod
     def _to_date_str(cls, date):
-        if isinstance(date, datetime.date):
-            return date.strftime("%Y-%m-%d")
-        elif isinstance(date, str):
-            return date
-        else:
-            raise ValueError("Can not convert %s type to str", type(date))
+        pass
 
     def get_user_summary(self, begin_date, end_date):
         """
@@ -29,14 +24,7 @@ class WeChatDataCube(BaseWeChatAPI):
         :param end_date: 结束日期
         :return: 统计数据列表
         """
-        res = self._post(
-            "getusersummary",
-            data={
-                "begin_date": self._to_date_str(begin_date),
-                "end_date": self._to_date_str(end_date),
-            },
-        )
-        return res["list"]
+        pass
 
     def get_user_cumulate(self, begin_date, end_date):
         """
@@ -48,15 +36,7 @@ class WeChatDataCube(BaseWeChatAPI):
         :param end_date: 结束日期
         :return: 统计数据列表
         """
-        res = self._post(
-            "getusercumulate",
-            data={
-                "begin_date": self._to_date_str(begin_date),
-                "end_date": self._to_date_str(end_date),
-            },
-            result_processor=itemgetter("list"),
-        )
-        return res
+        pass
 
     def get_interface_summary(self, begin_date, end_date):
         """
@@ -68,15 +48,7 @@ class WeChatDataCube(BaseWeChatAPI):
         :param end_date: 结束日期
         :return: 统计数据列表
         """
-        res = self._post(
-            "getinterfacesummary",
-            data={
-                "begin_date": self._to_date_str(begin_date),
-                "end_date": self._to_date_str(end_date),
-            },
-            result_processor=itemgetter("list"),
-        )
-        return res
+        pass
 
     def get_interface_summary_hour(self, begin_date, end_date):
         """
@@ -88,15 +60,7 @@ class WeChatDataCube(BaseWeChatAPI):
         :param end_date: 结束日期
         :return: 统计数据列表
         """
-        res = self._post(
-            "getinterfacesummaryhour",
-            data={
-                "begin_date": self._to_date_str(begin_date),
-                "end_date": self._to_date_str(end_date),
-            },
-            result_processor=itemgetter("list"),
-        )
-        return res
+        pass
 
     def get_article_summary(self, begin_date, end_date):
         """
@@ -108,15 +72,7 @@ class WeChatDataCube(BaseWeChatAPI):
         :param end_date: 结束日期
         :return: 统计数据列表
         """
-        res = self._post(
-            "getarticlesummary",
-            data={
-                "begin_date": self._to_date_str(begin_date),
-                "end_date": self._to_date_str(end_date),
-            },
-            result_processor=itemgetter("list"),
-        )
-        return res
+        pass
 
     def get_article_total(self, begin_date, end_date):
         """
@@ -128,15 +84,7 @@ class WeChatDataCube(BaseWeChatAPI):
         :param end_date: 结束日期
         :return: 统计数据列表
         """
-        res = self._post(
-            "getarticletotal",
-            data={
-                "begin_date": self._to_date_str(begin_date),
-                "end_date": self._to_date_str(end_date),
-            },
-            result_processor=itemgetter("list"),
-        )
-        return res
+        pass
 
     def get_user_read(self, begin_date, end_date):
         """
@@ -148,15 +96,7 @@ class WeChatDataCube(BaseWeChatAPI):
         :param end_date: 结束日期
         :return: 统计数据列表
         """
-        res = self._post(
-            "getuserread",
-            data={
-                "begin_date": self._to_date_str(begin_date),
-                "end_date": self._to_date_str(end_date),
-            },
-            result_processor=itemgetter("list"),
-        )
-        return res
+        pass
 
     def get_user_read_hour(self, begin_date, end_date):
         """
@@ -168,15 +108,7 @@ class WeChatDataCube(BaseWeChatAPI):
         :param end_date: 结束日期
         :return: 统计数据列表
         """
-        res = self._post(
-            "getuserreadhour",
-            data={
-                "begin_date": self._to_date_str(begin_date),
-                "end_date": self._to_date_str(end_date),
-            },
-            result_processor=itemgetter("list"),
-        )
-        return res
+        pass
 
     def get_user_share(self, begin_date, end_date):
         """
@@ -188,15 +120,7 @@ class WeChatDataCube(BaseWeChatAPI):
         :param end_date: 结束日期
         :return: 统计数据列表
         """
-        res = self._post(
-            "getusershare",
-            data={
-                "begin_date": self._to_date_str(begin_date),
-                "end_date": self._to_date_str(end_date),
-            },
-            result_processor=itemgetter("list"),
-        )
-        return res
+        pass
 
     def get_user_share_hour(self, begin_date, end_date):
         """
@@ -208,15 +132,7 @@ class WeChatDataCube(BaseWeChatAPI):
         :param end_date: 结束日期
         :return: 统计数据列表
         """
-        res = self._post(
-            "getusersharehour",
-            data={
-                "begin_date": self._to_date_str(begin_date),
-                "end_date": self._to_date_str(end_date),
-            },
-            result_processor=itemgetter("list"),
-        )
-        return res
+        pass
 
     def get_upstream_msg(self, begin_date, end_date):
         """
@@ -228,15 +144,7 @@ class WeChatDataCube(BaseWeChatAPI):
         :param end_date: 结束日期
         :return: 统计数据列表
         """
-        res = self._post(
-            "getupstreammsg",
-            data={
-                "begin_date": self._to_date_str(begin_date),
-                "end_date": self._to_date_str(end_date),
-            },
-            result_processor=itemgetter("list"),
-        )
-        return res
+        pass
 
     def get_upstream_msg_hour(self, begin_date, end_date):
         """
@@ -248,15 +156,7 @@ class WeChatDataCube(BaseWeChatAPI):
         :param end_date: 结束日期
         :return: 统计数据列表
         """
-        res = self._post(
-            "getupstreammsghour",
-            data={
-                "begin_date": self._to_date_str(begin_date),
-                "end_date": self._to_date_str(end_date),
-            },
-            result_processor=itemgetter("list"),
-        )
-        return res
+        pass
 
     def get_upstream_msg_week(self, begin_date, end_date):
         """
@@ -268,15 +168,7 @@ class WeChatDataCube(BaseWeChatAPI):
         :param end_date: 结束日期
         :return: 统计数据列表
         """
-        res = self._post(
-            "getupstreammsgweek",
-            data={
-                "begin_date": self._to_date_str(begin_date),
-                "end_date": self._to_date_str(end_date),
-            },
-            result_processor=itemgetter("list"),
-        )
-        return res
+        pass
 
     def get_upstream_msg_month(self, begin_date, end_date):
         """
@@ -288,15 +180,7 @@ class WeChatDataCube(BaseWeChatAPI):
         :param end_date: 结束日期
         :return: 统计数据列表
         """
-        res = self._post(
-            "getupstreammsgmonth",
-            data={
-                "begin_date": self._to_date_str(begin_date),
-                "end_date": self._to_date_str(end_date),
-            },
-            result_processor=itemgetter("list"),
-        )
-        return res
+        pass
 
     def get_upstream_msg_dist(self, begin_date, end_date):
         """
@@ -308,15 +192,7 @@ class WeChatDataCube(BaseWeChatAPI):
         :param end_date: 结束日期
         :return: 统计数据列表
         """
-        res = self._post(
-            "getupstreammsgdist",
-            data={
-                "begin_date": self._to_date_str(begin_date),
-                "end_date": self._to_date_str(end_date),
-            },
-            result_processor=itemgetter("list"),
-        )
-        return res
+        pass
 
     def get_upstream_msg_dist_week(self, begin_date, end_date):
         """
@@ -328,15 +204,7 @@ class WeChatDataCube(BaseWeChatAPI):
         :param end_date: 结束日期
         :return: 统计数据列表
         """
-        res = self._post(
-            "getupstreammsgdistweek",
-            data={
-                "begin_date": self._to_date_str(begin_date),
-                "end_date": self._to_date_str(end_date),
-            },
-            result_processor=itemgetter("list"),
-        )
-        return res
+        pass
 
     def get_upstream_msg_dist_month(self, begin_date, end_date):
         """
@@ -348,12 +216,4 @@ class WeChatDataCube(BaseWeChatAPI):
         :param end_date: 结束日期
         :return: 统计数据列表
         """
-        res = self._post(
-            "getupstreammsgdistmonth",
-            data={
-                "begin_date": self._to_date_str(begin_date),
-                "end_date": self._to_date_str(end_date),
-            },
-            result_processor=itemgetter("list"),
-        )
-        return res
+        pass

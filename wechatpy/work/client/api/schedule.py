@@ -62,26 +62,7 @@ class WeChatSchedule(BaseWeChatAPI):
         :return: 日程ID
         :rtype: str
         """
-
-        data = {
-            "schedule": {
-                "organizer": organizer,
-                "start_time": start_time,
-                "end_time": end_time,
-                "attendees": [{"userid": userid} for userid in attendees],
-                "summary": summary,
-                "description": description,
-                "reminders": {
-                    "is_remind": int(is_remind),
-                    "remind_before_event_secs": remind_before_event_secs,
-                    "is_repeat": int(is_repeat),
-                    "repeat_type": repeat_type,
-                },
-                "location": location,
-                "cal_id": calendar_id,
-            }
-        }
-        return self._post("oa/schedule/add", data=data, result_processor=op.itemgetter("schedule_id"))
+        pass
 
     def update(
         self,
@@ -205,11 +186,7 @@ class WeChatSchedule(BaseWeChatAPI):
         :return: 日程列表
         :rtype: list[dict]
         """
-        return self._post(
-            "oa/schedule/get_by_calendar",
-            data={"cal_id": calendar_id, "offset": offset, "limit": limit},
-            result_processor=op.itemgetter("schedule_list"),
-        )
+        pass
 
     def del_users(self, schedule_id, users):
         """
@@ -223,5 +200,4 @@ class WeChatSchedule(BaseWeChatAPI):
 
         :type users: list[str]
         """
-        attendees = [{"userid": i for i in users}]
-        return self._post("oa/schedule/del_attendees", data={"schedule_id": schedule_id, "attendees": attendees})
+        pass

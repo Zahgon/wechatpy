@@ -25,12 +25,7 @@ class WeChatCustomService(BaseWeChatAPI):
         :param password: 客服账号登录密码
         :return: 返回的 JSON 数据包
         """
-        password = to_binary(password)
-        password = hashlib.md5(password).hexdigest()
-        return self._post(
-            "kfaccount/add",
-            data={"kf_account": account, "nickname": nickname, "password": password},
-        )
+        pass
 
     def update_account(self, account, nickname, password):
         """
@@ -43,12 +38,7 @@ class WeChatCustomService(BaseWeChatAPI):
         :param password: 客服账号登录密码
         :return: 返回的 JSON 数据包
         """
-        password = to_binary(password)
-        password = hashlib.md5(password).hexdigest()
-        return self._post(
-            "kfaccount/update",
-            data={"kf_account": account, "nickname": nickname, "password": password},
-        )
+        pass
 
     def delete_account(self, account):
         """
@@ -59,12 +49,7 @@ class WeChatCustomService(BaseWeChatAPI):
         :param account: 完整客服账号，格式为：账号前缀@公众号微信号
         :return: 返回的 JSON 数据包
         """
-        params_data = [
-            f"access_token={quote(self.access_token)}",
-            f"kf_account={quote(to_binary(account), safe=b'/@')}",
-        ]
-        params = "&".join(params_data)
-        return self._get("kfaccount/del", params=params)
+        pass
 
     def get_accounts(self):
         """
@@ -74,8 +59,7 @@ class WeChatCustomService(BaseWeChatAPI):
 
         :return: 客服账号列表
         """
-        res = self._get("getkflist", result_processor=itemgetter("kf_list"))
-        return res
+        pass
 
     def upload_headimg(self, account, media_file):
         """
@@ -87,11 +71,7 @@ class WeChatCustomService(BaseWeChatAPI):
         :param media_file: 要上传的头像文件，一个 File-Object
         :return: 返回的 JSON 数据包
         """
-        return self._post(
-            "kfaccount/uploadheadimg",
-            params={"kf_account": account},
-            files={"media": media_file},
-        )
+        pass
 
     def get_online_accounts(self):
         """
@@ -101,11 +81,7 @@ class WeChatCustomService(BaseWeChatAPI):
 
         :return: 客服接待信息列表
         """
-        res = self._get(
-            "getonlinekflist",
-            result_processor=itemgetter("kf_online_list"),
-        )
-        return res
+        pass
 
     def create_session(self, openid, account, text=None):
         """
@@ -118,8 +94,7 @@ class WeChatCustomService(BaseWeChatAPI):
         :param text: 附加信息，可选
         :return: 返回的 JSON 数据包
         """
-        data = optionaldict(openid=openid, kf_account=account, text=text)
-        return self._post("kfsession/create", data=data)
+        pass
 
     def close_session(self, openid, account, text=None):
         """
@@ -132,8 +107,7 @@ class WeChatCustomService(BaseWeChatAPI):
         :param text: 附加信息，可选
         :return: 返回的 JSON 数据包
         """
-        data = optionaldict(openid=openid, kf_account=account, text=text)
-        return self._post("kfsession/close", data=data)
+        pass
 
     def get_session(self, openid):
         """
@@ -144,10 +118,7 @@ class WeChatCustomService(BaseWeChatAPI):
         :param openid: 粉丝的 openid
         :return: 返回的 JSON 数据包
         """
-        return self._get(
-            "kfsession/getsession",
-            params={"openid": openid},
-        )
+        pass
 
     def get_session_list(self, account):
         """
@@ -158,12 +129,7 @@ class WeChatCustomService(BaseWeChatAPI):
         :param account: 完整客服帐号，格式为：帐号前缀@公众号微信号
         :return: 客服的会话列表
         """
-        res = self._get(
-            "kfsession/getsessionlist",
-            params={"kf_account": account},
-            result_processor=itemgetter("sessionlist"),
-        )
-        return res
+        pass
 
     def get_wait_case(self):
         """
@@ -173,7 +139,7 @@ class WeChatCustomService(BaseWeChatAPI):
 
         :return: 返回的 JSON 数据包
         """
-        return self._get("kfsession/getwaitcase")
+        pass
 
     def get_records(self, start_time, end_time, msgid=1, number=10000):
         """
@@ -188,18 +154,4 @@ class WeChatCustomService(BaseWeChatAPI):
 
         :return: 返回的 JSON 数据包
         """
-        if isinstance(start_time, datetime.datetime):
-            start_time = time.mktime(start_time.timetuple())
-        if isinstance(end_time, datetime.datetime):
-            end_time = time.mktime(end_time.timetuple())
-        record_data = {
-            "starttime": int(start_time),
-            "endtime": int(end_time),
-            "msgid": msgid,
-            "number": number,
-        }
-        res = self._post(
-            "msgrecord/getmsglist",
-            data=record_data,
-        )
-        return res
+        pass

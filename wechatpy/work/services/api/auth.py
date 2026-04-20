@@ -21,9 +21,7 @@ class WeChatAuth(BaseWeChatAPI):
         https://open.work.weixin.qq.com/api/doc/90001/90143/90601
         :return: 返回的 JSON 数据包
         """
-        return self._get(
-            "service/get_pre_auth_code",
-        )
+        pass
 
     def set_session_info(self, pre_auth_code, app_id=None, auth_type=0):
         """
@@ -37,13 +35,7 @@ class WeChatAuth(BaseWeChatAPI):
         :param auth_type: 授权类型：0 正式授权， 1 测试授权。 默认值为0。注意，请确保应用在正式发布后的授权类型为“正式授权”
         :return: 返回的 JSON 数据包
         """
-        session_info = {"auth_type": auth_type}
-        if app_id:
-            session_info["appid"] = app_id
-        return self._post(
-            "service/set_session_info",
-            data={"pre_auth_code": pre_auth_code, "session_info": session_info},
-        )
+        pass
 
     def get_permanent_code(self, auth_code):
         """
@@ -54,12 +46,7 @@ class WeChatAuth(BaseWeChatAPI):
         :param auth_code: 临时授权码，会在授权成功时附加在redirect_uri中跳转回第三方服务商网站，或通过回调推送给服务商。长度为64至512个字节
         :return: 返回的 JSON 数据包
         """
-        return self._post(
-            "service/get_permanent_code",
-            data={
-                "auth_code": auth_code,
-            },
-        )
+        pass
 
     def get_auth_info(self, auth_code, permanent_code):
         """
@@ -71,13 +58,7 @@ class WeChatAuth(BaseWeChatAPI):
         :param permanent_code: 	永久授权码，通过get_permanent_code获取
         :return: 返回的 JSON 数据包
         """
-        return self._post(
-            "service/get_auth_info",
-            data={
-                "auth_code": auth_code,
-                "permanent_code": permanent_code,
-            },
-        )
+        pass
 
     def get_corp_token(self, auth_corpid, permanent_code):
         """
@@ -89,13 +70,7 @@ class WeChatAuth(BaseWeChatAPI):
         :param permanent_code: 	永久授权码，通过get_permanent_code获取
         :return: 返回的 JSON 数据包
         """
-        return self._post(
-            "service/get_corp_token",
-            data={
-                "auth_corpid": auth_corpid,
-                "permanent_code": permanent_code,
-            },
-        )
+        pass
 
     def get_admin_list(self, auth_corpid, agentid):
         """
@@ -107,10 +82,4 @@ class WeChatAuth(BaseWeChatAPI):
         :param agentid: 		授权方安装的应用agentid
         :return: 返回的 JSON 数据包
         """
-        return self._post(
-            "service/get_admin_list",
-            data={
-                "auth_corpid": auth_corpid,
-                "agentid": agentid,
-            },
-        )
+        pass

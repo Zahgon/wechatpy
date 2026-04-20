@@ -106,12 +106,7 @@ class WeChatOrder(BaseWeChatPayAPI):
         :param out_trade_no: 商户系统内部的订单号，当没提供transaction_id时需要传这个。
         :return: 返回的结果数据
         """
-        data = {
-            "appid": self.appid,
-            "transaction_id": transaction_id,
-            "out_trade_no": out_trade_no,
-        }
-        return self._post("pay/orderquery", data=data)
+        pass
 
     def close(self, out_trade_no):
         """
@@ -135,17 +130,7 @@ class WeChatOrder(BaseWeChatPayAPI):
         :param nonce_str: 可选，随机字符串，默认自动生成
         :return: 签名
         """
-        data = {
-            "appid": self.appid,
-            "partnerid": self.mch_id,
-            "prepayid": prepay_id,
-            "package": "Sign=WXPay",
-            "timestamp": timestamp or to_text(int(time.time())),
-            "noncestr": nonce_str or random_string(32),
-        }
-        sign = calculate_signature(data, self._client.api_key)
-        data["sign"] = sign
-        return data
+        pass
 
     def reverse(self, transaction_id=None, out_trade_no=None):
         """
@@ -157,9 +142,4 @@ class WeChatOrder(BaseWeChatPayAPI):
                             如果同时存在优先级：transaction_id> out_trade_no
         :return: 返回的结果数据
         """
-        data = {
-            "appid": self.appid,
-            "transaction_id": transaction_id,
-            "out_trade_no": out_trade_no,
-        }
-        return self._post("secapi/pay/reverse", data=data)
+        pass

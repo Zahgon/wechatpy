@@ -14,6 +14,4 @@ class IotCloud(BaseWeChatAPI):
         :param iot_device_list: 设备sn列表
         :return: 设备ilink_im_sdk_id列表
         """
-        data = {"product_id": product_id, "iot_device_list": iot_device_list}
-        result = self._post("cloud_register_device", json=data)
-        return result
+        pass

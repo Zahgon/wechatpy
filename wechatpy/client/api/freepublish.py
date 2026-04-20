@@ -12,7 +12,7 @@ class WeChatFreePublish(BaseWeChatAPI):
         :param media_id: 要发布的草稿的media_id
         :return: 返回的 JSON 数据包
         """
-        return self._post("freepublish/submit", data={"media_id": media_id})
+        pass
 
     def get(self, publish_id: str) -> dict:
         """
@@ -52,7 +52,7 @@ class WeChatFreePublish(BaseWeChatAPI):
         :param article_id: 要获取的草稿的article_id
         :return: 返回的 JSON 数据包
         """
-        return self._post("freepublish/getarticle", data={"article_id": article_id})
+        pass
 
     def batchget(self, offset: int, count: int, no_content: int = 0) -> dict:
         """
@@ -67,4 +67,4 @@ class WeChatFreePublish(BaseWeChatAPI):
         :param no_content: 1 表示不返回 content 字段，0 表示正常返回，默认为 0
         :return: 返回的 JSON 数据包
         """
-        return self._post("freepublish/batchget", data={"offset": offset, "count": count, "no_content": no_content})
+        pass

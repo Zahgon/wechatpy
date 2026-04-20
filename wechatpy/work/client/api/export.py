@@ -25,11 +25,7 @@ class WeChatExport(BaseWeChatAPI):
         :return: 任务 ID，可通过获取导出结果接口查询任务结果。
         :rtype: str
         """
-        data = {
-            "encoding_aeskey": encoding_aeskey,
-            "block_size": block_size,
-        }
-        return self._post("export/simple_user", data=data, result_processor=itemgetter("jobid"))
+        pass
 
     def export_user(self, encoding_aeskey: str, block_size: int = 10**6) -> str:
         """
@@ -38,11 +34,7 @@ class WeChatExport(BaseWeChatAPI):
         详情请参考：
         https://developer.work.weixin.qq.com/document/path/94851
         """
-        data = {
-            "encoding_aeskey": encoding_aeskey,
-            "block_size": block_size,
-        }
-        return self._post("export/user", data=data, result_processor=itemgetter("jobid"))
+        pass
 
     def export_department(self, encoding_aeskey: str, block_size: int = 10**6) -> str:
         """
@@ -51,11 +43,7 @@ class WeChatExport(BaseWeChatAPI):
         详情请参考：
         https://developer.work.weixin.qq.com/document/path/94852
         """
-        data = {
-            "encoding_aeskey": encoding_aeskey,
-            "block_size": block_size,
-        }
-        return self._post("export/department", data=data, result_processor=itemgetter("jobid"))
+        pass
 
     def export_taguser(self, tagid: int, encoding_aeskey: str, block_size: int = 10**6) -> str:
         """
@@ -70,12 +58,7 @@ class WeChatExport(BaseWeChatAPI):
 
         :return: 任务 ID，可通过获取导出结果接口查询任务结果。
         """
-        data = {
-            "tagid": tagid,
-            "encoding_aeskey": encoding_aeskey,
-            "block_size": block_size,
-        }
-        return self._post("export/taguser", data=data, result_processor=itemgetter("jobid"))
+        pass
 
     def get_result(self, jobid: str) -> dict:
         """
@@ -86,5 +69,4 @@ class WeChatExport(BaseWeChatAPI):
 
         :param jobid: 任务 ID。
         """
-        params = {"jobid": jobid}
-        return self._get("export/get_result", params=params)
+        pass

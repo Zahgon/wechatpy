@@ -23,7 +23,7 @@ class WeChatMedia(BaseWeChatAPI):
         :param media_file: 要上传的文件，一个 File-object
         :return: 返回的 JSON 数据包
         """
-        return self._post("media/upload", params={"type": media_type}, files={"media": media_file})
+        pass
 
     def upload_img(self, image_file):
         """
@@ -38,7 +38,7 @@ class WeChatMedia(BaseWeChatAPI):
 
         :return: 返回的 JSON 数据包
         """
-        return self._post("media/uploadimg", files={"media": image_file})
+        pass
 
     def get_url(self, media_id):
         """
@@ -49,14 +49,7 @@ class WeChatMedia(BaseWeChatAPI):
         :param media_id: 媒体文件id
         :return: 临时素材下载地址
         """
-        parts = (
-            "https://qyapi.weixin.qq.com/cgi-bin/media/get",
-            "?access_token=",
-            self.access_token,
-            "&media_id=",
-            media_id,
-        )
-        return "".join(parts)
+        pass
 
     def get_jssdk_url(self, media_id):
         """
@@ -67,14 +60,7 @@ class WeChatMedia(BaseWeChatAPI):
         :param media_id: 通过JSSDK的uploadVoice接口上传的语音文件id
         :return: 高清语音素材下载地址
         """
-        parts = (
-            "https://qyapi.weixin.qq.com/cgi-bin/media/get/jssdk",
-            "?access_token=",
-            self.access_token,
-            "&media_id=",
-            media_id,
-        )
-        return "".join(parts)
+        pass
 
     def download(self, media_id):
         """
@@ -85,4 +71,4 @@ class WeChatMedia(BaseWeChatAPI):
         :param media_id: 媒体文件id
         :return: requests 的 Response 实例
         """
-        return requests.get(self.get_url(media_id))
+        pass

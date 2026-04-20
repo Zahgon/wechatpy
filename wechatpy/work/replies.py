@@ -9,8 +9,7 @@ REPLY_TYPES = {}
 
 def register_reply(reply_type):
     def register(cls):
-        REPLY_TYPES[reply_type] = cls
-        return cls
+        pass
 
     return register
 
@@ -53,11 +52,11 @@ class TaskCardReply(replies.BaseReply):
 
     @property
     def replace_name(self):
-        return self.taskcard
+        pass
 
     @replace_name.setter
     def replace_name(self, value):
-        self.taskcard = value
+        pass
 
 
 def create_reply(reply, message=None, render=False):

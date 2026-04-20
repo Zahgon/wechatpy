@@ -170,7 +170,7 @@ class WeChatMenu(BaseWeChatAPI):
             menu_info = client.menu.get_menu_info()
 
         """
-        return self._get("get_current_selfmenu_info")
+        pass
 
     def add_conditional(self, menu_data):
         """
@@ -229,7 +229,7 @@ class WeChatMenu(BaseWeChatAPI):
 
         :return: 返回的 JSON 数据包
         """
-        return self._post("menu/addconditional", data=menu_data)
+        pass
 
     def del_conditional(self, menu_id):
         """
@@ -250,7 +250,7 @@ class WeChatMenu(BaseWeChatAPI):
             res = client.menu.del_conditional('menu_id')
 
         """
-        return self._post("menu/delconditional", data={"menuid": menu_id})
+        pass
 
     def try_match(self, user_id):
         """
@@ -271,4 +271,4 @@ class WeChatMenu(BaseWeChatAPI):
             res = client.menu.try_match('openid')
 
         """
-        return self._post("menu/trymatch", data={"user_id": user_id})
+        pass

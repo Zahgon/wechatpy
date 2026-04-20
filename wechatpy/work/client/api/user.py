@@ -108,7 +108,7 @@ class WeChatUser(BaseWeChatAPI):
 
         https://developer.work.weixin.qq.com/document/path/90199
         """
-        return self._post("user/batchdelete", data={"useridlist": user_ids})
+        pass
 
     def list(self, department_id, fetch_child=False, status=0, simple=False):
         """
@@ -119,16 +119,7 @@ class WeChatUser(BaseWeChatAPI):
 
         此接口和 `WeChatDepartment.get_users` 是同一个接口，区别为 simple 的默认值不同。
         """
-        url = "user/simplelist" if simple else "user/list"
-        res = self._get(
-            url,
-            params={
-                "department_id": department_id,
-                "fetch_child": 1 if fetch_child else 0,
-                "status": status,
-            },
-        )
-        return res["userlist"]
+        pass
 
     def convert_to_openid(self, user_id, agent_id=None):
         """
@@ -140,8 +131,7 @@ class WeChatUser(BaseWeChatAPI):
         :param agent_id: 可选，需要发送红包的应用ID，若只是使用微信支付和企业转账，则无需该参数
         :return: 返回的 JSON 数据包
         """
-        data = optionaldict(userid=user_id, agentid=agent_id)
-        return self._post("user/convert_to_openid", data=data)
+        pass
 
     def convert_to_user_id(self, openid):
         """
@@ -152,8 +142,7 @@ class WeChatUser(BaseWeChatAPI):
         :param openid: 在使用微信支付、微信红包和企业转账之后，返回结果的openid
         :return: 该 openid 在企业微信中对应的成员 user_id
         """
-        res = self._post("user/convert_to_userid", data={"openid": openid})
-        return res["userid"]
+        pass
 
     def verify(self, user_id):
         """
@@ -185,9 +174,7 @@ class WeChatUser(BaseWeChatAPI):
         .. warning:: 使用本接口请确保开启了 **通讯录同步** 的API接口同步，并使用
           **通讯录同步** 的 ``secret``，否则调用接口时会出现错误。
         """
-        params = optionaldict(size_type=size_type)
-        resp = self._get("corp/get_join_qrcode", params=params)
-        return resp["join_qrcode"]
+        pass
 
     def get_active_stat(self, date: str) -> int:
         """
@@ -202,8 +189,7 @@ class WeChatUser(BaseWeChatAPI):
 
         .. warning:: 仅通讯录同步助手可调用。
         """
-        resp = self._post("user/get_active_stat", data={"date": date})
-        return resp["active_cnt"]
+        pass
 
     def getuserid(self, mobile: str) -> int:
         """
@@ -217,8 +203,7 @@ class WeChatUser(BaseWeChatAPI):
         :param mobile: 用户在企业微信通讯录中的手机号码。长度为5~32个字节
         :return:
         """
-        resp = self._post("user/getuserid", data={"mobile": mobile})
-        return resp["userid"]
+        pass
 
     def list_id(self, cursor: str, limit: int = 10000) -> dict:
         """
@@ -233,5 +218,4 @@ class WeChatUser(BaseWeChatAPI):
         :param limit: 分页，预期请求的数据量，取值范围 1 ~ 10000
         :return:
         """
-        resp = self._post("user/list_id", data={"cursor": cursor, "limit": limit})
-        return resp
+        pass

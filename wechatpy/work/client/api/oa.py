@@ -21,8 +21,7 @@ class WeChatOA(BaseWeChatAPI):
         :param template_id: 模板Id
         :return:
         """
-        data = {"template_id": template_id}
-        return self._post("oa/gettemplatedetail", data=data)
+        pass
 
     def get_approval_info(self, start_time, end_time, cursor, size=100, filters=None):
         """
@@ -36,11 +35,7 @@ class WeChatOA(BaseWeChatAPI):
         :param filters: 请自行查看文档
         :return:
         """
-        data = optionaldict(
-            {"starttime": str(start_time), "endtime": str(end_time), "cursor": cursor, "size": size, "filters": filters}
-        )
-
-        return self._post("oa/getapprovalinfo", data=data)
+        pass
 
     def get_approval_detail(self, sp_no):
         """
@@ -50,8 +45,7 @@ class WeChatOA(BaseWeChatAPI):
         :param sp_no: 审批单编号
         :return:
         """
-        data = {"sp_no": sp_no}
-        return self._post("oa/getapprovaldetail", data=data)
+        pass
 
     def apply_event(
         self,
@@ -78,19 +72,7 @@ class WeChatOA(BaseWeChatAPI):
         :param notify_type: 抄送方式：1-提单时抄送（默认值）； 2-单据通过后抄送；3-提单和单据通过后抄送。仅use_template_approver为0时生效。
         :return:
         """
-        data = optionaldict(
-            {
-                "creator_userid": creator_userid,
-                "template_id": template_id,
-                "use_template_approver": use_template_approver,
-                "approver": approver,
-                "notifyer": notifyer,
-                "notify_type": notify_type,
-                "apply_data": apply_data,
-                "summary_list": summary_list,
-            }
-        )
-        return self._post("oa/applyevent", data=data)
+        pass
 
     def get_dial_record(
         self, start_time: Optional[int] = None, end_time: Optional[int] = None, offset: int = 0, limit: int = 100
@@ -116,11 +98,7 @@ class WeChatOA(BaseWeChatAPI):
         :param limit: 分页查询的每页大小,默认为100条，如该参数大于100则按100处理
         :return: 公费电话拨打记录
         """
-        if start_time and end_time and end_time <= start_time:
-            raise ValueError("the end time must be greater than the beginning time")
-
-        data = {"start_time": start_time, "end_time": end_time, "offset": offset, "limit": limit}
-        return self._post("dial/get_dial_record", data=data)
+        pass
 
     def get_checkin_data(self, data_type: int, start_time: int, end_time: int, userid_list: List[str]) -> dict:
         """
@@ -137,23 +115,7 @@ class WeChatOA(BaseWeChatAPI):
         :param userid_list: 需要获取打卡记录的用户列表
         :return: 打卡数据
         """
-        checkin_data_type = {1: "上下班打卡", 2: "外出打卡", 3: "全部打卡"}
-        if data_type not in checkin_data_type:
-            raise ValueError(f"data_type must be in {list(checkin_data_type.keys())}")
-
-        if end_time <= start_time:
-            raise ValueError("the end time must be greater than the beginning time")
-
-        if not userid_list:
-            raise ValueError("the userid_list can't be an empty list")
-
-        data = {
-            "opencheckindatatype": data_type,
-            "starttime": start_time,
-            "endtime": end_time,
-            "useridlist": userid_list,
-        }
-        return self._post("checkin/getcheckindata", data=data)
+        pass
 
     def get_checkin_daydata(self, start_time: int, end_time: int, userid_list: List[str]) -> dict:
         """
@@ -167,18 +129,7 @@ class WeChatOA(BaseWeChatAPI):
         :param userid_list: 获取日报的userid列表。可填充个数：1 ~ 100
         :return: 打卡数据
         """
-        if end_time <= start_time:
-            raise ValueError("the end time must be greater than the beginning time")
-
-        if not userid_list:
-            raise ValueError("the userid_list can't be an empty list")
-
-        data = {
-            "starttime": start_time,
-            "endtime": end_time,
-            "useridlist": userid_list,
-        }
-        return self._post("checkin/getcheckin_daydata", data=data)
+        pass
 
     def get_checkin_monthdata(self, start_time: int, end_time: int, userid_list: List[str]) -> dict:
         """
@@ -192,25 +143,14 @@ class WeChatOA(BaseWeChatAPI):
         :param userid_list: 获取月报的userid列表。可填充个数：1 ~ 100
         :return: 打卡数据
         """
-        if end_time <= start_time:
-            raise ValueError("the end time must be greater than the beginning time")
-
-        if not userid_list:
-            raise ValueError("the userid_list can't be an empty list")
-
-        data = {
-            "starttime": start_time,
-            "endtime": end_time,
-            "useridlist": userid_list,
-        }
-        return self._post("checkin/getcheckin_monthdata", data=data)
+        pass
 
     def get_corp_checkin_option(self):
         """
         获取企业所有打卡规则
         https://developer.work.weixin.qq.com/document/path/93384
         """
-        return self._post("checkin/getcorpcheckinoption")
+        pass
 
     def get_checkin_option(self, datetime: int, userid_list: List[str]) -> dict:
         """
@@ -224,11 +164,7 @@ class WeChatOA(BaseWeChatAPI):
         :param userid_list: 需要获取打卡规则的用户列表
         :return: 打卡规则
         """
-        if not userid_list:
-            raise ValueError("the userid_list can't be an empty list")
-
-        data = {"datetime": datetime, "useridlist": userid_list}
-        return self._post("checkin/getcheckinoption", data=data)
+        pass
 
     def get_checkin_schedu_list(self, start_time: int, end_time: int, userid_list: List[str]) -> dict:
         """
@@ -240,21 +176,7 @@ class WeChatOA(BaseWeChatAPI):
         :param userid_list: 需要获取排班信息的用户列表（不超过100个）
         :return: 排班信息
         """
-        if end_time <= start_time:
-            raise ValueError("the end time must be greater than the beginning time")
-
-        if end_time - start_time > 31 * 86400:
-            raise ValueError("the difference between the start_time and the end_time cannot be more than one month")
-
-        if not userid_list:
-            raise ValueError("the userid_list can't be an empty list")
-
-        data = {
-            "starttime": start_time,
-            "endtime": end_time,
-            "useridlist": userid_list,
-        }
-        return self._post("checkin/getcheckinschedulist", data=data)
+        pass
 
     def set_checkin_schedu_list(self, group_id: int, items: list, yearmonth: int) -> dict:
         """
@@ -268,12 +190,7 @@ class WeChatOA(BaseWeChatAPI):
                     - schedule_id: 对应 groupid 规则下的班次 id，通过预先拉取规则信息获取，0 代表休息
         :param yearmonth: 排班表月份，格式为年月，如202011
         """
-        data = {
-            "groupid": group_id,
-            "items": items,
-            "yearmonth": yearmonth,
-        }
-        return self._post("checkin/setcheckinschedulist", data=data)
+        pass
 
     def add_checkin_userface(self, user_id: str, user_face: str) -> dict:
         """
@@ -283,11 +200,7 @@ class WeChatOA(BaseWeChatAPI):
         :param user_id: 需要录入的用户id
         :param user_face: 需要录入的人脸图片数据，需要将图片数据base64处理后填入，对已录入的人脸会进行更新处理
         """
-        data = {
-            "userid": user_id,
-            "userface": user_face,
-        }
-        return self._post("checkin/addcheckinuserface", data=data)
+        pass
 
     def get_hardware_checkin_data(
         self, start_time: int, end_time: int, userid_list: List[str], filter_type: int = 1
@@ -306,25 +219,7 @@ class WeChatOA(BaseWeChatAPI):
         - 获取的是通过考勤设备打卡的原始记录，不包含企业微信app手机打卡的记录
         - userid无效时，忽略该参数，不报错
         """
-        if end_time <= start_time:
-            raise ValueError("the end time must be greater than the beginning time")
-
-        if end_time - start_time > 31 * 86400:
-            raise ValueError("the difference between the start_time and the end_time cannot be more than one month")
-
-        if not userid_list:
-            raise ValueError("the userid_list can't be an empty list")
-
-        if filter_type not in {1, 2}:
-            raise ValueError("Unsupported filter_type. Valid filter_type are 1 or 2")
-
-        data = {
-            "filter_type": filter_type,
-            "starttime": start_time,
-            "endtime": end_time,
-            "useridlist": userid_list,
-        }
-        return self._post("hardware/get_hardware_checkin_data", data=data)
+        pass
 
     def get_open_approval_data(self, third_no: str) -> dict:
         """
@@ -334,8 +229,7 @@ class WeChatOA(BaseWeChatAPI):
         :param third_no: 开发者发起申请时定义的审批单号
         :return: 审批单的当前审批状态
         """
-        data = {"thirdNo": third_no}
-        return self._post("corp/getopenapprovaldata", data=data)
+        pass
 
     def get_journal_record_list(self, start_time: int, end_time: int, cursor: int, limit: int, filters=None) -> dict:
         """
@@ -348,21 +242,7 @@ class WeChatOA(BaseWeChatAPI):
         :param limit: 拉取条数
         :param filters: 过滤条件
         """
-        if end_time <= start_time:
-            raise ValueError("the end time must be greater than the beginning time")
-
-        if end_time - start_time > 31 * 86400:
-            raise ValueError("the difference between the start_time and the end_time cannot be more than one month")
-
-        data = {
-            "starttime": start_time,
-            "endtime": end_time,
-            "cursor": cursor,
-            "limit": limit,
-        }
-        if filters:
-            data["filters"] = filters
-        return self._post("oa/journal/get_record_list", data=data)
+        pass
 
     def get_journal_record_detail(self, journal_uuid: str) -> dict:
         """
@@ -371,7 +251,7 @@ class WeChatOA(BaseWeChatAPI):
 
         :param journal_uuid: 汇报记录单号
         """
-        return self._post("oa/journal/get_record_detail", data={"journaluuid": journal_uuid})
+        pass
 
     def get_journal_stat_list(self, start_time: int, end_time: int, template_id: str) -> dict:
         """
@@ -382,8 +262,7 @@ class WeChatOA(BaseWeChatAPI):
         :param end_time: 结束时间，时间区间最大长度为一年
         :param template_id: 汇报表单id
         """
-        data = {"template_id": template_id, "starttime": start_time, "endtime": end_time}
-        return self._post("oa/journal/get_stat_list", data=data)
+        pass
 
     def add_meetingroom(
         self,
@@ -411,19 +290,7 @@ class WeChatOA(BaseWeChatAPI):
         :param latitude: 会议室所在建筑纬度,可通过腾讯地图坐标拾取器获取
         :param longitude: 会议室所在建筑经度,可通过腾讯地图坐标拾取器获取
         """
-        data = {
-            "name": name,
-            "capacity": capacity,
-        }
-        if all([city, building, floor]):
-            data["city"] = city
-            data["building"] = building
-            data["floor"] = floor
-        if equipment:
-            data["equipment"] = equipment
-        if latitude and longitude:
-            data["coordinate"] = {"latitude": latitude, "longitude": longitude}
-        return self._post("oa/meetingroom/add", data=data)
+        pass
 
     def get_meetingroom_list(
         self,
@@ -438,9 +305,7 @@ class WeChatOA(BaseWeChatAPI):
 
         - 如果需要为会议室设置位置信息，则必须同时填写城市（city），楼宇（building）和楼层(floor)三个参数。
         """
-        data = {"city": city, "building": building, "floor": floor, "equipment": equipment}
-        data = {k: v for k, v in data.items() if v is not None}
-        return self._post("oa/meetingroom/list", data=data)
+        pass
 
     def edit_meetingroom(
         self,
@@ -470,27 +335,14 @@ class WeChatOA(BaseWeChatAPI):
         :param latitude: 会议室所在建筑纬度,可通过腾讯地图坐标拾取器获取
         :param longitude: 会议室所在建筑经度,可通过腾讯地图坐标拾取器获取
         """
-        data = {
-            "meetingroom_id": meetingroom_id,
-            "name": name,
-            "capacity": capacity,
-        }
-        if all([city, building, floor]):
-            data["city"] = city
-            data["building"] = building
-            data["floor"] = floor
-        if equipment:
-            data["equipment"] = equipment
-        if latitude and longitude:
-            data["coordinate"] = {"latitude": latitude, "longitude": longitude}
-        return self._post("oa/meetingroom/edit", data=data)
+        pass
 
     def delete_meetingroom(self, meetingroom_id: int) -> dict:
         """
         删除会议室
         https://developer.work.weixin.qq.com/document/path/93619
         """
-        return self._post("oa/meetingroom/del", data={"meetingroom_id": meetingroom_id})
+        pass
 
     def get_meetingroom_booking_info(
         self,
@@ -514,16 +366,7 @@ class WeChatOA(BaseWeChatAPI):
         :param building: 会议室所在楼宇
         :param floor: 会议室所在楼层
         """
-        data = {
-            "meetingroom_id": meetingroom_id,
-            "start_time": start_time,
-            "end_time": end_time,
-            "city": city,
-            "building": building,
-            "floor": floor,
-        }
-        data = {k: v for k, v in data.items() if v is not None}
-        return self._post("oa/meetingroom/get_booking_info", data=data)
+        pass
 
     def book_meetingroom(
         self,
@@ -545,17 +388,7 @@ class WeChatOA(BaseWeChatAPI):
         :param subject: 会议主题
         :param attendees: 参与人的userid列表
         """
-        data = {
-            "meetingroom_id": meetingroom_id,
-            "start_time": start_time,
-            "end_time": end_time,
-            "booker": booker,
-        }
-        if subject:
-            data["subject"] = subject
-        if attendees:
-            data["attendees"] = attendees
-        return self._post("oa/meetingroom/book", data=data)
+        pass
 
     def cancle_meetingroom_book(self, meeting_id: str, keep_schedule=None) -> dict:
         """
@@ -565,10 +398,7 @@ class WeChatOA(BaseWeChatAPI):
         :param meeting_id: 会议的id
         :param keep_schedule: 是否保留日程，0-同步删除 1-保留
         """
-        data = {"meeting_id": meeting_id}
-        if keep_schedule is not None:
-            data["keep_schedule"] = keep_schedule
-        return self._post("oa/meetingroom/cancel_book", data=data)
+        pass
 
     def get_booking_info_by_meeting_id(self, meetingroom_id: int, meeting_id: str) -> dict:
         """
@@ -578,8 +408,4 @@ class WeChatOA(BaseWeChatAPI):
         :param meetingroom_id: 会议室id
         :param meeting_id: 会议的id
         """
-        data = {
-            "meetingroom_id": meetingroom_id,
-            "meeting_id": meeting_id,
-        }
-        return self._post("oa/meetingroom/get_booking_info_by_meeting_id", data=data)
+        pass

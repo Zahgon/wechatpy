@@ -20,7 +20,7 @@ class WeChatJSAPI(BaseWeChatAPI):
 
         :return: 返回的 JSON 数据包
         """
-        return self._get("get_jsapi_ticket")
+        pass
 
     def get_jsapi_signature(self, noncestr, ticket, timestamp, url):
         """
@@ -34,15 +34,7 @@ class WeChatJSAPI(BaseWeChatAPI):
         :param url: URL
         :return: 签名
         """
-        data = [
-            f"noncestr={noncestr}",
-            f"jsapi_ticket={ticket}",
-            f"timestamp={timestamp}",
-            f"url={url}",
-        ]
-        signer = WeChatSigner(delimiter=b"&")
-        signer.add_data(*data)
-        return signer.signature
+        pass
 
     def get_agent_ticket(self):
         """
@@ -52,7 +44,7 @@ class WeChatJSAPI(BaseWeChatAPI):
 
         :return: 返回的 JSON 数据包
         """
-        return self._get("ticket/get", params={"type": "agent_config"})
+        pass
 
     def get_jsapi_ticket(self):
         """
@@ -62,17 +54,7 @@ class WeChatJSAPI(BaseWeChatAPI):
 
         :return: ticket
         """
-        ticket_key = f"{self._client.corp_id}_jsapi_ticket"
-        expires_at_key = f"{self._client.corp_id}_jsapi_ticket_expires_at"
-        ticket = self.session.get(ticket_key)
-        expires_at = self.session.get(expires_at_key) or 0
-        if not ticket or expires_at < int(time.time()):
-            jsapi_ticket = self.get_ticket()
-            ticket = jsapi_ticket["ticket"]
-            expires_at = int(time.time()) + int(jsapi_ticket["expires_in"])
-            self.session.set(ticket_key, ticket)
-            self.session.set(expires_at_key, expires_at)
-        return ticket
+        pass
 
     def get_agent_jsapi_ticket(self):
         """
@@ -82,14 +64,4 @@ class WeChatJSAPI(BaseWeChatAPI):
 
         :return: ticket
         """
-        ticket_key = f"{self._client.corp_id}_agent_jsapi_ticket"
-        expires_at_key = f"{self._client.corp_id}_agent_jsapi_ticket_expires_at"
-        ticket = self.session.get(ticket_key)
-        expires_at = self.session.get(expires_at_key) or 0
-        if not ticket or expires_at < int(time.time()):
-            jsapi_ticket = self.get_agent_ticket()
-            ticket = jsapi_ticket["ticket"]
-            expires_at = int(time.time()) + int(jsapi_ticket["expires_in"])
-            self.session.set(ticket_key, ticket)
-            self.session.set(expires_at_key, expires_at)
-        return ticket
+        pass

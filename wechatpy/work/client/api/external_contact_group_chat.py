@@ -33,30 +33,13 @@ class WeChatExternalContactGroupChat(BaseWeChatAPI):
         :param limit: 分页，预期请求的数据量，取值范围 1 ~ 1000， 默认100
         :return:
         """
-        data = optionaldict(
-            status_filter=status_filter,
-            cursor=cursor,
-            limit=limit,
-        )
-        if owner_userid_list:
-            data["owner_filter"] = {"userid_list": owner_userid_list}
-        return self._post("externalcontact/groupchat/list", data=data)
+        pass
 
     def list_all(self, status_filter: int = 0, owner_userid_list: List = None, limit: int = 100) -> List:
         """
         该接口用于获取配置过客户群管理的所有客户群列表，自动走完所有分页
         """
-        chat_list = []
-        cursor = None
-        while True:
-            result = self.list(status_filter, owner_userid_list, cursor, limit)
-            if result["errcode"] == 0:
-                chat_list.extend(result["group_chat_list"])
-            if result.get("next_cursor"):
-                cursor = result["next_cursor"]
-            else:
-                break
-        return chat_list
+        pass
 
     def get(self, chat_id: str):
         """
@@ -95,16 +78,4 @@ class WeChatExternalContactGroupChat(BaseWeChatAPI):
         :param limit: 分页，预期请求的数据量，默认为500，取值范围 1 ~ 1000
         :return: 返回的 JSON 数据包
         """
-        if not day_end_time:
-            day_end_time = day_begin_time
-        data = optionaldict(
-            day_begin_time=day_begin_time,
-            day_end_time=day_end_time,
-            order_by=order_by,
-            order_asc=order_asc,
-            offset=offset,
-            limit=limit,
-        )
-        if owner_userid_list:
-            data["owner_filter"] = {"userid_list": owner_userid_list}
-        return self._post("externalcontact/groupchat/statistic", data=data)
+        pass

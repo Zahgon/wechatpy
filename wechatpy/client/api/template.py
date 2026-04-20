@@ -27,10 +27,7 @@ class WeChatTemplate(BaseWeChatAPI):
         :param industry_id2: 公众号模板消息所属行业编号
         :return: 返回的 JSON 数据包
         """
-        return self._post(
-            "cgi-bin/template/api_set_industry",
-            data={"industry_id1": industry_id1, "industry_id2": industry_id2},
-        )
+        pass
 
     def get_industry(self):
         """
@@ -40,7 +37,7 @@ class WeChatTemplate(BaseWeChatAPI):
 
         :return: 返回的 JSON 数据包
         """
-        return self._get("cgi-bin/template/get_industry")
+        pass
 
     def get(self, template_id_short):
         """
@@ -68,7 +65,7 @@ class WeChatTemplate(BaseWeChatAPI):
 
         :return: 返回的 JSON 数据包
         """
-        return self._get("cgi-bin/template/get_all_private_template")
+        pass
 
     def del_private_template(self, template_id):
         """
@@ -79,7 +76,7 @@ class WeChatTemplate(BaseWeChatAPI):
         :param template_id: 公众帐号下模板消息ID
         :return: 返回的 JSON 数据包
         """
-        return self._post("cgi-bin/template/del_private_template", data={"template_id": template_id})
+        pass
 
     def add_subscribe_message_template(self, tid: str, keywords: List[int], description: str) -> str:
         """
@@ -89,15 +86,7 @@ class WeChatTemplate(BaseWeChatAPI):
 
         返回：添加至帐号下的模板 template_id，发送订阅通知时所需
         """
-        return self._post(
-            "wxaapi/newtmpl/addtemplate",
-            data={
-                "tid": tid,
-                "kidList": keywords,
-                "sceneDesc": description,
-            },
-            result_processor=operator.itemgetter("priTmplId"),
-        )
+        pass
 
     def del_subscribe_message_template(self, template_id: str):
         """
@@ -105,7 +94,7 @@ class WeChatTemplate(BaseWeChatAPI):
         详情请参考
         https://developers.weixin.qq.com/doc/offiaccount/Subscription_Messages/api.html#addTemplate%E9%80%89%E7%94%A8%E6%A8%A1%E6%9D%BF
         """
-        return self._post("wxaapi/newtmpl/deltemplate", data={"priTmplId": template_id})
+        pass
 
     def get_category(self) -> List[Dict]:
         """
@@ -118,7 +107,7 @@ class WeChatTemplate(BaseWeChatAPI):
           { "id": 616, "name": "公交" }
         ]
         """
-        return self._get("wxaapi/newtmpl/getcategory", result_processor=operator.itemgetter("data"))
+        pass
 
     def get_subscribe_message_template_keywords(self, tid: str) -> Tuple[int, List[Dict]]:
         """
@@ -134,11 +123,7 @@ class WeChatTemplate(BaseWeChatAPI):
           ]
         )
         """
-        return self._get(
-            "wxaapi/newtmpl/getpubtemplatekeywords",
-            params={"tid": tid},
-            result_processor=operator.itemgetter("count", "data"),
-        )
+        pass
 
     def get_subscribe_message_template_titles(self, start: int = 0, limit: int = 30) -> Tuple[int, List[Dict]]:
         """
@@ -154,11 +139,7 @@ class WeChatTemplate(BaseWeChatAPI):
           ]
         )
         """
-        return self._get(
-            "wxaapi/newtmpl/getpubtemplatetitles",
-            params={"start": start, "limit": limit},
-            result_processor=operator.itemgetter("count", "data"),
-        )
+        pass
 
     def get_subscribe_message_templates(self) -> List[Dict]:
         """
@@ -177,6 +158,6 @@ class WeChatTemplate(BaseWeChatAPI):
           }
         ]
         """
-        return self._get("wxaapi/newtmpl/gettemplate", result_processor=operator.itemgetter("data"))
+        pass
 
     # send 接口参见 wechatpy.client.api.message.WeChatMessage.send_subscribe_message

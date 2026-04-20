@@ -28,16 +28,7 @@ class WeChatCalendar(BaseWeChatAPI):
         :return: 日历ID
         :rtype: str
         """
-        data = {
-            "calendar": {
-                "organizer": organizer,
-                "summary": summary,
-                "color": color,
-                "description": description,
-                "shares": [{"userid": userid} for userid in shares],
-            }
-        }
-        return self._post("oa/calendar/add", data=data, result_processor=op.itemgetter("cal_id"))
+        pass
 
     def update(self, calendar_id, summary, color, description="", shares=()):
         """

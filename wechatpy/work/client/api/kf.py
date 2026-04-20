@@ -25,8 +25,7 @@ class WeChatKF(BaseWeChatAPI):
         注意：可能会出现返回条数少于limit的情况，需结合返回的has_more字段判断是否继续请求。
         :return: 接口调用结果
         """
-        data = {"token": token, "cursor": cursor, "limit": limit, "open_kfid": open_kfid}
-        return self._post("kf/sync_msg", data=data)
+        pass
 
     def get_service_state(self, open_kfid, external_userid):
         """
@@ -43,11 +42,7 @@ class WeChatKF(BaseWeChatAPI):
         :param external_userid: 微信客户的external_userid
         :return: 接口调用结果
         """
-        data = {
-            "open_kfid": open_kfid,
-            "external_userid": external_userid,
-        }
-        return self._post("kf/service_state/get", data=data)
+        pass
 
     def trans_service_state(self, open_kfid, external_userid, service_state, servicer_userid=""):
         """
@@ -58,14 +53,7 @@ class WeChatKF(BaseWeChatAPI):
         :param service_state: 当前的会话状态，状态定义参考概述中的表格
         :return: 接口调用结果
         """
-        data = {
-            "open_kfid": open_kfid,
-            "external_userid": external_userid,
-            "service_state": service_state,
-        }
-        if servicer_userid:
-            data["servicer_userid"] = servicer_userid
-        return self._post("kf/service_state/trans", data=data)
+        pass
 
     def get_servicer_list(self, open_kfid):
         """
@@ -74,10 +62,7 @@ class WeChatKF(BaseWeChatAPI):
         :param open_kfid: 客服帐号ID
         :return: 接口调用结果
         """
-        data = {
-            "open_kfid": open_kfid,
-        }
-        return self._get("kf/servicer/list", params=data)
+        pass
 
     def add_servicer(self, open_kfid, userid_list):
         """
@@ -88,14 +73,7 @@ class WeChatKF(BaseWeChatAPI):
         :param userid_list: 接待人员userid列表
         :return: 接口调用结果
         """
-        if not isinstance(userid_list, list):
-            userid_list = [userid_list]
-
-        data = {
-            "open_kfid": open_kfid,
-            "userid_list": userid_list,
-        }
-        return self._post("kf/servicer/add", data=data)
+        pass
 
     def del_servicer(self, open_kfid, userid_list):
         """
@@ -106,14 +84,7 @@ class WeChatKF(BaseWeChatAPI):
         :param userid_list: 接待人员userid列表
         :return: 接口调用结果
         """
-        if not isinstance(userid_list, list):
-            userid_list = [userid_list]
-
-        data = {
-            "open_kfid": open_kfid,
-            "userid_list": userid_list,
-        }
-        return self._post("kf/servicer/del", data=data)
+        pass
 
     def batchget_customer(self, external_userid_list):
         """
@@ -122,13 +93,7 @@ class WeChatKF(BaseWeChatAPI):
         :param external_userid_list: external_userid列表
         :return: 接口调用结果
         """
-        if not isinstance(external_userid_list, list):
-            external_userid_list = [external_userid_list]
-
-        data = {
-            "external_userid_list": external_userid_list,
-        }
-        return self._post("kf/customer/batchget", data=data)
+        pass
 
     def get_account_list(self):
         """
@@ -136,7 +101,7 @@ class WeChatKF(BaseWeChatAPI):
 
         :return: 接口调用结果
         """
-        return self._get("kf/account/list")
+        pass
 
     def add_contact_way(self, open_kfid, scene):
         """
@@ -146,8 +111,7 @@ class WeChatKF(BaseWeChatAPI):
         :param scene: 场景值，字符串类型，由开发者自定义。不多于32字节;字符串取值范围(正则表达式)：[0-9a-zA-Z_-]*
         :return: 接口调用结果
         """
-        data = {"open_kfid": open_kfid, "scene": scene}
-        return self._post("kf/add_contact_way", data=data)
+        pass
 
     def get_upgrade_service_config(self):
         """
@@ -155,7 +119,7 @@ class WeChatKF(BaseWeChatAPI):
 
         :return: 接口调用结果
         """
-        return self._get("kf/customer/get_upgrade_service_config")
+        pass
 
     def upgrade_service(self, open_kfid, external_userid, service_type, member=None, groupchat=None):
         """
@@ -168,17 +132,7 @@ class WeChatKF(BaseWeChatAPI):
         :param groupchat: 推荐的客户群，type等于2时有效
         :return: 接口调用结果
         """
-
-        data = {
-            "open_kfid": open_kfid,
-            "external_userid": external_userid,
-            "type": service_type,
-        }
-        if service_type == 1:
-            data["member"] = member
-        else:
-            data["groupchat"] = groupchat
-        return self._post("kf/customer/upgrade_service", data=data)
+        pass
 
     def cancel_upgrade_service(self, open_kfid, external_userid):
         """
@@ -188,9 +142,7 @@ class WeChatKF(BaseWeChatAPI):
         :param external_userid: 微信客户的external_userid
         :return: 接口调用结果
         """
-
-        data = {"open_kfid": open_kfid, "external_userid": external_userid}
-        return self._post("kf/customer/cancel_upgrade_service", data=data)
+        pass
 
     def send_msg_on_event(self, code, msgtype, msg_content, msgid=None):
         """
@@ -204,12 +156,7 @@ class WeChatKF(BaseWeChatAPI):
                       字符串取值范围(正则表达式)：[0-9a-zA-Z_-]*
         :return: 接口调用结果
         """
-
-        data = {"code": code, "msgtype": msgtype}
-        if msgid:
-            data["msgid"] = msgid
-        data.update(msg_content)
-        return self._post("kf/send_msg_on_event", data=data)
+        pass
 
     def get_corp_statistic(self, start_time, end_time, open_kfid=None):
         """
@@ -220,8 +167,7 @@ class WeChatKF(BaseWeChatAPI):
         :param open_kfid: 	客服帐号ID
         :return: 接口调用结果
         """
-        data = {"open_kfid": open_kfid, "start_time": start_time, "end_time": end_time}
-        return self._post("kf/get_corp_statistic", data=data)
+        pass
 
     def get_servicer_statistic(self, start_time, end_time, open_kfid=None, servicer_userid=None):
         """
@@ -233,13 +179,7 @@ class WeChatKF(BaseWeChatAPI):
         :param servicer_userid: 接待人员
         :return: 接口调用结果
         """
-        data = {
-            "open_kfid": open_kfid,
-            "servicer_userid": servicer_userid,
-            "start_time": start_time,
-            "end_time": end_time,
-        }
-        return self._post("kf/get_servicer_statistic", data=data)
+        pass
 
     def account_update(self, open_kfid, name, media_id):
         """
@@ -251,5 +191,4 @@ class WeChatKF(BaseWeChatAPI):
 
         :return: 接口调用结果
         """
-        data = {"open_kfid": open_kfid, "name": name, "media_id": media_id}
-        return self._post("kf/account/update", data=data)
+        pass

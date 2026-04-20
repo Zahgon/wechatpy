@@ -39,31 +39,10 @@ class WeChatMessage(BaseWeChatAPI):
         :type msg: dict | None
         :return: 接口调用结果
         """
-        msg = msg or {}
-        if isinstance(user_ids, (tuple, list)):
-            user_ids = "|".join(user_ids)
-        if isinstance(party_ids, (tuple, list)):
-            party_ids = "|".join(party_ids)
-        if isinstance(tag_ids, (tuple, list)):
-            tag_ids = "|".join(tag_ids)
-
-        data = {
-            "touser": user_ids,
-            "toparty": party_ids,
-            "totag": tag_ids,
-            "agentid": agent_id,
-        }
-        data.update(msg)
-        return self._post("message/send", data=data)
+        pass
 
     def send_text(self, agent_id, user_ids, content, party_ids="", tag_ids="", safe=0):
-        return self.send(
-            agent_id,
-            user_ids,
-            party_ids,
-            tag_ids,
-            msg={"msgtype": "text", "text": {"content": content}, "safe": safe},
-        )
+        pass
 
     def send_text_card(
         self,
@@ -110,39 +89,13 @@ class WeChatMessage(BaseWeChatAPI):
         :param party_ids: 部门ID列表。
         :param tag_ids: 标签ID列表。
         """
-        return self.send(
-            agent_id,
-            user_ids,
-            party_ids,
-            tag_ids,
-            msg={
-                "msgtype": "textcard",
-                "textcard": {
-                    "title": title,
-                    "description": description,
-                    "url": url,
-                    "btntxt": btntxt,
-                },
-            },
-        )
+        pass
 
     def send_image(self, agent_id, user_ids, media_id, party_ids="", tag_ids="", safe=0):
-        return self.send(
-            agent_id,
-            user_ids,
-            party_ids,
-            tag_ids,
-            msg={"msgtype": "image", "image": {"media_id": media_id}, "safe": safe},
-        )
+        pass
 
     def send_voice(self, agent_id, user_ids, media_id, party_ids="", tag_ids="", safe=0):
-        return self.send(
-            agent_id,
-            user_ids,
-            party_ids,
-            tag_ids,
-            msg={"msgtype": "voice", "voice": {"media_id": media_id}, "safe": safe},
-        )
+        pass
 
     def send_video(
         self,
@@ -155,72 +108,16 @@ class WeChatMessage(BaseWeChatAPI):
         tag_ids="",
         safe=0,
     ):
-        video_data = optionaldict()
-        video_data["media_id"] = media_id
-        video_data["title"] = title
-        video_data["description"] = description
-
-        return self.send(
-            agent_id,
-            user_ids,
-            party_ids,
-            tag_ids,
-            msg={"msgtype": "video", "video": dict(video_data), "safe": safe},
-        )
+        pass
 
     def send_file(self, agent_id, user_ids, media_id, party_ids="", tag_ids="", safe=0):
-        return self.send(
-            agent_id,
-            user_ids,
-            party_ids,
-            tag_ids,
-            msg={"msgtype": "file", "file": {"media_id": media_id}, "safe": safe},
-        )
+        pass
 
     def send_articles(self, agent_id, user_ids, articles, party_ids="", tag_ids=""):
-        articles_data = []
-        for article in articles:
-            articles_data.append(
-                {
-                    "title": article["title"],
-                    "description": article["description"],
-                    "url": article["url"],
-                    "picurl": article["image"],
-                }
-            )
-        return self.send(
-            agent_id,
-            user_ids,
-            party_ids,
-            tag_ids,
-            msg={"msgtype": "news", "news": {"articles": articles_data}},
-        )
+        pass
 
     def send_mp_articles(self, agent_id, user_ids, articles, party_ids="", tag_ids="", safe=0):
-        articles_data = []
-        for article in articles:
-            articles_data.append(
-                {
-                    "thumb_media_id": article["thumb_media_id"],
-                    "author": article["author"],
-                    "title": article["title"],
-                    "content": article["content"],
-                    "content_source_url": article["content_source_url"],
-                    "digest": article["digest"],
-                    "show_cover_pic": article["show_cover_pic"],
-                }
-            )
-        return self.send(
-            agent_id,
-            user_ids,
-            party_ids,
-            tag_ids,
-            msg={
-                "msgtype": "mpnews",
-                "mpnews": {"articles": articles_data},
-                "safe": safe,
-            },
-        )
+        pass
 
     def send_markdown(self, agent_id, user_ids, content, party_ids="", tag_ids=""):
         """markdown消息
@@ -244,8 +141,7 @@ class WeChatMessage(BaseWeChatAPI):
         :return: 接口调用结果
         :rtype: dict
         """
-        msg = {"msgtype": "markdown", "markdown": {"content": content}}
-        return self.send(agent_id, user_ids, party_ids, tag_ids, msg=msg)
+        pass
 
     def update_taskcard(self, agent_id, user_ids, task_id, replace_name):
         """更新任务卡片消息状态
@@ -261,5 +157,4 @@ class WeChatMessage(BaseWeChatAPI):
         Returns:
             dict: 接口返回结果
         """
-        data = {"userids": user_ids, "agentid": agent_id, "task_id": task_id, "replace_name": replace_name}
-        return self._post("message/update_taskcard", data=data)
+        pass
